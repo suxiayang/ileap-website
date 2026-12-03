@@ -21,11 +21,10 @@ MANIFESTO = ["As technology cycles and industry landscapes are rewritten ever fa
              "Rooted in SUSTech’s scientific research and the industrial heartland of the Greater Bay Area, we walk alongside ambitious leaders of real-economy businesses — bridging the big picture with deep-tech insight, and linking scientists’ view of the frontier with the realities of industrial supply chains — so that every critical transformation has evidence to stand on, a method to follow and a path to take."]
 
 VALUES = [
-    ("01", "Respect for Science", "敬畏科学", "dots", "We go back to science and the lab to understand what a technology can and cannot do — rather than chasing buzzwords."),
-    ("02", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
-    ("03", "Independent Judgment", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
-    ("04", "Co-creation", "跨界共创", "net", "Scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
-    ("05", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
+    ("01", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
+    ("02", "Independent Judgment", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
+    ("03", "Co-creation", "跨界共创", "net", "Scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
+    ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
 ]
 
 III = [("Insight", "洞察", "The power to see", "Spot opportunities", "Understand shifts in technology, markets and industries, and identify innovation opportunities worth exploring for your company."),
