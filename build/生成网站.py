@@ -165,14 +165,14 @@ def sustech_block(sid="sustech"):
     brings = [(t("科研源头", "The source of research"), t("前沿实验室就在校园里。Lab 研学从这里出发，走进科研一线。", "Frontier labs are right on campus. Frontier Lab starts here, at the front line of research."), "lab.html", t("前沿 Lab", "Frontier Lab")),
               (t("科学家网络", "A network of scientists"), t("院士与领衔科学家走进课堂，与企业家面对面交流。", "Academicians and lead scientists come into the classroom to talk with entrepreneurs face to face."), "faculty.html", t("导师与专家", "Mentors")),
               (t("湾区产业腹地", "The Bay Area&rsquo;s industrial heartland"), t("立足深圳，背靠粤港澳大湾区的先进制造与供应链。", "Based in Shenzhen, backed by the Greater Bay Area&rsquo;s advanced manufacturing and supply chains."), "program.html", t("研修体系", "Program"))]
-    facts = [t("公办新型研究型大学", "Public research university"), t("国家“双一流”建设高校", "A national &ldquo;Double First-Class&rdquo; university"), t("校训：明德求是，日新自强", "Motto: virtue, truth and constant renewal"), t("深圳 · 粤港澳大湾区", "Shenzhen · Greater Bay Area")]
-    ch = "".join(f'<li class="rv" style="--d:{i*160}ms"><span class="sdot"><i></i></span><em>{a}</em><b>{b}</b><p>{c}</p></li>' for i, (a, b, c) in enumerate(chain))
+    facts = [t("国家“双一流”建设高校", "National &ldquo;Double First-Class&rdquo; university"), t("校训：明德求是，日新自强", "Motto: virtue, truth and constant renewal"), t("深圳 · 粤港澳大湾区", "Shenzhen · Greater Bay Area")]
+    sft = '<ul class="sft">' + "".join(f"<li>{x}</li>" for x in facts) + "</ul>"
+    ch = "".join(f'<li class="rv" style="--d:{i*160}ms"><span class="sdot"><i></i></span><em>{a}</em><b>{b}</b><p>{c}</p>{sft if i == 0 else ""}</li>' for i, (a, b, c) in enumerate(chain))
     br = "".join(f'<a class="sbr rv" style="--d:{i*110}ms" href="{h}"><span>0{i+1}</span><b>{a}</b><p>{b}</p><i>{l} {ico("arrow")}</i></a>' for i, (a, b, h, l) in enumerate(brings))
     photos = [("brand/campus_wide.jpg", t("南方科技大学校园", "SUSTech campus")), ("brand/sustech_gate.jpg", t("南方科技大学", "SUSTech")), ("gallery/课堂_大讲堂.jpg", t("校园里的 iLEAP 课堂", "An iLEAP class on campus")), ("gallery/课堂_对话访谈.jpg", t("科学家与企业家同堂", "Scientists and entrepreneurs in one room"))]
     ph = "".join(f'<figure class="sp{i} rv" style="--d:{i*100}ms"><div><img src="assets/img/{f}" alt="{c}" loading="lazy"></div><figcaption>{c}</figcaption></figure>' for i, (f, c) in enumerate(photos))
     return f"""<section class="sus" id="{sid}"><div class="wrap">{sh(t("iLEAP × SUSTech · 立足南科大", "iLEAP × SUSTech"), t("生长在南方科技大学", "Rooted at SUSTech"), t("iLEAP 由南方科技大学创新创业学院主办。课堂、实验室与导师，都来自这所立足深圳的研究型大学。", "iLEAP is hosted by the SUSTech School of Innovation and Entrepreneurship. Its classrooms, labs and mentors all come from this research university in Shenzhen."), True)}
 <div class="susg"><div><ol class="schain"><span class="sline"><i></i></span>{ch}</ol><img class="suslogo rv" src="assets/img/brand/sustech_eic_trim.png" alt="{S["org"]}"></div><div class="sph">{ph}</div></div>
-<ul class="sfacts rv">{"".join(f"<li>{x}</li>" for x in facts)}</ul>
 <div class="sbrs">{br}</div></div></section>"""
 
 # ════════════════ 首页 ════════════════
