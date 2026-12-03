@@ -36,6 +36,10 @@ def glyph(kind, col="#00A0D7", cls="gly"):
         for i, (x, y) in enumerate(pts):
             for j in range(i + 1, min(i + 4, len(pts))): g.append(f'<path d="M{x:.1f},{y:.1f} L{pts[j][0]:.1f},{pts[j][1]:.1f}" stroke="{col}" stroke-width="1" opacity=".7"/>')
         g += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{col}"/>' for x, y in pts]
+    elif kind == "wave":
+        for k in range(4):
+            pts = [P(R - 6 - k * 9 + 7 * math.sin(math.radians((a - 205) * (5.5 - k * .6) + k * 50)) * (a - 205) / 130, a) for a in range(205, 336, 2)]
+            g.append('<path d="M' + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + f'" fill="none" stroke="{col}" stroke-width="{2.2 - k * .4:.1f}" stroke-linecap="round" opacity="{1 - k * .18:.2f}"/>')
     elif kind == "ticks":
         for a in range(205, 336, 5):
             w = 1 + 4 * math.sin(math.radians((a - 205) / 130 * 180)); x0, y0 = P(R - 26, a); x1, y1 = P(R, a)
@@ -203,7 +207,7 @@ def home():
 <div class="rail" data-rail><div class="rtrack">{lab_rail}</div></div>
 <div class="wrap rctl"><button class="rb" data-dir="-1" aria-label="{t("上一个", "Previous")}">{ico("arrow")}</button><button class="rb" data-dir="1" aria-label="{t("下一个", "Next")}">{ico("arrow")}</button><a class="lnk" href="lab.html">{t("全部研学方向", "All Lab directions")}</a></div></section>
 
-<section class="light"><div class="wrap">{sh(t("Our Values · 价值观", "Our Values · 价值观"), t("四个信念，<br>决定我们如何培养企业家", "Four beliefs that shape<br>how we develop entrepreneurs"))}<div class="vg">{vals}</div></div></section>
+<section class="light"><div class="wrap">{sh(t("Our Values · 价值观", "Our Values · 价值观"), t("我们的信念，<br>决定如何培养企业家", "The beliefs that shape<br>how we develop entrepreneurs"))}<div class="vg">{vals}</div></div></section>
 
 <section class="dark mqs"><div class="wrap">{sh(t("Mentors · 导师与专家网络", "Mentors · 导师与专家"), t("与院士科学家、领军企业家<br>和战略学者同行", "Learn alongside academicians,<br>business leaders and strategists"), t("科学家、战略学者与实战企业家深度协同，按研修主题与小组课题动态匹配。", "Scientists, strategists and seasoned entrepreneurs work together, matched to each module and each group's project."), True)}</div>
 <div class="mq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div>
@@ -240,7 +244,7 @@ def about():
 <section class="dark mfs abmf" id="mission"><div class="wrap"><div class="lab rv">{t("Manifesto · 我们相信", "Manifesto · 我们相信")}</div><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div>
 <div class="msn"><div class="lab rv">{t("Mission · 使命", "Mission · 使命")}</div><h2 class="msh rv">{t("培养科技变革时代的<br>企业家创新领导力", "Developing innovation leadership<br>for an era of technological change")}</h2><div class="mts">{tiles}</div></div></div></section>
 
-<section class="light abv" id="values"><div class="wrap">{sh(t("Our Values · 价值观", "Our Values · 价值观"), t("四个信念", "Four beliefs"))}<div class="vacc">{vals}</div></div></section>
+<section class="light abv" id="values"><div class="wrap">{sh(t("Our Values · 价值观", "Our Values · 价值观"), t("我们的信念", "What we believe"))}<div class="vacc">{vals}</div></div></section>
 
 <section class="dark nm abnm" id="name"><div class="wrap"><div class="ng2">{sh(t("The Name · 命名", "The Name · 命名"), t("三个 I，一次跃迁", "Three I&rsquo;s, one leap"))}
 <p class="rv nmp">{t("iLEAP 的标志由“弧形”与字母组成。弧形象征飞跃的运动轨迹，也是一座桥梁——连接前沿科学与企业创新，连接现在与更远的未来。", "The iLEAP mark combines an arc with the letters. The arc traces the path of a leap — and forms a bridge between frontier science and business innovation, between today and a longer future.")}</p></div>

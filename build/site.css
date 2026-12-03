@@ -1541,3 +1541,10 @@ h1, h2, h3 { text-wrap:balance; }
 .sft li { padding:7px 14px; font-size:14px; font-weight:600; color:var(--brand); background:rgba(0,160,215,.08); border:1px solid rgba(0,160,215,.22); border-radius:999px; line-height:1.4; }
 .sus .sbrs { margin-top:72px; }
 @media (max-width:760px) { .sus .sbrs { margin-top:48px; } }
+
+/* 价值观增至五条：首页五列，窄屏最后一条通栏 */
+.vg { grid-template-columns:repeat(5, 1fr); }
+.vg article { padding-right:22px; } .vg article + article { padding-left:22px; }
+.vg h3 { font-size:clamp(24px, 2.1vw, 30px); letter-spacing:1px; }
+@media (max-width:1000px) { .vg { grid-template-columns:1fr 1fr; } .vg article:last-child:nth-child(odd) { grid-column:1 / -1; } }
+@media (max-width:760px) { .vg { grid-template-columns:1fr; } }
