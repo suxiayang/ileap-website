@@ -74,7 +74,7 @@ def header(cur, dark):
 <a class="lang" href="{other(cur)}" hreflang="{t("en", "zh-CN")}" lang="{t("en", "zh-CN")}" aria-label="{t("Switch to English", "切换到中文")}"><b{" class=on" if L == "zh" else ""}>中</b><i></i><b{" class=on" if L == "en" else ""}>EN</b></a>
 <a class="ncta" href="admissions.html">{t("第三期招生", "Apply 2027")} {ico("arrow")}</a>
 <button class="burger" aria-label="{t("打开菜单", "Open menu")}" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div>
-<div class="drawer" id="drawer"><div class="wrap">{"".join(f'<a href="{h}" style="--i:{k}">{t}<span>{ico("arrow")}</span></a>' for k, (h, t) in enumerate(C.NAV))}
+<div class="drawer" id="drawer"><div class="wrap">{"".join(f'<a href="{h}" style="--i:{k}">{tt}<span>{ico("arrow")}</span></a>' + (('<div class="dsub" style="--i:' + str(k) + '">' + "".join(f'<a href="{u}">{x}</a>' for g, ls in M[h] for u, x in ls) + '</div>') if h in M else "") for k, (h, tt) in enumerate(C.NAV))}
 <a href="{other(cur)}" class="dlang" style="--i:{len(C.NAV)}">{t("English", "中文")}<span>{ico("arrow")}</span></a><p class="dmeta">{S["org"]}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></header>'''
 
 def footer():
@@ -236,7 +236,7 @@ def about():
     tiles = "".join(f'<div class="mt rv" style="--d:{i*120}ms"><em>{a}</em><b{b2}>{v}</b></div>' for i, (a, v, b2) in enumerate([(t("培养目标", "Goal"), S["goal"], "")]))
     body = f'''<section class="abh"><div class="abbg" aria-hidden="true"><img src="assets/img/brand/campus_wide.jpg" alt=""></div><canvas class="field" data-v="bridge" aria-hidden="true"></canvas><div class="abgrid" aria-hidden="true"><i class="cx"></i><i class="cy"></i><span class="co a">22.60°N · 113.99°E</span><span class="co b">SHENZHEN · SUSTECH</span><span class="co c">iLEAP / 2027</span></div>
 <div class="wrap abhw"><div class="lab rv">{t("About · 关于 iLEAP", "About · 关于 iLEAP")}</div><h1 class="abt1">{hero}</h1><p class="rv" style="--d:900ms">{S["goal"]}</p></div><a class="abscroll" href="#mission" aria-label="{t("向下", "Scroll")}"><i></i></a></section>
-''' + subnav([("mission", t("使命", "Mission")), ("values", t("价值观", "Values")), ("name", t("命名", "Our name")), ("position", t("定位", "Positioning")), ("history", t("历程", "Milestones")), ("host", t("主办单位", "Host"))]) + f'''
+''' + subnav([("mission", t("使命", "Mission")), ("values", t("价值观", "Values")), ("name", t("命名", "Our name")), ("position", t("定位", "Positioning")), ("history", t("历程", "Milestones")), ("host", t("立足南科大", "SUSTech"))]) + f'''
 <section class="dark mfs abmf" id="mission"><div class="wrap"><div class="lab rv">{t("Manifesto · 我们相信", "Manifesto · 我们相信")}</div><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div>
 <div class="msn"><div class="lab rv">{t("Mission · 使命", "Mission · 使命")}</div><h2 class="msh rv">{t("培养科技变革时代的<br>企业家创新领导力", "Developing innovation leadership<br>for an era of technological change")}</h2><div class="mts">{tiles}</div></div></div></section>
 

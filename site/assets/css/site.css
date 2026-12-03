@@ -1478,3 +1478,60 @@ body:has(.nav.hide) #people .ftool { top:0; }
 .links .dd a::after { display:none; }
 .links .dd a:hover, .links .dd a:focus-visible { background:rgba(0,160,215,.2); opacity:1; padding-left:20px; }
 .en .links .dd a { font-size:14px; }
+#people { overflow-x:clip; }
+
+/* ══ 手机适配修正（放在最后，避免被桌面规则覆盖）══ */
+.drawer .dsub { display:flex; flex-wrap:wrap; gap:8px; padding:14px 0 18px; border-bottom:1px solid var(--dline); opacity:0; transition:opacity .5s; transition-delay:calc(var(--i) * 50ms + 150ms); }
+.nav.open .drawer .dsub { opacity:1; }
+.drawer .dsub a { display:inline-flex; font-size:14px; font-weight:400; padding:8px 14px; border:0; border-radius:30px; background:rgba(127,203,235,.1); box-shadow:inset 0 0 0 1px var(--dline); color:var(--pale); opacity:1; transform:none; transition:background .3s; }
+.drawer .dsub a:active { background:rgba(0,160,215,.3); }
+.drawer a:has(+ .dsub) { border-bottom:0; padding-bottom:6px; }
+@media (max-width:1000px) {
+  .lxhg, .cmh .lxhg, .wkhg { grid-template-columns:1fr; gap:36px; }
+  .lxh, .wkh { min-height:0; padding-bottom:64px; }
+  .lxvis, .wkvis { max-width:560px; }
+  .lxframe img { aspect-ratio:4/3.4; }
+  .lxtag { right:12px; bottom:16px; padding:10px 16px; } .lxtag span { font-size:20px; } .cmh .lxtag { bottom:-20px; }
+  .wkcode { left:12px; bottom:14px; }
+  #people .ftool { position:static; padding:0 0 8px; } #people .ftool::before { display:none; }
+  #people .ftool .tabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -20px; padding:0 20px; } #people .ftool .tabs::-webkit-scrollbar { display:none; } #people .ftool .tab { white-space:nowrap; flex:none; }
+  .suslogo { margin-left:0; height:auto; width:min(300px, 100%); }
+}
+@media (max-width:760px) {
+  .abt1 { font-size:12vw; } .abt1 em { white-space:nowrap; } .en .abt1 { font-size:10.4vw; }
+  .abhw p { font-size:16px; }
+  .lxht h1 { font-size:clamp(32px, 9vw, 44px); } .en .lxht h1 { font-size:clamp(28px, 8vw, 40px); }
+  .lxalt { font-size:12px; letter-spacing:1.5px; }
+  .lxsig li, .wkchips li { font-size:13px; height:34px; padding:0 13px; }
+  .lxht .btn, .wkcta .btn { height:52px; padding:0 24px; font-size:16px; }
+  .lxmf { padding:90px 0 80px; } .lxmf .mf { font-size:22px; line-height:1.65; }
+  .lxs p { font-size:19px; } .lxq p { font-size:24px; } .lxt { padding:18px 20px; font-size:17px; } .lxt.on { transform:none; }
+  .lxn { font-size:56px; } .lxw { padding:30px 26px 34px; }
+  .hcom { grid-template-columns:1fr 1fr; gap:12px; } .hcom .h0 { grid-column:1 / -1; grid-row:auto; }
+  .hcom figure { display:block; } .hcom img { aspect-ratio:4/3; height:auto; flex:none; } .hcom .h0 img { aspect-ratio:16/10; }
+  .hadc { flex-wrap:wrap; gap:18px; } .hadm::before { font-size:44vw; }
+  .sph { gap:10px; } .sph figcaption { font-size:12px; line-height:1.4; }
+  .sfacts li { padding:16px 12px; font-size:15px; } .schain b { font-size:24px; }
+  .console li { font-size:17px; grid-template-columns:36px 1fr; padding:16px 0; } .console ol { padding:10px 20px 18px; } .cbar span { font-size:11px; }
+  .wkwl li { padding:26px 0; } .wkwl b { font-size:20px; }
+  .rb2 { padding:16px 18px; } .rb2.on { transform:none; } .rviz { margin-top:8px; }
+  .lgd { padding:14px 8px; } .norb { margin-top:20px; }
+  .eqi { min-width:0; } .eqr .alogo { width:150px; }
+  .vp .vtx h3 { font-size:30px; } .vp .vtx p { font-size:16px; } .vp.on { min-height:400px; } .vp .vgl { width:240px; }
+  .msh { font-size:8.2vw; } .mt { padding:22px; }
+  .kwb { font-size:52px; }
+  .pgb { padding:40px 0; } .pgh i { font-size:44px; }
+  .mtrack { animation-duration:50s; }
+  .fbig { font-size:9vw; }
+}
+@media (hover:none) {
+  .lsi .lst small { max-height:none; opacity:1; margin-top:8px; }
+  .lnav.lg6 a:hover img, .lxo:hover img, .wko:hover img { transform:none; }
+}
+h1, h2, h3 { text-wrap:balance; }
+@media (max-width:760px) {
+  .zh .hero h1 { font-size:8.2vw; letter-spacing:.02em; } .en .hero h1 { font-size:10.5vw; }
+  .sysl h1 { font-size:8vw; } .dp h2 { font-size:6.2vw; }
+  .phero h1, .adhero h1 { font-size:clamp(30px, 8.6vw, 40px); }
+}
+@media (max-width:760px) { .mfh { font-size:7.6vw; white-space:nowrap; text-wrap:normal; } .en .mfh { white-space:normal; font-size:8.4vw; } }

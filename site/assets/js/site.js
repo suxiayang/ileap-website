@@ -517,3 +517,9 @@
     it.addEventListener('mouseenter', on); it.addEventListener('focus', on);
   });
 })();
+
+/* ── 手机菜单：点任一链接后收起（含本页锚点） ── */
+(function () {
+  var nav = document.getElementById('nav'), dr = document.getElementById('drawer'), bg = nav && nav.querySelector('.burger'); if (!dr) return;
+  dr.addEventListener('click', function (e) { if (!e.target.closest('a')) return; nav.classList.remove('open'); document.body.style.overflow = ''; if (bg) bg.setAttribute('aria-expanded', 'false'); });
+})();
