@@ -190,7 +190,7 @@ def home():
     body = f'''
 <section class="hero" id="top"><canvas id="leap" aria-hidden="true"></canvas>
 <div class="wrap hin">
-<div class="eyebrow rv" style="--d:100ms"><i></i>{S["name"]} · {S["org"]}</div>
+<div class="eyebrow rv" style="--d:100ms"><i></i><span>{S["name"]}</span><span class="eo">{S["org"]}</span></div>
 <h1 class="rv" style="--d:250ms">{t('<span>面向科技变革时代的</span><span class="gr">企业家创新领导力培养</span>', '<span>Innovation leadership</span><span class="gr">for an era of change</span>')}</h1>
 {t("", '<p class="hz rv" style="--d:420ms">For entrepreneurs leading their companies through technological change</p>')}
 <div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>2027</b>{t("第三期招生启动", "Cohort 3 now open")}<span>{ico("arrow")}</span></a><a class="lnk" href="about.html">{t("认识 iLEAP", "Discover iLEAP")}</a></div></div>
