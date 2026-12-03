@@ -27,9 +27,9 @@ VALUES = [
     ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
 ]
 
-III = [("Insight", "洞察", "The power to see", "Spot opportunities", "Understand shifts in technology, markets and industries, and identify innovation opportunities worth exploring for your company."),
-       ("Innovation", "创新", "The power to create", "Choose the path", "Weigh technology, markets, business value and resources; compare innovation paths and judge risk and timing on solid ground."),
-       ("Implementation", "行动", "The power to act", "Plan the action", "Work on real innovation problems in cross-industry groups, turning ideas into a roadmap, resource plan and next steps.")]
+III = [("Insight", "洞察", "Seeing", "Spot opportunities", "Understand shifts in technology, markets and industries, and identify innovation opportunities worth exploring for your company."),
+       ("Innovation", "创新", "Creating", "Choose the path", "Weigh technology, markets, business value and resources; compare innovation paths and judge risk and timing on solid ground."),
+       ("Implementation", "行动", "Acting", "Plan the action", "Work on real innovation problems in cross-industry groups, turning ideas into a roadmap, resource plan and next steps.")]
 
 CROSS = [("Science", "Frontier research", "SUSTech", "Meet front-line scientists in their labs and see how technologies evolve and where they reach commercial tipping points."),
          ("Industry", "Industry ecosystem", "Guangdong–Hong Kong–Macao Greater Bay Area", "Rooted in one of the world's leading advanced-manufacturing and supply-chain hubs, close to real applications and partners."),

@@ -1578,3 +1578,137 @@ h1, h2, h3 { text-wrap:balance; }
   .hfoot::before { content:""; position:absolute; left:0; right:0; top:0; height:1px; background:rgba(127,203,235,.22); }
   .hfoot span:not(.sc) { display:inline; } .hfoot .sc { display:none; }
 }
+
+/* ── 首页“立足南科大”：浅色动态版（照片叠层、滚动点亮的隶属链、光标跟随卡片） ── */
+.susx { background:radial-gradient(46% 55% at 16% 42%, rgba(0,160,215,.13), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(0,114,177,.1), transparent 70%), linear-gradient(180deg, #fff, var(--paper)); overflow:hidden; }
+.susx > .field { z-index:0; opacity:.5; } .susx > .wrap { position:relative; z-index:1; }
+.sxg { display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(44px, 6vw, 96px); align-items:center; }
+.sxdeck { position:relative; aspect-ratio:16/10.4; perspective:1500px; margin:11% 10% 0 0; }
+.sxdeck figure { position:absolute; inset:0; margin:0; border-radius:22px; overflow:hidden; transform-origin:50% 60%; transition:transform 1.1s var(--ease), opacity 1.1s var(--ease), filter 1.1s; box-shadow:0 44px 80px -44px rgba(0,70,135,.55); will-change:transform; }
+.sxdeck img { width:100%; height:100%; object-fit:cover; display:block; }
+.sxdeck figure::after { content:""; position:absolute; inset:0; border-radius:22px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); pointer-events:none; }
+.sxdeck figure[data-pos="0"] { z-index:4; transform:none; opacity:1; }
+.sxdeck figure[data-pos="1"] { z-index:3; transform:translate(9.5%, -9.5%) scale(.92); opacity:.75; filter:saturate(.7) brightness(1.05); }
+.sxdeck figure[data-pos="2"] { z-index:2; transform:translate(18%, -18%) scale(.84); opacity:.42; filter:saturate(.5) brightness(1.1); }
+.sxdeck figure[data-pos="3"] { z-index:5; transform:translate3d(-16%, 10%, 120px) rotate(-5deg) scale(1.04); opacity:0; }
+.sxscan { position:absolute; z-index:6; left:0; right:0; top:0; height:2px; background:#fff; box-shadow:0 0 22px 6px rgba(0,160,215,.75); border-radius:2px; animation:sxScan 6.4s cubic-bezier(.5,0,.5,1) infinite; pointer-events:none; }
+@keyframes sxScan { 0% { top:2%; opacity:0; } 8% { opacity:1; } 46% { top:98%; opacity:1; } 54%, 100% { top:98%; opacity:0; } }
+.sxc { position:absolute; z-index:6; width:26px; height:26px; border:2px solid var(--sky); pointer-events:none; }
+.sxc.a { left:-12px; top:-12px; border-right:0; border-bottom:0; } .sxc.b { right:-12px; top:-12px; border-left:0; border-bottom:0; } .sxc.c { left:-12px; bottom:-12px; border-right:0; border-top:0; } .sxc.d { right:-12px; bottom:-12px; border-left:0; border-top:0; }
+.sxmeta { display:flex; align-items:center; gap:22px; margin:30px 10% 0 0; font-size:15px; color:var(--ink); }
+.sxgeo { font-family:var(--en); font-size:12px; letter-spacing:2px; color:var(--mid); white-space:nowrap; } .sxgeo b { display:block; font-weight:600; color:var(--brand); letter-spacing:3px; margin-top:2px; }
+.sxcap { list-style:none; position:relative; flex:1; height:24px; overflow:hidden; border-left:1px solid var(--line); padding-left:22px; }
+.sxcap li { position:absolute; left:22px; top:0; line-height:24px; white-space:nowrap; opacity:0; transform:translateY(100%); transition:transform .7s var(--ease), opacity .7s; } .sxcap li.on { opacity:1; transform:none; }
+.sxdots { display:flex; gap:8px; } .sxdots button { width:26px; height:3px; padding:0; border:0; border-radius:3px; background:var(--line); cursor:pointer; position:relative; overflow:hidden; }
+.sxdots button::after { content:""; position:absolute; inset:0; background:var(--sky); transform:scaleX(0); transform-origin:left; } .sxdots button.on::after { animation:sxFill var(--sxdur, 3.6s) linear forwards; }
+@keyframes sxFill { to { transform:scaleX(1); } }
+.susx .schain { --p:0; } .susx .sline { background:var(--line); overflow:visible; top:16px; bottom:60px; }
+.susx .sline i { top:0; height:calc(var(--p) * 100%); background:linear-gradient(180deg, var(--brand), var(--sky)); box-shadow:0 0 12px rgba(0,160,215,.6); animation:none; transition:height .25s linear; }
+.susx .sline i::after { content:""; position:absolute; left:50%; bottom:-5px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--sky); box-shadow:0 0 0 4px rgba(0,160,215,.2), 0 0 16px 4px rgba(0,160,215,.7); }
+.susx .schain > li { padding-bottom:46px; opacity:.32; transform:translateX(14px); transition:opacity .7s var(--ease), transform .7s var(--ease); } .susx .schain > li.on { opacity:1; transform:none; }
+.susx .sdot { background:#fff; box-shadow:inset 0 0 0 1px var(--line); transition:box-shadow .6s; } .susx .sdot i { background:var(--line); transition:background .6s; animation:none !important; }
+.susx .schain > li.on .sdot { box-shadow:inset 0 0 0 1px var(--sky), 0 0 0 7px rgba(0,160,215,.12), 0 0 22px rgba(0,160,215,.45); } .susx .schain > li.on .sdot i { background:var(--brand); }
+.susx .schain b { font-size:clamp(26px, 2.7vw, 40px); }
+.susx .suslogo { height:40px; margin:8px 0 0 54px; }
+.susx .sbr { --mx:50%; --my:0%; background:radial-gradient(380px circle at var(--mx) var(--my), rgba(0,160,215,.2), transparent 62%), #fff; box-shadow:inset 0 0 0 1px var(--line), 0 24px 50px -40px rgba(0,70,135,.5); }
+.susx .sbr::before { content:""; position:absolute; inset:0; border-radius:24px; padding:1.500px; background:radial-gradient(240px circle at var(--mx) var(--my), var(--sky), transparent 70%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .4s; pointer-events:none; }
+.susx .sbr:hover { background:radial-gradient(380px circle at var(--mx) var(--my), rgba(0,160,215,.26), transparent 62%), #fff; box-shadow:inset 0 0 0 1px var(--line), 0 34px 60px -36px rgba(0,70,135,.55); } .susx .sbr:hover::before { opacity:1; }
+@media (max-width:1000px) { .sxg { grid-template-columns:1fr; gap:56px; } .sxdeck, .sxmeta { margin-right:7%; } }
+@media (max-width:760px) { .sxdeck { margin-top:12%; } .sxmeta { flex-wrap:wrap; gap:12px 16px; font-size:14px; } .sxcap { flex:1 1 100%; order:3; border-left:0; padding-left:0; } .sxcap li { left:0; } .sxdots { margin-left:auto; } .sxc { width:18px; height:18px; } .sxc.a, .sxc.c { left:-7px; } .sxc.b, .sxc.d { right:-7px; } .sxc.a, .sxc.b { top:-7px; } .sxc.c, .sxc.d { bottom:-7px; } .susx .suslogo { margin-left:0; height:auto; width:min(280px, 100%); } }
+@media (prefers-reduced-motion: reduce) { .sxscan { animation:none; display:none; } .sxdeck figure, .susx .schain > li { transition:none; } .susx .schain > li { opacity:1; transform:none; } }
+
+/* ── 立足南科大：科研 × 产业“咬合”一块 ── */
+.sxdna { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px, 6vw, 96px); align-items:center; margin-top:96px; padding-top:80px; border-top:1px solid var(--line); }
+.sxdt .lab { color:var(--mid); }
+.sxdt h3 { font-size:clamp(26px, 2.9vw, 42px); line-height:1.4; font-weight:600; color:var(--brand); margin:22px 0 18px; text-wrap:balance; }
+.sxdt p { font-size:19px; line-height:1.8; max-width:560px; }
+.sx3 { list-style:none; display:flex; gap:0; margin-top:38px; border-top:1px solid var(--line); }
+.sx3 li { flex:1; padding:20px 0 0; position:relative; } .sx3 li + li { padding-left:22px; border-left:1px solid var(--line); }
+.sx3 li::before { content:""; position:absolute; left:0; top:-1px; width:100%; height:2px; background:var(--g1); transform:scaleX(0); transform-origin:left; animation:sx3 6s var(--ease) infinite; animation-delay:calc(var(--k) * 2s); }
+.sx3 b { display:block; font-size:clamp(26px, 2.6vw, 38px); font-weight:700; color:var(--brand); line-height:1.2; } .sx3 span { font-family:var(--en); font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--mid); }
+.en .sx3 b { font-size:clamp(18px, 1.7vw, 24px); } .en .sx3 span { font-family:var(--cn); letter-spacing:4px; font-size:14px; }
+@keyframes sx3 { 0% { transform:scaleX(0); } 12%, 33% { transform:scaleX(1); transform-origin:left; } 34% { transform-origin:right; } 45%, 100% { transform:scaleX(0); transform-origin:right; } }
+.sxgear { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 30px 40px rgba(0,70,135,.18)); }
+.sxgear .ga, .sxgear .gb { transform-box:fill-box; transform-origin:center; animation:sxSpin 36s linear infinite; } .sxgear .gb { animation-direction:reverse; }
+@keyframes sxSpin { to { transform:rotate(360deg); } }
+.sxgear text { font-family:var(--cn); font-size:21px; font-weight:700; fill:var(--brand); letter-spacing:1px; } .en .sxgear text { font-family:var(--en); font-size:15px; font-weight:600; letter-spacing:0; }
+.sxgear .gm { fill:#fff; stroke:var(--sky); stroke-width:2; filter:drop-shadow(0 0 8px var(--sky)); animation:sxPulse 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes sxPulse { 50% { transform:scale(1.7); opacity:.55; } }
+@media (max-width:1000px) { .sxdna { grid-template-columns:1fr; margin-top:64px; padding-top:56px; } .sxgw { max-width:520px; } }
+@media (max-width:760px) { .sxdt p { font-size:17px; } .sx3 li + li { padding-left:14px; } .sx3 { margin-top:28px; } }
+@media (prefers-reduced-motion: reduce) { .sxgear .ga, .sxgear .gb, .sxgear .gm, .sx3 li::before { animation:none; } }
+
+/* ── 立足南科大：上半块深蓝（照片＋隶属链），下半块浅色（咬合＋卡片） ── */
+.sxd { background:radial-gradient(50% 60% at 18% 45%, rgba(0,114,177,.34), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(0,70,135,.5), transparent 70%), linear-gradient(180deg, var(--night2), var(--night)); }
+.sxd > .field { z-index:0; opacity:.5; }
+.sxd .sxdeck figure { box-shadow:0 50px 90px -50px rgba(0,0,0,.9); } .sxd .sxdeck figure::after { box-shadow:inset 0 0 0 1px rgba(127,203,235,.35); }
+.sxd .sxdeck figure[data-pos="1"] { filter:saturate(.6) brightness(.75); } .sxd .sxdeck figure[data-pos="2"] { filter:saturate(.4) brightness(.6); }
+.sxd .sxmeta { color:var(--pale); } .sxd .sxgeo { color:var(--lt); } .sxd .sxgeo b { color:#fff; } .sxd .sxcap { border-left-color:var(--dline); } .sxd .sxdots button { background:rgba(127,203,235,.28); }
+.sxd .sline { background:rgba(127,203,235,.16); } .sxd .sline i::after { background:#fff; box-shadow:0 0 16px 5px var(--sky); }
+.sxd .sdot { background:var(--night2); box-shadow:inset 0 0 0 1px rgba(127,203,235,.3); } .sxd .sdot i { background:rgba(127,203,235,.4); }
+.sxd .schain > li.on .sdot { box-shadow:inset 0 0 0 1px var(--sky), 0 0 0 7px rgba(0,160,215,.14), 0 0 26px rgba(0,160,215,.6); } .sxd .schain > li.on .sdot i { background:#fff; }
+.sxd .schain em { color:var(--lt); } .sxd .schain b { color:#fff; } .sxd .schain p { color:var(--pale); }
+.sxd .schain > li:last-child b { background:linear-gradient(100deg, #fff 10%, var(--lt) 55%, var(--sky)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sxd .sft li { color:var(--pale); background:rgba(127,203,235,.08); border-color:rgba(127,203,235,.28); }
+.sxd .suslogo { opacity:.92; }
+.sxl .sxdna { margin-top:0; padding-top:0; border-top:0; }
+
+/* ── 首页三个 I：交互——悬停/点按展开当前卡片，光斑与圆环跟随光标，卡片随光标微微倾斜 ── */
+.ig3 { perspective:1400px; }
+.icard { --mx:70%; --my:0%; --px:0; --py:0; --rx:0deg; --ry:0deg; cursor:pointer; background:radial-gradient(360px circle at var(--mx) var(--my), rgba(0,160,215,.2), transparent 62%), var(--paper); transform:rotateX(var(--rx)) rotateY(var(--ry)); transition:transform .35s var(--ease), box-shadow .5s, flex-grow .7s var(--ease), background-color .5s; will-change:transform; }
+.icard:hover { transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px); }
+.icard::before { transform:translate(calc(var(--px) * 26px), calc(var(--py) * 26px)); transition:transform .5s var(--ease); }
+.icard:hover::before { transform:translate(calc(var(--px) * 26px), calc(var(--py) * 26px)) scale(1.15); }
+.icard::after { content:""; position:absolute; right:-70px; top:-70px; width:220px; height:220px; border-radius:50%; border:1px solid var(--sky); opacity:0; pointer-events:none; }
+.icard.act { background-color:#fff; background:radial-gradient(360px circle at var(--mx) var(--my), rgba(0,160,215,.24), transparent 62%), #fff; box-shadow:0 34px 64px -34px rgba(0,70,135,.45), inset 0 0 0 1px rgba(0,160,215,.35); }
+.icard.act::after { animation:iRipple 2.4s ease-out 1; }
+@keyframes iRipple { 0% { transform:scale(.7); opacity:.6; } 100% { transform:scale(2.2); opacity:0; } }
+.iw u { display:inline-block; transition:transform .6s var(--ease), text-shadow .6s; transform-origin:50% 80%; }
+.icard.act .iw u { transform:scale(1.18); text-shadow:0 0 22px rgba(0,160,215,.55); }
+.icard .inum { transition:color .5s; } .icard.act .inum { color:var(--sky); }
+.icard p, .icard .more { transition:opacity .5s var(--ease), transform .6s var(--ease); }
+.icard:not(.act) p, .icard:not(.act) .more { opacity:0; transform:translateY(14px); pointer-events:none; }
+.icard .iw { white-space:nowrap; transition:opacity .5s, font-size .6s var(--ease); } .icard:not(.act) .iw { opacity:.75; }
+@media (min-width:1001px) { .icard:not(.act) .iw { font-size:clamp(24px, 2.25vw, 34px); } }
+@media (min-width:1001px) { .ig3 { display:flex; gap:18px; } .ig3 .icard { flex:1 1 0; min-width:0; } .ig3 .icard.act { flex-grow:1.85; } .icard p { max-width:440px; } }
+@media (max-width:1000px) { .icard:not(.act) p, .icard:not(.act) .more { display:none; } .icard h3 { padding-top:24px; } }
+@media (prefers-reduced-motion: reduce) { .icard, .icard:hover { transform:none; } .icard.act::after { animation:none; } }
+
+/* ── 立足南科大：左侧保留照片叠层；右侧改为与照片联动的三行，去掉节点线和背景连线 ── */
+.sxd { background:radial-gradient(60% 70% at 20% 50%, rgba(0,114,177,.24), transparent 70%), linear-gradient(180deg, var(--night2), var(--night)); }
+.sxrows { list-style:none; }
+.sxrows li { position:relative; display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:baseline; padding:30px 0 30px; border-top:1px solid rgba(127,203,235,.2); cursor:pointer; opacity:.42; transition:opacity .6s var(--ease), padding .6s var(--ease); outline:0; }
+.sxrows li:last-child { border-bottom:1px solid rgba(127,203,235,.2); }
+.sxrows li.on { opacity:1; padding-left:14px; }
+.sxrows li:hover { opacity:1; }
+.sxrl { position:absolute; left:0; top:-1px; width:100%; height:2px; background:linear-gradient(90deg, var(--sky), var(--lt)); transform:scaleX(0); transform-origin:left; }
+.sxrows li.on .sxrl { animation:sxFill var(--sxdur, 3.6s) linear forwards; }
+.sxrows em { font-style:normal; font-size:13px; font-weight:600; letter-spacing:3px; color:var(--lt); }
+.sxrows b { display:block; font-size:clamp(26px, 2.6vw, 38px); font-weight:600; color:#fff; line-height:1.3; }
+.sxrows p { font-size:16px; color:var(--pale); margin-top:6px; }
+.sxd .suslogo { margin:34px 0 0 0; height:38px; }
+@media (max-width:760px) { .sxrows li { grid-template-columns:1fr; gap:4px; padding:22px 0; } .sxrows li.on { padding-left:0; } .sxd .suslogo { height:auto; width:min(280px, 100%); } }
+@media (prefers-reduced-motion: reduce) { .sxrows li { opacity:1; } .sxrows li.on .sxrl { animation:none; transform:scaleX(1); } }
+
+/* ── 立足南科大上半块：浅蓝底（不用深蓝，也不是白），下半块保持近白 ── */
+.sxb { background:radial-gradient(55% 65% at 18% 48%, rgba(0,160,215,.2), transparent 70%), radial-gradient(45% 55% at 100% 0%, rgba(127,203,235,.28), transparent 70%), linear-gradient(180deg, #E6F3FB, #D9ECF8); }
+.sxl { background:#fff; }
+.sxb .sxdeck figure { box-shadow:0 46px 80px -46px rgba(0,70,135,.6); }
+.sxb .sxcap { border-left-color:rgba(0,70,135,.2); } .sxb .sxdots button { background:rgba(0,70,135,.18); }
+.sxb .sxrows li { border-top-color:rgba(0,70,135,.18); } .sxb .sxrows li:last-child { border-bottom-color:rgba(0,70,135,.18); }
+.sxb .sxrows li { opacity:.5; } .sxb .sxrows li.on, .sxb .sxrows li:hover { opacity:1; }
+.sxb .sxrl { background:var(--g1); }
+.sxb .sxrows em { color:var(--mid); } .sxb .sxrows b { color:var(--brand); } .sxb .sxrows p { color:var(--ink); }
+.sxb .suslogo { margin:34px 0 0 0; height:40px; }
+@media (max-width:760px) { .sxb .suslogo { height:auto; width:min(280px, 100%); } }
+
+/* ── 首页头图升级：去掉网格与节点网，换成缓慢流动的光晕＋地平线光弧；内容随滚动上浮淡出 ── */
+.hero { background:linear-gradient(180deg, #010B1A 0%, #021427 55%, #03203F 100%); }
+.hero::before { z-index:1; background:radial-gradient(70% 46% at 62% 104%, rgba(0,160,215,.34), transparent 70%), radial-gradient(40% 40% at 8% 6%, rgba(0,70,135,.42), transparent 70%); }
+.hero::after { inset:-18%; z-index:1; background-image:radial-gradient(34% 30% at 72% 58%, rgba(0,160,215,.2), transparent 70%), radial-gradient(28% 30% at 90% 26%, rgba(0,70,135,.55), transparent 70%), radial-gradient(26% 28% at 36% 86%, rgba(0,114,177,.3), transparent 70%); background-size:auto; -webkit-mask-image:none; mask-image:none; filter:blur(24px); animation:heroAur 24s ease-in-out infinite alternate; }
+@keyframes heroAur { from { transform:translate3d(-3%, 2%, 0) scale(1); } to { transform:translate3d(4%, -3%, 0) scale(1.12); } }
+#leap { z-index:2; }
+.hero .hin { transform:translateY(calc(var(--hs, 0) * -80px)); opacity:calc(1 - var(--hs, 0) * 1.6); }
+.hero .hfoot { opacity:calc(1 - var(--hs, 0) * 3); }
+@media (min-width:761px) { #leap { -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.6) 34%, #000 62%); mask-image:linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.6) 34%, #000 62%); } }
+@media (prefers-reduced-motion: reduce) { .hero::after { animation:none; } .hero .hin { transform:none; opacity:1; } }

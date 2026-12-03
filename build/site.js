@@ -60,8 +60,94 @@
     new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(frame); } else if (!v) run = false; }).observe(cv);
     if (reduce) { for (var w = 0; w < 40; w++) frame(w * 16); } else requestAnimationFrame(frame);
   }
-  field($('#leap'), { density: 1, lift: 1, cx: .6 });
-  $$('.field:not([data-v])').forEach(function (c) { field(c, { density: .55, lift: .7, cx: .72 }); });
+  /* ── 首页头图：飞跃弧线升级版——地平线光弧、周期掠过的“飞跃”光点、景深、指针视差、滚动抬升 ── */
+  function leapHero(cv, opt) {
+    if (!cv || !cv.getContext) return; opt = opt || { d: 1, l: 1, cx: .6 };
+    var ctx = cv.getContext('2d'), hero = cv.parentElement, W, H, arcs = [], dust = [], bok = [], K = 0;
+    var mx = 0, my = 0, on = false, down = false, tx = 0, ty = 0, sx = 0, sy = 0, sc = 0, lastS = -1, run = true, t0 = null, mob = false;
+    var comet = { t: -1, next: 350 };
+    var C1 = [0, 70, 135], C2 = [0, 160, 215], C3 = [205, 238, 252];
+    function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+    function size() {
+      var dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mob = W < 760; K = Math.round((mob ? 20 : 38) * opt.d); var per = mob ? 9 : 15; arcs = [];
+      for (var k = 0; k < K; k++) {
+        var a = { k: k, z: k / K, rx: W * (0.56 + k * 0.0065), ry: H * (0.5 + k * 0.0095) * opt.l, cx: W * (mob ? 0.5 : opt.cx), cy: H * (1.02 + k * 0.004), p: [], gx: W * .6, gy: H * .5, ga: 0, gs: 190, vx: 0, vy: 0, va: 0, vs: 0 };
+        for (var j = 0; j < per; j++) a.p.push({ t: Math.random(), v: 0.0006 + Math.random() * 0.0016, s: 0.6 + Math.random() * 1.5 });
+        arcs.push(a);
+      }
+      dust = []; for (var d = 0; d < (mob ? 22 : 54); d++) dust.push({ x: Math.random(), y: Math.random() * .72, ph: Math.random() * 6.28, z: .3 + Math.random() * .7 });
+      bok = []; for (var b = 0; b < (mob ? 4 : 9); b++) bok.push({ a: K - 1 - (Math.random() * 10 | 0), t: Math.random(), v: 0.0003 + Math.random() * 0.0005, r: 5 + Math.random() * 9 });
+    }
+    function pt(a, t, tm) {
+      var ang = Math.PI * (1.08 + t * 0.84), par = 1 + a.k * 0.09;
+      var x = a.cx + a.rx * Math.cos(ang) + sx * 9 * par, y = a.cy + a.ry * Math.sin(ang) + sy * 6 * par - sc * H * (0.16 + a.z * 0.14);
+      var dx = a.gx - x, dy = a.gy - y, d2 = dx * dx + dy * dy, dist = Math.sqrt(d2) || 1, amt = 52 * a.ga; if (amt > dist * .8) amt = dist * .8;
+      var w = Math.exp(-d2 / (2 * a.gs * a.gs)) * amt / dist;
+      return [x + dx * w + Math.sin(tm * 0.0006 + a.k * 0.3) * 4, y + dy * w];
+    }
+    function limb(tm, R) {
+      var A = arcs[0], n = 64, g = ctx.createLinearGradient(A.cx - A.rx, 0, A.cx + A.rx, 0);
+      [[1.2, .05], [5, .012], [16, .005]].forEach(function (L) {
+        g = ctx.createLinearGradient(A.cx - A.rx, 0, A.cx + A.rx, 0);
+        g.addColorStop(0, 'rgba(0,114,177,0)'); g.addColorStop(.3, 'rgba(0,160,215,' + L[1] + ')'); g.addColorStop(.62, 'rgba(205,238,252,' + (L[1] * 1.7) + ')'); g.addColorStop(.9, 'rgba(0,160,215,' + L[1] + ')'); g.addColorStop(1, 'rgba(0,114,177,0)');
+        ctx.beginPath(); for (var s = 0; s <= n * R; s++) { var q = pt(A, s / n, tm); s ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+        ctx.strokeStyle = g; ctx.lineWidth = L[0]; ctx.stroke();
+      });
+    }
+    function frame(tm) {
+      if (!run) return;
+      if (t0 === null) t0 = tm; var el = tm - t0, R = reduce ? 1 : Math.min(1, el / 1900); R = 1 - Math.pow(1 - R, 3);
+      sx += (tx - sx) * .05; sy += (ty - sy) * .05; sc = Math.min(1, Math.max(0, (window.pageYOffset || 0) / (H || 1)));
+      if (Math.abs(sc - lastS) > .004) { lastS = sc; hero.style.setProperty('--hs', sc.toFixed(3)); }
+      /* 每条弧各自是一根弹簧：被指针“引力”吸过去，按下时拉得更开，松开或移走时回弹并余振 */
+      for (var g = 0; g < arcs.length; g++) {
+        var G = arcs[g], st = .13 - G.z * .075, dm = .8 + G.z * .06, ta = on ? (down ? 2.3 : 1) : 0, ts = down ? 280 : 190;
+        G.vx = (G.vx + (mx - G.gx) * st) * dm; G.gx += G.vx; G.vy = (G.vy + (my - G.gy) * st) * dm; G.gy += G.vy;
+        G.va = (G.va + (ta - G.ga) * (st * .7)) * (dm + .06); G.ga += G.va; G.vs = (G.vs + (ts - G.gs) * .08) * .8; G.gs += G.vs;
+      }
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var d = 0; d < dust.length; d++) { var D = dust[d], al = .05 * (.5 + .5 * Math.sin(tm * .0011 + D.ph)) * D.z; ctx.fillStyle = 'rgba(205,238,252,' + al.toFixed(3) + ')'; ctx.fillRect(D.x * W + sx * 14 * D.z, D.y * H + sy * 10 * D.z - sc * H * .08, 1.3, 1.3); }
+      limb(tm, R);
+      var ce = -9;
+      if (!reduce) {
+        if (comet.t < 0 && el > comet.next) comet.t = 0;
+        if (comet.t >= 0) { comet.t += 1 / 150; ce = comet.t * comet.t * (3 - 2 * comet.t); if (comet.t >= 1) { comet.t = -1; comet.next = el + 6200; ce = -9; } }
+      }
+      for (var k = 0; k < arcs.length; k++) {
+        var A = arcs[k], near = 1 - A.z * .55;
+        for (var m = 0; m < A.p.length; m++) {
+          var P = A.p[m]; if (!reduce) { P.t += P.v; if (P.t > 1) P.t -= 1; }
+          if (P.t > R) continue;
+          var q2 = pt(A, P.t, tm), lift = Math.sin(P.t * Math.PI), bst = ce > -1 ? Math.exp(-(P.t - ce) * (P.t - ce) / .0022) * near : 0;
+          var c = P.t < .55 ? mix(C1, C2, P.t / .55) : mix(C2, C3, (P.t - .55) / .45); if (bst > .02) c = mix(c, C3, Math.min(1, bst));
+          ctx.fillStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + Math.min(1, 0.22 + 0.78 * lift * near + bst * .7).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(q2[0], q2[1], P.s * (0.6 + lift * 0.8) * (1 + bst * 1.3), 0, 6.283); ctx.fill();
+        }
+      }
+      for (var b = 0; b < bok.length; b++) { var B = bok[b]; if (!reduce) { B.t += B.v; if (B.t > 1) B.t -= 1; } if (B.t > R) continue; var qb = pt(arcs[B.a], B.t, tm), gb = ctx.createRadialGradient(qb[0], qb[1], 0, qb[0], qb[1], B.r); gb.addColorStop(0, 'rgba(127,203,235,' + (.02 * Math.sin(B.t * Math.PI)).toFixed(3) + ')'); gb.addColorStop(1, 'rgba(127,203,235,0)'); ctx.fillStyle = gb; ctx.beginPath(); ctx.arc(qb[0], qb[1], B.r, 0, 6.283); ctx.fill(); }
+      if (ce > -1) {
+        var h = pt(arcs[Math.min(5, K - 1)], ce, tm), fade = Math.sin(Math.min(1, ce * 6) * 1.5708) * Math.sin(Math.min(1, (1 - ce) * 5) * 1.5708);
+        var gh = ctx.createRadialGradient(h[0], h[1], 0, h[0], h[1], 26); gh.addColorStop(0, 'rgba(205,238,252,' + (.34 * fade).toFixed(3) + ')'); gh.addColorStop(1, 'rgba(0,160,215,0)');
+        ctx.fillStyle = gh; ctx.beginPath(); ctx.arc(h[0], h[1], 26, 0, 6.283); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,' + fade.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(h[0], h[1], 2.8, 0, 6.283); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    size(); addEventListener('resize', size);
+    function mv(e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; tx = mx / r.width - .5; ty = my / r.height - .5; on = true; }
+    hero.addEventListener('pointermove', mv);
+    hero.addEventListener('pointerdown', function (e) { mv(e); down = true; });
+    addEventListener('pointerup', function (e) { down = false; if (e.pointerType === 'touch') on = false; });
+    addEventListener('pointercancel', function () { down = false; on = false; });
+    hero.addEventListener('pointerleave', function () { on = false; down = false; tx = ty = 0; });
+    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(frame); } else if (!v) run = false; }).observe(cv);
+    if (reduce) { for (var w = 0; w < 30; w++) frame(w * 16); } else requestAnimationFrame(frame);
+  }
+  leapHero($('#leap'));
+  $$('.field:not([data-v])').forEach(function (c) { leapHero(c, { d: .6, l: .7, cx: .72 }); });
 
   /* ── 导航：滚动变实底、下滑隐藏上滑出现、移动端抽屉 ── */
   var nav = $('#nav'), last = 0, burger = $('.burger');
@@ -217,4 +303,59 @@
     }, { rootMargin: '120px' });
     vids.forEach(function (v) { v.muted = true; io.observe(v); });
   }
+})();
+
+/* ── 首页“立足南科大”：照片叠层轮转、随滚动点亮的隶属链、光标跟随的卡片 ── */
+(function () {
+  var sec = document.querySelector('.susx'); if (!sec) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var figs = [].slice.call(sec.querySelectorAll('.sxdeck figure')), caps = [].slice.call(sec.querySelectorAll('.sxcap li')), dots = [].slice.call(sec.querySelectorAll('.sxdots button'));
+  var rows = [].slice.call(sec.querySelectorAll('.sxrows li'));
+  var n = figs.length, cur = 0, timer = null, DUR = 3800;
+  function show(k) {
+    cur = (k + n) % n;
+    figs.forEach(function (f, i) { var pos = (i - cur + n) % n; f.dataset.pos = pos === n - 1 && n > 3 ? 3 : Math.min(pos, 2); });
+    caps.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
+    dots.forEach(function (d, i) { d.classList.remove('on'); if (i === cur) { void d.offsetWidth; d.classList.add('on'); } });
+    rows.forEach(function (r) { var on = r.dataset.ph.split(',').indexOf(String(cur)) >= 0; r.classList.remove('on'); if (on) { void r.offsetWidth; r.classList.add('on'); } });
+  }
+  function start() { stop(); if (!reduce) timer = setInterval(function () { show(cur + 1); }, DUR); }
+  function stop() { clearInterval(timer); timer = null; }
+  sec.style.setProperty('--sxdur', DUR + 'ms');
+  dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.i); start(); }); });
+  var deck = sec.querySelector('.sxdeck'); if (deck) deck.addEventListener('click', function () { show(cur + 1); start(); });
+  rows.forEach(function (r) {
+    var first = +r.dataset.ph.split(',')[0];
+    function go() { stop(); if (r.dataset.ph.split(',').indexOf(String(cur)) < 0) show(first); }
+    r.addEventListener('mouseenter', go); r.addEventListener('focus', go); r.addEventListener('click', function () { show(first); start(); });
+    r.addEventListener('mouseleave', start);
+  });
+  show(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: .2 }).observe(sec);
+  else start();
+
+  [].slice.call(document.querySelectorAll('.susx .sbr')).forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+})();
+
+/* ── 首页三个 I：悬停/点按展开，光斑、圆环与倾斜跟随光标 ── */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ig3 .icard')); if (!cards.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function open(k) { cards.forEach(function (c, i) { var on = i === k; if (on && !c.classList.contains('act')) { c.classList.remove('act'); void c.offsetWidth; } c.classList.toggle('act', on); c.setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
+  open(0);
+  cards.forEach(function (c, i) {
+    c.addEventListener('mouseenter', function () { if (fine) open(i); });
+    c.addEventListener('focus', function () { open(i); });
+    c.addEventListener('click', function (e) { if (!c.classList.contains('act')) { e.preventDefault(); open(i); } });
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      c.style.setProperty('--px', (x - .5).toFixed(3)); c.style.setProperty('--py', (y - .5).toFixed(3));
+      if (fine && !reduce) { c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); }
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--px', 0); c.style.setProperty('--py', 0); });
+  });
 })();

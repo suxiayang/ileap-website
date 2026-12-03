@@ -162,27 +162,58 @@ def alogo(kind="v", tone="color", cls="", label="iLEAP 企业家培养计划", t
     return f'<div class="alogo alogo-{kind} {cls}" data-tone="{tone}" style="aspect-ratio:{ar[0]}/{ar[1]}" role="img" aria-label="{label}">{"".join(out)}</div>'
 
 # ── iLEAP × 南方科技大学：说明项目与学校的关系（首页、关于页共用） ──
-def sustech_block(sid="sustech"):
+def sustech_block(sid="sustech", x=False):
     chain = [(t("学校", "University"), t("南方科技大学", "SUSTech"), t("深圳创办的公办新型研究型大学", "A public research university founded in Shenzhen")),
              (t("学院", "School"), t("创新创业学院", "School of Innovation and Entrepreneurship"), t("2016 年设立，突出研究、创新与企业家精神", "Founded in 2016, focused on research, innovation and entrepreneurship")),
              (t("项目", "Program"), t("iLEAP 企业家培养计划", "iLEAP Business Leaders Program"), t("学院面向企业家的创新领导力培养项目", "The School&rsquo;s innovation leadership program for entrepreneurs"))]
-    brings = [(t("科研源头", "The source of research"), t("前沿实验室就在校园里。Lab 研学从这里出发，走进科研一线。", "Frontier labs are right on campus. Frontier Lab starts here, at the front line of research."), "lab.html", t("前沿 Lab", "Frontier Lab")),
-              (t("科学家网络", "A network of scientists"), t("院士与领衔科学家走进课堂，与企业家面对面交流。", "Academicians and lead scientists come into the classroom to talk with entrepreneurs face to face."), "faculty.html", t("导师与专家", "Mentors")),
-              (t("湾区产业腹地", "The Bay Area&rsquo;s industrial heartland"), t("立足深圳，背靠粤港澳大湾区的先进制造与供应链。", "Based in Shenzhen, backed by the Greater Bay Area&rsquo;s advanced manufacturing and supply chains."), "program.html", t("研修体系", "Program"))]
+    brings = [(t("领军科学家", "Leading scientists"), t("汇聚一批兼具国际顶尖科研背景与产业实践经验的领军科学家。", "A community of leading scientists with world-class research records and hands-on industry experience."), "faculty.html", t("导师与专家", "Mentors")),
+              (t("硬科技原创突破", "Original breakthroughs in deep tech"), t("在人工智能、新材料、先进制造、生物医药等硬科技领域持续输出原创突破。", "A steady stream of original breakthroughs in AI, new materials, advanced manufacturing and biomedicine."), "lab.html", t("前沿 Lab", "Frontier Lab")),
+              (t("成果转化生态", "A market-driven transfer ecosystem"), t("构建了高度市场化的成果转化与产学研协同生态，连接实验室与产业。", "A highly market-driven ecosystem for technology transfer and university&ndash;industry collaboration, linking labs with industry."), "program.html", t("研修体系", "Program"))]
+    lead = t("诞生于深圳这座全球硬件与产业创新高地，南方科技大学以“创知、创新、创业”为办学特色，用十余年时间跻身国家“双一流”建设高校行列，成为中国高等教育改革与新型研究型大学的标杆。", "Born in Shenzhen, a global hub of hardware and industrial innovation, SUSTech is built on research, innovation and entrepreneurship. In little more than a decade it joined China&rsquo;s national &ldquo;Double First-Class&rdquo; universities and became a benchmark for higher-education reform and the new research university.")
     facts = [t("国家“双一流”建设高校", "National &ldquo;Double First-Class&rdquo; university"), t("校训：明德求是，日新自强", "Motto: virtue, truth and constant renewal"), t("深圳 · 粤港澳大湾区", "Shenzhen · Greater Bay Area")]
     sft = '<ul class="sft">' + "".join(f"<li>{x}</li>" for x in facts) + "</ul>"
     ch = "".join(f'<li class="rv" style="--d:{i*160}ms"><span class="sdot"><i></i></span><em>{a}</em><b>{b}</b><p>{c}</p>{sft if i == 0 else ""}</li>' for i, (a, b, c) in enumerate(chain))
     br = "".join(f'<a class="sbr rv" style="--d:{i*110}ms" href="{h}"><span>0{i+1}</span><b>{a}</b><p>{b}</p><i>{l} {ico("arrow")}</i></a>' for i, (a, b, h, l) in enumerate(brings))
     photos = [("brand/campus_wide.jpg", t("南方科技大学校园", "SUSTech campus")), ("brand/sustech_gate.jpg", t("南方科技大学", "SUSTech")), ("gallery/课堂_大讲堂.jpg", t("校园里的 iLEAP 课堂", "An iLEAP class on campus")), ("gallery/课堂_对话访谈.jpg", t("科学家与企业家同堂", "Scientists and entrepreneurs in one room"))]
     ph = "".join(f'<figure class="sp{i} rv" style="--d:{i*100}ms"><div><img src="assets/img/{f}" alt="{c}" loading="lazy"></div><figcaption>{c}</figcaption></figure>' for i, (f, c) in enumerate(photos))
-    return f"""<section class="sus" id="{sid}"><div class="wrap">{sh(t("iLEAP × SUSTech · 立足南科大", "iLEAP × SUSTech"), t("生长在南方科技大学", "Rooted at SUSTech"), t("iLEAP 由南方科技大学创新创业学院主办。课堂、实验室与导师，都来自这所立足深圳的研究型大学。", "iLEAP is hosted by the SUSTech School of Innovation and Entrepreneurship. Its classrooms, labs and mentors all come from this research university in Shenzhen."), True)}
+    if x:   # 首页：浅色动态版——照片叠层自动轮转、随滚动点亮的隶属链、光标跟随的卡片
+        deck = "".join(f'<figure data-pos="{i}"><img src="assets/img/{f}" alt="{c}" loading="lazy"></figure>' for i, (f, c) in enumerate(photos))
+        caps = "".join(f'<li{" class=on" if i == 0 else ""}>{c}</li>' for i, (f, c) in enumerate(photos))
+        dots = "".join(f'<button type="button" data-i="{i}"{" class=on" if i == 0 else ""} aria-label="{c}"></button>' for i, (f, c) in enumerate(photos))
+        import math
+        def gear(cx, cy, off, n=12, rr=90, ro=110):
+            d = []
+            for k in range(n):
+                a = off + k * 360 / n
+                pts = [(rr, a - 7.5), (ro, a - 4.4), (ro, a + 4.4), (rr, a + 7.5)]
+                xy = [(cx + r * math.cos(math.radians(g)), cy + r * math.sin(math.radians(g))) for r, g in pts]
+                d.append(("M" if k == 0 else f"A{rr} {rr} 0 0 1 ") + f"{xy[0][0]:.1f} {xy[0][1]:.1f}L{xy[1][0]:.1f} {xy[1][1]:.1f}A{ro} {ro} 0 0 1 {xy[2][0]:.1f} {xy[2][1]:.1f}L{xy[3][0]:.1f} {xy[3][1]:.1f}")
+            x0 = cx + rr * math.cos(math.radians(off - 7.5)); y0 = cy + rr * math.sin(math.radians(off - 7.5))
+            return "".join(d) + f"A{rr} {rr} 0 0 1 {x0:.1f} {y0:.1f}Z"
+        g1, g2 = t(("科研源头", "创新"), ("Research", "at the source")), t(("产业真实", "需求"), ("Real needs", "of industry"))
+        gears = f'''<svg class="sxgear" viewBox="0 0 440 250" role="img" aria-label="{t("科研源头创新与产业真实需求紧密咬合", "Research at the source, geared to the real needs of industry")}"><defs><linearGradient id="sxg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#004687"/><stop offset="1" stop-color="#0072B1"/></linearGradient><linearGradient id="sxg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A0D7"/><stop offset="1" stop-color="#7FCBEB"/></linearGradient></defs>
+<g class="ga"><path d="{gear(120, 125, 0)}" fill="url(#sxg1)" fill-opacity=".1" stroke="url(#sxg1)" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="125" r="66" fill="#fff" stroke="#004687" stroke-width="1.2" stroke-dasharray="3 7"/></g>
+<g class="gb"><path d="{gear(320, 125, 195)}" fill="url(#sxg2)" fill-opacity=".14" stroke="url(#sxg2)" stroke-width="2" stroke-linejoin="round"/><circle cx="320" cy="125" r="66" fill="#fff" stroke="#00A0D7" stroke-width="1.2" stroke-dasharray="3 7"/></g>
+<circle class="gm" cx="220" cy="125" r="5"/>
+<text x="120" y="119" text-anchor="middle">{g1[0]}</text><text x="120" y="145" text-anchor="middle">{g1[1]}</text><text x="320" y="119" text-anchor="middle">{g2[0]}</text><text x="320" y="145" text-anchor="middle">{g2[1]}</text></svg>'''
+        tri = "".join(f'<li style="--k:{k}"><b>{a}</b><span>{b}</span></li>' for k, (a, b) in enumerate([(t("创知", "Research"), t("Knowledge", "创知")), (t("创新", "Innovation"), t("Innovation", "创新")), (t("创业", "Entrepreneurship"), t("Entrepreneurship", "创业"))]))
+        dna = f'''<div class="sxdna"><div class="sxdt"><div class="lab rv">{t("不同于传统象牙塔", "Not an ivory tower")}</div><h3 class="rv" style="--d:100ms">{t("从建校之初，<br>就把“科研源头创新”<br>与“产业真实需求”紧密咬合。", "From day one, research at the source has been geared to the real needs of industry.")}</h3><p class="rv" style="--d:200ms">{t("让实验室里的前沿科学，真正成为企业穿越周期的底层支撑。", "So that frontier science from the lab becomes the foundation that carries companies through every cycle.")}</p><ul class="sx3 rv" style="--d:300ms">{tri}</ul></div><div class="sxgw rv" style="--d:160ms">{gears}</div></div>'''
+        rows = "".join(f'<li data-ph="{ph_}" tabindex="0"><i class="sxrl"></i><em>{a}</em><div><b>{b}</b><p>{c}</p></div></li>' for (a, b, c), ph_ in zip(chain, ("0,1", "2", "3")))
+        chx = "".join(f'<li><span class="sdot"><i></i></span><em>{a}</em><b>{b}</b><p>{c}</p></li>' for i, (a, b, c) in enumerate(chain))
+        return f"""<section class="sus susx sxb" id="{sid}"><div class="wrap">{sh(t("iLEAP × SUSTech · 立足南科大", "iLEAP × SUSTech"), t("生长在南方科技大学", "Rooted at SUSTech"), lead, True)}
+<div class="sxg"><div class="sxstage rv"><div class="sxdeck" data-tilt>{deck}<i class="sxscan"></i><span class="sxc a"></span><span class="sxc b"></span><span class="sxc c"></span><span class="sxc d"></span></div>
+<div class="sxmeta"><span class="sxgeo">22.60°N · 114.00°E<b>SHENZHEN</b></span><ul class="sxcap">{caps}</ul><div class="sxdots">{dots}</div></div></div>
+<div class="sxchain"><ol class="sxrows">{rows}</ol></div></div></div></section>
+<section class="sus susx sxl"><div class="wrap">{dna}
+<div class="sbrs">{br}</div></div></section>"""
+    return f"""<section class="sus" id="{sid}"><div class="wrap">{sh(t("iLEAP × SUSTech · 立足南科大", "iLEAP × SUSTech"), t("生长在南方科技大学", "Rooted at SUSTech"), lead, True)}
 <div class="susg"><div><ol class="schain"><span class="sline"><i></i></span>{ch}</ol><img class="suslogo rv" src="assets/img/brand/sustech_eic_trim.png" alt="{S["org"]}"></div><div class="sph">{ph}</div></div>
 <div class="sbrs">{br}</div></div></section>"""
 
 # ════════════════ 首页 ════════════════
 def home():
     iii_cards = "".join(f'''<a class="icard rv" style="--d:{k*120}ms" href="program.html#system"><span class="inum">0{k+1}</span>
-<b class="iw"><u>I</u>{en[1:]}</b><em>{zh}</em><h3>{pw}<small>{sub}</small></h3><p>{d}</p><span class="more">{t("了解研修体系", "Explore the program")} {ico("arrow")}</span></a>''' for k, (en, zh, pw, sub, d) in enumerate(C.III))
+<b class="iw"><u>I</u>{en[1:]}</b><h3>{pw}<small>{sub}</small></h3><p>{d}</p><span class="more">{t("了解研修体系", "Explore the program")} {ico("arrow")}</span></a>''' for k, (en, zh, pw, sub, d) in enumerate(C.III))
     lab_rail = "".join(f'''<a class="lrc" href="lab-{k}.html"><img src="assets/img/lab/{k}.jpg" alt="{n}" loading="lazy"><div><i>{j+1:02d}</i><b>{n}</b><span>{e}</span></div></a>''' for j, (k, n, e, d) in enumerate(C.LABS))
     vals = "".join(f'<article class="rv" style="--d:{i*100}ms"><div class="vt"><i>{n}</i>{glyph(k)}</div><h3>{zh}</h3><em>{en}</em><p>{d}</p></article>' for i, (n, zh, en, k, d) in enumerate(C.VALUES))
     marquee_people = [p for _, (_, ps) in C.PEOPLE.items() for p in ps]
@@ -198,10 +229,10 @@ def home():
 
 <section class="dark mfs"><video class="mfv" muted loop playsinline preload="none" poster="assets/video/reel.jpg" data-src="assets/video/reel.mp4" aria-hidden="true"></video><div class="wrap"><div class="lab rv">{t("Manifesto · 我们相信", "Manifesto · 我们相信")}</div><h2 class="mfh rv">{C.MANIFESTO_H}</h2><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div></div></section>
 
-<section class="light"><div class="wrap">{sh(t("Three I's · 研修理念", "Three I's · 研修理念"), t("洞察、创新、行动，<br>完成一次创新跃迁", "Insight, innovation, action —<br>one leap forward"), t("iLEAP 的名字来自三个 I。它们既是研修体系的三层结构，也是我们希望每位企业家带走的三种能力。", "The name iLEAP comes from three I's: the three layers of our program, and the three capabilities we want every entrepreneur to take home."), True)}
+<section class="light"><div class="wrap">{sh(t("Three I's · 研修理念", "Three I's · 研修理念"), t("洞察、创新、行动，<br>完成一次创新跃迁", "Insight, innovation, action —<br>one leap forward"), t("iLEAP 的名字来自三个 I，它们也是研修体系的三层结构。", "The name iLEAP comes from three I's, which are also the three layers of our program."), True)}
 <div class="ig3">{iii_cards}</div></div></section>
 
-{sustech_block()}
+{sustech_block(x=True)}
 
 <section class="dark lrs"><div class="wrap">{sh(t("Frontier Lab · 前沿 Lab 研学", "Frontier Lab · 前沿 Lab 研学"), t("顶尖科学家领衔，<br>深入前沿科技与产业一线", "Led by top scientists,<br>into frontier labs and industry"), t("研学方向结合南科大优势学科与学员企业需求设置。", "Directions are set according to SUSTech's research strengths and participants' needs."), True)}</div>
 <div class="rail" data-rail><div class="rtrack">{lab_rail}</div></div>
@@ -439,7 +470,7 @@ def network_block():
 
 def faculty():
     def dot(v): return f'<td><i class="{"f" if v == 2 else "h"}" title="{t("主导负责", "Leads") if v == 2 else t("深度协同", "Contributes")}"></i></td>'
-    body = phero(t("Mentors · 导师与专家", "Mentors · 导师与专家"), t("汇聚院士科学家、<br>领军企业家与战略思想资源", "Academicians, business leaders<br>and strategic thinkers"), t("科学家、战略学者与实战企业家深度协同，按研修主题与小组课题动态匹配。", "Scientists, strategists and seasoned entrepreneurs work together, matched to each module and each group's project."), "gallery/课堂_导师授课.jpg", "network") + f'''
+    body = phero(t("Mentors · 导师与专家", "Mentors · 导师与专家"), t("汇聚院士科学家、<br>领军企业家与战略思想资源", "Academicians, business leaders<br>and strategic thinkers"), t("科学家、战略学者与实战企业家深度协同，按研修主题与小组课题动态匹配。", "Scientists, strategists and seasoned entrepreneurs work together, matched to each module and each group's project."), None, "converge") + f'''
 {network_block()}
 <section class="roles2" id="roles" style="--t-lead:'{t("主导", "Leads")}';--t-co:'{t("协同", "Contributes")}'"><div class="wrap">{sh(t("Roles · 师资体系", "Roles · 师资体系"), t("科学家、战略学者<br>与实战企业家深度协同", "Scientists, strategists<br>and entrepreneurs, together"), t("点选或等待轮播，查看每类师资在三条研修主线中的角色。", "Select a role, or let it cycle, to see where each type of mentor leads and contributes."), True)}
 <div class="rg"><ol class="rlist" role="tablist">{"".join(f'<li><button class="rb2{" on" if i == 0 else ""}" data-v="{",".join(map(str, vs))}" role="tab" aria-selected="{"true" if i == 0 else "false"}"><i>0{i+1}</i><span><b>{r}</b><em>{d}</em></span><u></u></button></li>' for i, (r, d, vs) in enumerate(C.FACULTY_ROLES))}</ol>
