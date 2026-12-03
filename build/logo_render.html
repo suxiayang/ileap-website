@@ -1,0 +1,22 @@
+<!doctype html><html class="js"><head><meta charset="utf-8"><link rel="stylesheet" href="assets/css/site.css">
+<style>html,body{margin:0;height:100%;overflow:hidden}body{display:flex;align-items:center;justify-content:center}
+.bg-white{background:#fff}.bg-none,html:has(.bg-none){background:transparent!important}.bg-brand{background:linear-gradient(135deg,#004687,#0072B1 55%,#00A0D7)}.bg-night{background:radial-gradient(70% 90% at 70% 30%,#06305E,#010D1E 70%)}
+#w{width:var(--w)}</style></head><body><div id="w"></div>
+<script>
+var q = new URLSearchParams(location.search), kind = q.get('kind') || 'v', tone = q.get('tone') || 'color', t = +q.get('t') || 0;
+document.body.className = 'bg-' + (q.get('bg') || 'white'); document.getElementById('w').style.setProperty('--w', q.get('w') || '560px');
+fetch('assets/img/brand/anim/parts.json').then(r => r.json()).then(M => {
+  var m = M[kind], h = '';
+  Object.entries(m.parts).forEach(([p, [x, y, w, hh]]) => {
+    var k = /\d$/.test(p) ? p.slice(-1) : 0, src = `assets/img/brand/anim/${kind}_${tone}_${p}.png`;
+    h += `<img class="p p-${p.replace(/\d+$/, '')}" style="left:${x}%;top:${y}%;width:${w}%;--k:${k}" src="${src}">`;
+    if (p === 'arc') h += `<i class="sheen" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%;-webkit-mask-image:url(${src});mask-image:url(${src})"></i>`;
+  });
+  var el = document.getElementById('w'); el.innerHTML = `<div class="alogo alogo-${kind}" data-tone="${tone}" style="aspect-ratio:${m.w}/${m.h}">${h}</div>`;
+  var imgs = [...el.querySelectorAll('img')];
+  Promise.all(imgs.map(i => i.decode().catch(() => 0))).then(() => {
+    el.firstChild.classList.add('play');
+    requestAnimationFrame(() => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); document.body.setAttribute('data-ready', '1'); });
+  });
+});
+</script></body></html>

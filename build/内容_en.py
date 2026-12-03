@@ -1,0 +1,396 @@
+# -*- coding: utf-8 -*-
+"""iLEAP brand website · English content (structure mirrors 内容.py; edit, then run 生成网站.py)"""
+
+SITE = {
+    "name": "iLEAP Business Leaders Program",
+    "org": "School of Innovation and Entrepreneurship, SUSTech",
+    "theme": "Innovation leadership for entrepreneurs in an era of technological change",
+    "goal": "To build entrepreneurs' ability to spot innovation opportunities, make strategic judgments and drive innovation in their companies amid technological and market change.",
+    "mission": "Developing entrepreneurs’ innovation leadership for an era of technological change",
+    "slogan": ("Shine the future,", "shape the world."),
+    "email": "eic_info@sustech.edu.cn",
+    "address": "Southern University of Science and Technology, 1088 Xueyuan Avenue, Nanshan District, Shenzhen, China",
+}
+
+NAV = [("about.html", "About"), ("program.html", "Program"), ("lab.html", "Frontier Lab"),
+       ("faculty.html", "Mentors"), ("community.html", "Community"), ("admissions.html", "Cohort 3 Admissions")]
+
+MANIFESTO_H = "An old map won’t lead you to a new world."
+MANIFESTO = ["As technology cycles and industry landscapes are rewritten ever faster, past experience no longer carries forward on its own, and piecemeal fixes can no longer break the deadlock. What decides whether a company makes it through the cycle is not which hot technology it chases, but the strategic vision, sense of direction and organizational resolve of the person at the helm at the moments that matter.",
+             "That is why iLEAP exists.",
+             "Rooted in SUSTech’s scientific research and the industrial heartland of the Greater Bay Area, we walk alongside ambitious leaders of real-economy businesses — bridging the big picture with deep-tech insight, and linking scientists’ view of the frontier with the realities of industrial supply chains — so that every critical transformation has evidence to stand on, a method to follow and a path to take."]
+
+VALUES = [
+    ("01", "Respect for Science", "敬畏科学", "dots", "We go back to science and the lab to understand what a technology can and cannot do — rather than chasing buzzwords."),
+    ("02", "Independent Judgment", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
+    ("03", "Co-creation", "跨界共创", "net", "Scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
+    ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
+]
+
+III = [("Insight", "洞察", "The power to see", "Spot opportunities", "Understand shifts in technology, markets and industries, and identify innovation opportunities worth exploring for your company."),
+       ("Innovation", "创新", "The power to create", "Choose the path", "Weigh technology, markets, business value and resources; compare innovation paths and judge risk and timing on solid ground."),
+       ("Implementation", "行动", "The power to act", "Plan the action", "Work on real innovation problems in cross-industry groups, turning ideas into a roadmap, resource plan and next steps.")]
+
+CROSS = [("Science", "Frontier research", "SUSTech", "Meet front-line scientists in their labs and see how technologies evolve and where they reach commercial tipping points."),
+         ("Industry", "Industry ecosystem", "Guangdong–Hong Kong–Macao Greater Bay Area", "Rooted in one of the world's leading advanced-manufacturing and supply-chain hubs, close to real applications and partners."),
+         ("Education", "Innovation education", "SUSTech School of Innovation and Entrepreneurship", "Breaking down barriers between science and business, turning technology insight into corporate strategy.")]
+
+POSITION = [("Aim", "Innovation decision-making", "For experienced entrepreneurs: spotting opportunities, making strategic judgments and driving innovation."),
+            ("Knowledge source", "From labs and industry", "Led by SUSTech research teams, discussions extend along Greater Bay Area industry chains into labs and factories."),
+            ("Way of learning", "A real project all year", "The curriculum is organized around key innovation decisions; cross-industry groups work on real company problems all year.")]
+
+HISTORY = [("Cohort 1", "A global view", "Partnered with HEC Paris, explored Europe's innovation ecosystem, and visited leading companies with mentors such as Song Zhiping.", "gallery/hec签约.jpg"),
+           ("Cohort 2", "A mentor network", "Academicians, leading entrepreneurs and economists joined, forming a mentor network spanning research, industry and policy.", "gallery/毕业_首期毕业仪式1.jpg"),
+           ("Cohort 3 · 2027", "Rooted in the Bay Area", "Built on SUSTech research and Bay Area industry, with Frontier Lab study and real-project co-creation, to build innovation decision-making in an era of change.", "gallery/实验室_走进实验室.jpg")]
+
+MODULES = [("Strategic Vision", "Read the big picture", ["Technological change and the evolution of civilization", "The economy and the global landscape", "Technology and national strategy", "Society and ethics in the intelligent age"]),
+           ("Technology & Market Insight", "Find opportunities in change", ["How frontier technologies reshape industries", "Shifting demand and the restructuring of global value chains", "Spotting promising sectors and market entry points"]),
+           ("Product & Business Innovation", "Design new value", ["Product and scenario innovation driven by new technology", "Technological change and business-model redesign", "Brand renewal and global competition in the AI era"]),
+           ("Technology Strategy & Feasibility", "Judge the path and the investment", ["Technology roadmaps and commercialization assessment", "Technical feasibility and return on investment"]),
+           ("Organizational Change & Strategy Execution", "Drive innovation in the company", ["Organizational change and innovation mechanisms", "Tech investment, valuation and strategic resource allocation", "Balancing core and new businesses; governing transformation"])]
+
+LABS = [("ai", "AI & Data Science", "AI reshaping manufacturing, R&D and operations", "Model capabilities and limits, the cost of private deployment, and process redesign — judging which use cases pay off."),
+        ("chip", "Integrated Circuits & ICT", "Compute chips and next-generation communications", "Compute and connectivity infrastructure, domestic-substitution windows and supply-chain collaboration — judging where to enter."),
+        ("robot", "Embodied AI & Advanced Manufacturing", "Embodied AI, high-end equipment and manufacturing upgrades", "The commercial tipping point of embodied AI, yield and supply chains from prototype to mass production, and the pace of heavy-asset investment."),
+        ("bio", "Biomedicine & Health", "Translating frontier technology; the wider health economy", "Linking life-science research platforms, biomanufacturing and smart-health companies to see how precision health, early intervention and age-tech can be commercialized."),
+        ("energy", "New Energy & Materials", "Low-carbon transition and breakthroughs in key materials", "Domestic substitution of key materials, capacity cycles and the timing of green investment — avoiding cycle mismatches."),
+        ("space", "Low-altitude Economy & Commercial Space", "Low-altitude applications and space-based information", "The pace at which low-altitude scenarios open up, the satellite-internet supply chain and the commercialization of space technology.")]
+LAB_STEPS = [("At the source", "Enter frontier labs where scientists explain the principles, limits and roadmap of each technology."),
+             ("Along the chain", "Follow the industry chain into pilot plants, tech companies and production lines to see the constraints from prototype to mass production."),
+             ("To a business call", "Back to the company view: discuss commercial tipping points, timing of investment and entry opportunities.")]
+
+TOPICS = [("New sectors", "Core business slowing; choosing where to play next", "grow"), ("New products", "Turning frontier technology and new materials into high-value products", "grow"),
+          ("New businesses", "Using existing strengths to enter new fields and promising applications", "grow"), ("Manufacturing", "New technology reshaping processes, line efficiency and supply-chain position", "core"),
+          ("Innovation capability", "Building technology judgment, resource networks and agile innovation mechanisms", "core")]
+
+FORMATS = [("gallery/课堂_对话访谈.jpg", "Classroom", "Scientists and entrepreneurs together", "Scholars read technology trends and the macro landscape; entrepreneurs review real innovation decisions."),
+           ("gallery/实验室_走进实验室.jpg", "On site", "Inside a tech company", "Face to face with front-line engineers — how far is a technology from industry?"),
+           ("gallery/产业参访_工厂产线.jpg", "Industry site", "Production lines and factory floors", "Unpack the journey from prototype to mass production with executives, and the opportunities and constraints of the chain."),
+           ("scene/AI前线案例工作坊.jpg", "Workshop", "AI Frontline Case Workshop", "Deployment teams take real projects apart, helping entrepreneurs judge AI priorities, organizational fit and payback."),
+           ("gallery/课堂_小组共创工作坊.jpg", "Group", "Cross-industry co-creation", "Entrepreneurs from different industries form groups and work on one real problem through discussion, challenge and defense.")]
+
+JOURNEY = [("Form groups", "Entrepreneurs from different industries form cross-industry groups."), ("Choose a project", "Each group takes a core pain point of one member company as its shared project, with that company deeply involved."),
+           ("Refine", "Classroom and lab insights are applied to the project, ending with challenge-and-defense sessions reviewed by mentors."), ("Present", "Groups present at the iLEAP Innovation Showcase to scientists, investors and industry leaders.")]
+
+FACULTY_ROLES = [("Lead scientists & research teams", "Explain technology trends, lab bottlenecks and commercialization tipping points", (2, 1, 1)),
+                 ("Industry experts & executives", "Host site visits; analyze industry-chain structure and competitive logic", (2, 1, 1)),
+                 ("Scholars & strategy experts", "Interpret the global landscape, technology trends and national strategy", (1, 2, 1)),
+                 ("Entrepreneurs & practitioners", "Review real decisions; unpack AI and scenario cases", (1, 2, 2)),
+                 ("Project mentors & investors", "Accompany groups all year; challenge the technical and commercial logic", (1, 1, 2))]
+
+PEOPLE = {
+    "sci": ("Academicians & Leading Scientists", [
+        ("Robin J. Batterham", "", "Batterham.jpeg", "Former President, Australian Academy of Technological Sciences and Engineering"),
+        ("Chen Shiyi", "", "陈十一.png", "Academician, Chinese Academy of Sciences; Former President, SUSTech"),
+        ("Jian S. Dai", "", "戴建生.jpeg", "Fellow, Royal Academy of Engineering"),
+        ("Du Xiangwan", "", "杜祥琬.png", "Former Vice President, Chinese Academy of Engineering"),
+        ("Otto C. C. Lin", "", "林垂宙.png", "Former President, ITRI; Member, Royal Swedish Academy of Engineering Sciences"),
+        ("Ling Wen", "", "凌文.png", "Academician, Chinese Academy of Engineering; Former Chairman, China Shenhua"),
+        ("Liu Ke", "", "刘科.png", "Dean, School of Innovation and Entrepreneurship, SUSTech"),
+        ("Peng Shou", "", "彭寿.png", "Academician, Chinese Academy of Engineering; Chief Engineer, CNBM"),
+        ("Qian Xuhong", "", "钱旭红.jpeg", "Academician, Chinese Academy of Engineering; Former President, East China Normal University"),
+        ("Shu Yinbiao", "", "舒印彪.jpeg", "Academician, Chinese Academy of Engineering; Former Chairman, State Grid"),
+        ("Wang Songling", "", "王松灵.jpeg", "Academician, Chinese Academy of Sciences; Dean, SUSTech School of Medicine"),
+        ("Xie Kechang", "", "谢克昌.jpeg", "Former Vice President, Chinese Academy of Engineering"),
+        ("Chang Hsin-kang", "", "张信刚.jpeg", "International Fellow, Royal Academy of Engineering"),
+        ("Zhang Ya-Qin", "", "张亚勤.jpeg", "Foreign Member, Chinese Academy of Engineering"),
+        ("Zhao Baisong", "", "赵柏松.png", "Director, Cell and Gene Therapy Research Center, SUSTech"),
+        ("Zhao Tianshou", "", "赵天寿.jpeg", "Academician, Chinese Academy of Sciences; Chair Professor, SUSTech")]),
+    "biz": ("Business Leaders & Investors", [
+        ("Li Wei", "", "厉伟.png", "Founding Partner, Songhe Capital"), ("Ma Weihua", "", "马蔚华.png", "Former President, China Merchants Bank"),
+        ("Ning Gaoning", "", "宁高宁.jpeg", "Former Chairman, Sinochem"), ("Qin Xiao", "", "秦晓.jpeg", "Former Chairman, China Merchants Group"),
+        ("Song Zhiping", "", "宋志平.png", "Former Chairman, CNBM and Sinopharm"), ("Wang Boming", "", "王波明.jpeg", "Former Editor-in-Chief, Caijing Magazine"),
+        ("Wang Shi", "", "王石.jpeg", "Founder, Vanke"), ("Zhu Yunlai", "", "朱云来.png", "Former President, CICC")]),
+    "pol": ("Economists, Policy Experts & Scholars", [
+        ("Fu Ying", "", "傅莹.jpeg", "Former Vice Minister of Foreign Affairs"), ("Hai Wen", "", "海闻.jpeg", "Founding Dean, Peking University HSBC Business School"),
+        ("Jin Li", "", "金李.png", "Vice President, SUSTech"), ("David Daokui Li", "", "李稻葵.png", "Professor of Economics, Tsinghua University"),
+        ("Lawrence J. Lau", "", "刘遵义.jpeg", "Former Vice-Chancellor, The Chinese University of Hong Kong"), ("Peng Kaiping", "", "彭凯平.png", "Psychologist; Professor, Tsinghua University"),
+        ("Tu Guangshao", "", "屠光绍.jpeg", "Former Executive Vice Mayor of Shanghai"), ("Zhang Weiying", "", "张维迎.jpeg", "Professor of Economics, Peking University"),
+        ("Zheng Xinli", "", "郑新立.png", "Former Deputy Director, Policy Research Office of the CPC Central Committee")]),
+}
+
+GALLERY = [("合影_全体合影.jpg", "Alumni group photo", "cohort"), ("毕业_首期毕业仪式1.jpg", "First cohort graduation", "cohort"), ("hec签约.jpg", "Signing with HEC Paris", "global"),
+           ("stationf参访.jpg", "Visit to Station F, Paris", "global"), ("海外游学结业.jpg", "Overseas study tour closing ceremony", "global"), ("课堂_大讲堂.jpg", "Innovation & Entrepreneurship Forum", "class"),
+           ("课堂_导师授课.jpg", "Mentor lecture", "class"), ("课堂_小组讨论.jpg", "Group discussion", "class"), ("实验室_走进实验室.jpg", "Inside a tech company", "field"),
+           ("产业参访_新能源企业.jpg", "Visit to a new-energy company", "field"), ("访学_生命科学之旅华大基因.jpg", "Life-science tour · BGI", "field"),
+           ("宁波访学.jpg", "Study visit led by Song Zhiping", "field"), ("合影_课堂合影.jpg", "Class photo", "cohort"), ("活动_辩论赛.jpg", "Debate", "life"),
+           ("活动_攀岩团建.jpg", "Rock climbing", "life"), ("活动_冰壶.jpg", "Curling", "life"), ("活动_晚宴.jpg", "Alumni dinner", "life")]
+GALLERY_TAGS = [("all", "All"), ("cohort", "Cohorts"), ("class", "Classroom"), ("field", "Field study"), ("global", "Global"), ("life", "Community life")]
+
+ADMIT = {
+    "facts": [("Starts", "April 2027"), ("Format", "12 modules across the year"), ("Schedule", "2 days each, usually on weekends"), ("Location", "SUSTech, Shenzhen")],
+    "who": ["Founders, chairs, CEOs and key decision-makers", "Looking to explore new growth through technological innovation", "Facing key decisions on new products, new businesses or industrial upgrading",
+            "Seeking stronger innovation decision-making and leadership amid technological change", "Willing to engage with scientists and fellow entrepreneurs over time"],
+    "steps": [("Apply", "Submit the online application"), ("Review", "Eligibility review"), ("Conversation", "A conversation about your innovation needs"), ("Admission", "Formal offer"), ("Enrollment", "Join a cross-industry group")],
+    "faq": [("How is iLEAP different from an EMBA or other executive programs?", "Traditional business programs focus on teaching the general fundamentals of strategy, marketing and organizational management. iLEAP is built for leaders who already have deep experience running a business. Instead of repeating standard business-school frameworks, it connects you directly to the source of frontier research and to the front line of industrial supply chains. We focus on the critical transformation questions that technological change raises, helping entrepreneurs see how technologies and industries are evolving and build a sharper, steadier system for innovation decisions. And with a real company project running through the whole year, every discussion and every lab visit serves the real calls your company has to make and the work of carrying them through."),
+            ("Will iLEAP teach us how to apply a specific technology?", "No. iLEAP is not technology-application training or a technology-transfer program. It helps entrepreneurs understand technological change, judge opportunities, paths and timing, and drive innovation in their companies."),
+            ("How is the schedule organized?", "12 modules across the year, 2 days each, usually on weekends."),
+            ("What is Frontier Lab study?", "Led by top scientists, participants enter frontier labs and follow the industry chain into tech companies, pilot plants and production lines, focusing on real commercialization questions. Directions are set according to SUSTech's strengths and participants' needs."),
+            ("How do real projects work? Is company information kept confidential?", "Each cross-industry group takes a core pain point of one member company as its project, works on it all year and presents at the iLEAP Innovation Showcase. Commercially sensitive information is protected under confidentiality arrangements and released only with the company's authorization."),
+            ("Do I need a technical background?", "No. The program is designed for business decision-makers. The focus is on understanding technology, judging opportunities and driving action; scientists and mentors help everyone understand the technology."),
+            ("What are the fees and deadlines?", "Please contact the program team through the form below or by email, and we will send you the Cohort 3 prospectus and details.")],
+    "industries": ["Advanced manufacturing", "Electronics & IT", "New energy & materials", "Biomedicine & health", "Consumer & retail", "Construction & real estate", "Finance & investment", "Modern services", "Other"],
+}
+
+# Module detail (same order as MODULES): (introduction, key questions)
+MODULE_DETAIL = [
+    ("Viewed through the lens of civilizational change, the global landscape and national strategy, this module traces the long-term direction and limits of technological change — helping entrepreneurs look beyond industry cycles and locate their company in its era.",
+     ["How will this technological revolution change industry and society?", "What constraints and opportunities do shifts in the global landscape and national strategy create?", "Which social and ethical boundaries must innovation respect in the intelligent age?"]),
+    ("Starting from how frontier technologies spread through industries and how demand is shifting, participants identify the structural changes under way and use them to choose sectors and entry points worth pursuing.",
+     ["Which frontier technologies are reshaping my industry?", "How are customer needs and global value chains shifting?", "Which sectors deserve attention, and where should we enter?"]),
+    ("Turning technological change into customer value: from product and scenario innovation, to redesigning the business model, to brand renewal and global competition in the AI era.",
+     ["What new value can new technology create for customers?", "How must the business model change to capture new technology and demand?", "How should a brand renew itself and compete globally in the AI era?"]),
+    ("Before committing resources, participants map the technology roadmap and path to commercialization, weighing maturity, engineering difficulty, cost and return to reach a well-grounded investment decision.",
+     ["Which technology route should we take, and how far is it from commercialization?", "Where are the hard problems in feasibility and engineering?", "How much should we invest, when, and how do we judge the return?"]),
+    ("Keeping innovation moving inside the company: adapting organization and mechanisms, allocating technology investment and strategic resources, and governing the relationship between new and core businesses.",
+     ["How can structure, talent and incentives sustain innovation?", "How should tech investments be valued and strategic resources allocated?", "How do new businesses and the core business work together, and how is transformation governed?"]),
+]
+
+# Frontier Lab detail pages (entrepreneur's view)
+LAB_DETAIL = {
+ "ai": dict(
+  lead="Large models are moving from talking to doing. For a real-economy business, the point is not to chase the newest model, but to decide where AI goes first in R&D, production and operations, how much to put in, and how the organization keeps up.",
+  why=[("The frontier keeps moving", "Model capabilities jump every few months. What was out of reach yesterday may work today, and the window for judgment keeps shrinking."),
+       ("Costs are being restructured", "Private deployment, compute and data governance are becoming new fixed costs, and the payback has to be worked out."),
+       ("The organization is the real bottleneck", "AI projects rarely fail on technology. They fail on processes, data and people.")],
+  see=["Take apart, with scientists, what large models and AI agents can and cannot do, and which uses are ready now versus still experimental.",
+       "Visit compute, model and application companies to see how front-line teams build AI into R&D, quality inspection, supply chains and customer service.",
+       "Back in your own company, discuss priorities, deployment options and organizational fit for AI, and shape actionable next steps."],
+  fit=[("Manufacturers", "In inspection, scheduling or maintenance, where should AI go first?"),
+       ("Consumer and service companies", "How can AI reshape marketing, service and customer operations without losing the brand's human touch?"),
+       ("R&D-intensive companies", "Can AI shorten development cycles and make experiments more efficient?"),
+       ("Companies going digital", "Build, buy or co-develop: which route fits us?")],
+  ask=["Which use cases in my company deserve AI investment first?", "How long until AI pays back, and what milestones should we set?", "What must change in our organization, data and talent to make it work?"]),
+ "chip": dict(
+  lead="Compute and connectivity are the foundation of the digital economy. Every generation of chips and communications reshapes cost structures and competition downstream, and domestic substitution is opening new supplier windows.",
+  why=[("Compute is a factor of production", "As AI spreads, demand for compute keeps rising. Its cost and supply stability now shape every company's digital investment."),
+       ("Substitution opens a window", "The push for a secure supply chain creates many qualification and supplier opportunities, but the window is limited and timing is everything."),
+       ("Connectivity is being upgraded", "Next-generation communications and on-device intelligence give equipment, production lines and products new ways to connect and sense.")],
+  see=["Learn how chip design, advanced packaging and communications technologies work and where they are heading, and where the generational gaps lie.",
+       "Visit design, fabrication, packaging and application companies to understand the division of labor, qualification cycles and the bar for winning customers.",
+       "Discuss where your company fits in the chain: as a supplier, as an application player, or by upgrading products with new-generation components."],
+  fit=[("Electronics and equipment makers", "When adopting domestic components, how do we balance cost, performance and supply security?"),
+       ("Materials, parts and equipment suppliers", "Can we enter the semiconductor supply chain, and how high is the bar and how long the cycle?"),
+       ("Smart-hardware and device brands", "What new features can on-device AI chips and new communication modules bring to our products?"),
+       ("Data-intensive companies", "Buy compute or build our own?")],
+  ask=["Where does my business intersect with the chip and communications chain?", "How long will the substitution window stay open, and are we ready to step in?", "How will next-generation compute and connectivity change what our products look like?"]),
+ "robot": dict(
+  lead="Embodied AI is moving from lab prototypes to production lines and real settings. For manufacturers it is both a tool for upgrading lines and a possible way into new businesses. But between prototype and mass production stand yield, cost and the supply chain.",
+  why=[("A commercial inflection point is near", "Humanoid and general-purpose robots are entering trials in specific settings. The earlier you see their limits, the better you can pace investment."),
+       ("Manufacturing is the natural home", "Handling, assembly and inspection are becoming the first settings for robots at scale."),
+       ("The supply chain is being rebuilt", "Reducers, servos, sensors and dexterous hands open new opportunities for equipment and component makers.")],
+  see=["Take apart, with scientists, progress in robot perception, control and dexterous manipulation, and which capabilities are mature and which still need time.",
+       "Visit robot makers, core-component suppliers and integrators to see the yield, cost and supply-chain constraints between prototype and mass production.",
+       "Discuss how to pace robot adoption on your own lines, or how to enter the industry through components or use cases."],
+  fit=[("Discrete manufacturers", "When does embodied AI make economic sense for automating our lines?"),
+       ("Precision-component makers", "Could we become a supplier of core robot components?"),
+       ("Logistics, warehousing and services", "Which repetitive tasks are right for robots?"),
+       ("Equipment makers", "How do we build intelligence into the equipment we already sell?")],
+  ask=["How long would robots take to pay back on my lines?", "Can our processes and components get us into the robot supply chain?", "How should heavy-asset investment be staged to control risk?"]),
+ "bio": dict(
+  lead="Life sciences are converging with AI, new materials and manufacturing. Precision health, biomanufacturing and technology for an ageing society are taking health out of the hospital and into daily life, and opening new ground for companies from other industries.",
+  why=[("From treatment to proactive health", "Health management is shifting from seeing a doctor to early intervention, giving rise to new products and services."),
+       ("Biomanufacturing changes how things are made", "Making materials, food and chemicals by biological means is becoming a new option for traditional manufacturing."),
+       ("Ageing creates long-term demand", "Technology and care services for older people are a long-term market with relatively high certainty.")],
+  see=["Visit life-science research platforms to understand how frontier technologies move from lab to product, and how long it takes.",
+       "Visit biomanufacturing, medical-device and digital-health companies to see the key constraints of registration, clinical validation and distribution.",
+       "Discuss how to enter health from another industry — build, partner or invest — and at what pace."],
+  fit=[("Food, consumer and personal-care companies", "How can biomanufacturing and functional ingredients create higher-value products?"),
+       ("Manufacturing and materials companies", "Are medical devices or biomaterials a viable new business?"),
+       ("Real estate, senior care and services", "How can age-tech and health services fit with what we already do?"),
+       ("Entrepreneurs investing in health", "How do we judge whether an early-stage technology will translate?")],
+  ask=["Which areas of health are closest to the capabilities I already have?", "What approvals and validation stand between technology and product, and how long do they take?", "Should we enter health by building, partnering or investing?"]),
+ "energy": dict(
+  lead="The energy transition and breakthroughs in key materials are reshaping the cost and competitiveness of manufacturing. But new energy is highly cyclical and capacity swings are large, so judging timing and pace often matters more than judging direction.",
+  why=[("Mistimed cycles are costly", "Capacity expansion and demand rarely move in step. Getting the timing wrong costs far more than arriving a little late."),
+       ("Key materials set the ceiling", "The performance of batteries, solar, semiconductors and high-end equipment increasingly depends on materials breakthroughs and domestic substitution."),
+       ("Low carbon is now a hard constraint", "Carbon costs and green supply-chain requirements are affecting orders, financing and overseas expansion.")],
+  see=["Take apart, with materials and energy scientists, the competing routes and maturity of new batteries, new materials and energy storage.",
+       "Visit materials, battery, storage and application companies to understand capacity cycles, cost curves and qualification hurdles.",
+       "Discuss your company's path to green transformation and its materials strategy, pacing investment to avoid cycle mismatch."],
+  fit=[("Energy-intensive manufacturers", "How do we weigh the payback of storage, green power and efficiency upgrades?"),
+       ("Chemicals and materials companies", "Which new-material categories are worth a position in the substitution wave?"),
+       ("Exporters", "How do we meet overseas carbon rules and green supply-chain audits?"),
+       ("Entrepreneurs investing in new energy", "How do we tell where the industry is in its cycle?")],
+  ask=["In the current capacity cycle, is now a good time to invest?", "Which new-material directions best fit our processes and customers?", "While technology routes are still unsettled, how do we spread our bets and control risk?"]),
+ "space": dict(
+  lead="The low-altitude economy and commercial space are moving from policy blueprints to real use. Drone logistics, low-altitude inspection, satellite internet and remote-sensing data are opening new room for manufacturing, logistics, energy and city services.",
+  why=[("Use cases are opening up", "As airspace management and infrastructure advance, low-altitude applications are spreading from pilots to more cities and industries."),
+       ("The industry chain is just forming", "Aircraft, core components, operations and infrastructure are all at an early stage, with many openings for suppliers and service providers."),
+       ("Space-based information is going mainstream", "Satellite communications, navigation and remote sensing are becoming capabilities many industries can draw on.")],
+  see=["Learn from scientists how aircraft, satellites and space information technologies are developing, and where the key bottlenecks are.",
+       "Visit aircraft makers, component suppliers, operators and data-service companies to see how fast use cases are opening and how business models work.",
+       "Discuss how your company can draw on low-altitude and space capabilities: as a supplier, as a user of the services, or as a user of the data."],
+  fit=[("Precision manufacturing and materials", "Can we enter the component supply chain for aircraft and satellites?"),
+       ("Logistics, energy and infrastructure", "How much efficiency can low-altitude inspection and delivery bring?"),
+       ("Agriculture, tourism and city services", "What new services can low-altitude and remote-sensing data create?"),
+       ("Communications and electronics", "What new devices and applications will satellite internet bring?")],
+  ask=["Which part of the low-altitude and space chain is closest to our capabilities?", "How fast are use cases opening, and when is the right time to enter?", "Could space-based data become part of a new product or service for us?"]),
+}
+
+# Program page: the three layers and hands-on workshops
+LAYERS = [("Core curriculum", "From the big picture down to company decisions — a systematic framework for innovation decision-making.", "#core"),
+          ("Frontier Lab", "Led by top scientists: into frontier labs, then along the industry chain to tech companies, pilot plants and production lines, to see where technology turns into business.", "#lab"),
+          ("Hands-on co-creation", "A real company project runs all year, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
+WORKSHOPS = [("scene/AI前线案例工作坊.jpg", "AI Frontline Case Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
+             ("gallery/课堂_小组共创工作坊.jpg", "Scenario Method Workshop", "Run with Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
+             ("gallery/产业参访_新能源企业.jpg", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
+             ("gallery/课堂_学员听课.jpg", "Marketing Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
+             ("gallery/课堂_小组研讨教室.jpg", "Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, capacity cycles and competition, and discuss the timing, pacing and fallback options for major investments."),
+             ("gallery/课堂_科技成果转化授课.jpg", "Tech Transfer Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
+             ("gallery/stationf参访.jpg", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
+WORKSHOP_NOTE = "The workshop library keeps growing. The workshops offered in each cohort are set by participants’ needs and partner resources, subject to the actual schedule."
+LAYER_SHORT = ["From the big picture down to company decisions", "Into frontier labs and along the industry chain", "A year of real-project co-creation and workshops"]
+
+# Workshop detail pages (same order as WORKSHOPS)
+WORKSHOP_KEYS = ["ai", "scene"]
+WORKSHOP_DETAIL = {
+ "ai": dict(
+  lead="AI is moving from demos into companies’ real workflows. We bring front-line deployment teams into the classroom with real projects and take them apart: where the project started, how the organization worked with it, and how long the investment took to pay back — so entrepreneurs can set their own AI priorities.",
+  partner=None,
+  why=[("Great demos, hard deployment", "Many AI projects stall at the pilot stage. The gap is rarely the model; it is data, processes and people."),
+       ("Front-line teams know the real constraints", "Teams that deploy on site have seen why projects move forward in a real business — and why they get stuck."),
+       ("Judgment matters more than tools", "Entrepreneurs don’t need to master a tool. They need to judge what comes first, how much to invest and who drives it.")],
+  how=[("Real project teardown", "Deployment teams review real projects: the business problem, the technical approach, data preparation and go-live."),
+       ("Map it to your business", "Entrepreneurs look across their own R&D, production and operations to map possible AI use cases."),
+       ("Priorities and roadmap", "Groups discuss investment priorities, deployment options and organizational fit, with live feedback from mentors.")],
+  ask=["Which parts of my company deserve AI first?", "Build, buy or partner: which deployment route fits us?", "What organizational support does an AI project need, and when should we expect a return?"]),
+ "scene": dict(
+  lead="To turn technology and products into business, you need the right scenarios. Our Scenario Method Workshop, run with Wu Sheng’s Scene Lab, starts from customer and business needs and helps entrepreneurs map innovation scenarios and discuss solution design and pacing.",
+  partner=("Partner", "Wu Sheng’s Scene Lab", "Founded by Wu Sheng, who developed the scenario methodology. Since his book Scene Revolution came out in 2015, Scene Lab has focused on scenarios and new business species, and Wu Sheng gives an annual keynote, “New Species Explosion”."),
+  why=[("Technology needs a scenario to become a business", "Put the same technology into different scenarios and its value can be completely different."),
+       ("Customer needs are shifting", "The needs of a new generation of consumers and industrial customers are changing, and old product definitions need a fresh look."),
+       ("Scenarios can be designed", "The scenario method offers tools from insight to design, so innovation doesn’t depend on inspiration alone.")],
+  how=[("Scenario insight", "Start from changes in customers, business and technology to identify new scenarios worth entering."),
+       ("Solution design", "Use the scenario method to shape products, services and experiences into an innovation proposal."),
+       ("Pacing", "Discuss resources and pacing against the real constraints of the project company.")],
+  ask=["In which new scenarios are our technology and products most valuable?", "How are customer needs changing, and how should our product definition change with them?", "How should resources and pacing be planned to take a new scenario from design to execution?"]),
+}
+
+WORKSHOP_KEYS = ["ai", "scene", "product", "marketing", "strategy", "transfer", "global"]
+WORKSHOP_DETAIL.update({
+ "product": dict(
+  lead="New technologies and materials keep emerging. What really sets companies apart is turning them into products customers will pay for. The Product Innovation Workshop focuses on product definition, refinement and launch timing, helping entrepreneurs turn frontier technology into competitive, higher-value products.",
+  partner=None,
+  why=[("Technology is not a product", "The same technology, defined as a different product, can meet a very different fate in the market."),
+       ("Customer needs are changing", "Shifting needs force existing product lines to be redefined — and open new opportunities."),
+       ("Product is an organizational capability", "From definition to launch, R&D, marketing and supply chain have to work closely together.")],
+  how=[("Needs meet technology", "Map how customer needs are changing against the new technologies and materials available, and spot product opportunities."),
+       ("Product definition", "Discuss target customers, core value and differentiation to define the new product."),
+       ("Refinement and launch", "Discuss prototyping, small-batch production and launch timing, and the resources each step needs.")],
+  ask=["What new product opportunities can frontier technology and new materials open for us?", "How should we define the target customer and core value of a new product to make it more competitive?", "How should resources and timing be planned from prototype to launch?"]),
+ "marketing": dict(
+  lead="AI and new channels are changing how customers discover, compare and buy products. The Marketing Workshop takes real marketing cases apart, helping entrepreneurs see what is changing in customers, channels and brands, and discuss the go-to-market approach that fits their company.",
+  partner=None,
+  why=[("How you reach customers is changing", "Content platforms, social commerce and AI recommendations have reshaped how customers find information and decide what to buy."),
+       ("Brands need a new story", "When technology and products move forward, the brand story has to keep up to make sense to a new generation of customers."),
+       ("Marketing and product are converging", "Great products carry their own message, so marketing needs a seat from the product-definition stage.")],
+  how=[("Case teardown", "Marketing practitioners take real brand and marketing cases apart and review the key decisions."),
+       ("Map it to your business", "Entrepreneurs look at their own customers, channels and brand to identify what could improve."),
+       ("Go-to-market", "Groups discuss target customers, channel mix and brand story, and shape go-to-market recommendations.")],
+  ask=["How are our target customers finding information and deciding what to buy?", "With new channels and AI tools, how should our marketing investment change?", "After upgrading our technology and products, how should we retell our brand story?"]),
+ "strategy": dict(
+  lead="Once a major investment is made, it is hard to undo. The Strategy Simulation Workshop puts shifts in technology routes, capacity cycles and competitors on the same table through scenario simulation, so entrepreneurs can play out key decisions before they make the real call.",
+  partner=None,
+  why=[("Heavy-asset decisions are hard to reverse", "Once a production line, acquisition or new business is underway, correcting course is very costly."),
+       ("More variables than ever", "Technology routes, policy, demand and competition are all shifting at once, so any single forecast is less and less reliable."),
+       ("Simulation surfaces disagreement", "When different roles argue from different positions, overlooked risks and opportunities come to light early.")],
+  how=[("Set the scenarios", "Build several technology, market and competition scenarios around a real decision facing the project company."),
+       ("Role play", "Groups play the company, competitors, customers and investors, and simulate each side’s moves and outcomes."),
+       ("Debrief and decide", "Review the results and discuss investment timing, pacing and fallback options, with live feedback from mentors.")],
+  ask=["Under which scenarios would this major investment go wrong?", "Invest now, invest in stages or wait: which pace is safer?", "How might competitors and customers respond, and what is our fallback plan?"]),
+ "transfer": dict(
+  lead="Many of the technologies companies need are sitting in university and research-institute labs. The Tech Transfer Workshop draws on university research and technology-transfer practice to help entrepreneurs understand what it takes to turn research into products, and how companies and research teams can work together more smoothly.",
+  partner=None,
+  why=[("The technology is already in the lab", "Frontier technologies often appear first in universities and research institutes. The earlier a company engages, the better it can seize the window."),
+       ("The collaboration model matters", "Contract development, joint labs, licensing and equity-for-technology deals each carry different responsibilities and risks."),
+       ("Two languages need translating", "Scientists focus on breakthroughs; companies focus on markets and costs. Collaboration needs a shared language and mechanism.")],
+  how=[("Transfer pathways", "Research teams and technology-transfer experts take apart real cases and their key milestones."),
+       ("Compare collaboration models", "Compare the responsibilities, costs and risks of contract development, joint labs, licensing and other models."),
+       ("Connect to your needs", "Based on your company’s technology needs, discuss where to start working with research teams and how to move forward.")],
+  ask=["Which research teams might hold the technology we need?", "Contract development, a joint lab or licensing: which model fits us best?", "How should we agree on IP, investment and returns to keep the partnership on solid ground?"]),
+ "global": dict(
+  lead="Global value chains are being rebuilt, and going global is becoming a must for more and more companies. The Going Global Workshop brings in entrepreneurs and specialist firms with real overseas experience to take cases apart, helping entrepreneurs judge where to go, how to get there and how fast to move.",
+  partner=None,
+  why=[("Global value chains are being rebuilt", "Shifts in supply chains, trade rules and geopolitics are changing how companies compete globally."),
+       ("Going global is more than exporting", "From exporting products to building a global footprint in brand, capacity and R&D, each step carries different investment and risk."),
+       ("Experience beats theory", "The hard parts of compliance, localization and managing teams abroad are best explained by those who have been through them.")],
+  how=[("Case teardown", "Companies that have gone global review their real journeys: market choice, entry mode, compliance and localization."),
+       ("Map it to your business", "Entrepreneurs look at their own products, capacity and team to map possible target markets and entry modes."),
+       ("Path and pace", "Groups discuss the path abroad, resource commitment and risk control, with live feedback from mentors.")],
+  ask=["Which overseas markets best suit our products and capabilities?", "Export, local production or partnership: which entry mode fits us?", "What organizational, compliance and localization groundwork does going global require?"]),
+})
+
+# ── Frontier Lab content upgrade (2026-12-03): sharper leads and signals, plus a "tech map" ──
+LAB_DETAIL["ai"].update(
+  lead="Large models are moving from talking to doing. For a real-economy business the real question is not whether to use AI, but where to start, how much to invest and whether the organization can absorb it — judgments that decide whether AI becomes a cost or a competitive edge.",
+  why=[("The frontier moves every quarter", "Models and agents iterate fast. What was out of reach last year may work today; the window for judgment keeps shrinking, and waiting has a cost too."),
+       ("Costs are being rewritten", "Private deployment, rented compute and data governance are becoming new fixed costs. Only by seeing the total cost of ownership can you work out the payback."),
+       ("The organization makes the difference", "The same model performs very differently in different companies. The gap usually lies in processes, data and people — not in the technology.")],
+  tech=[("Large models and agents", "From answering questions to carrying out tasks: which work they can take over, and where people still need to stay in the loop."),
+        ("Industrial AI", "Visual inspection, predictive maintenance and scheduling: how mature each is on the line, and what it takes to invest."),
+        ("Data and private deployment", "How company data is organized, governed and used securely decides how far AI can go."),
+        ("AI-driven R&D", "Using AI to speed up materials, formulation and process development, and shorten trial and error.")],
+  see=["Take apart, with scientists, what large models and agents can do: what is safe to use now, what is still experimental, and what is overhyped.",
+       "Visit compute, model and application companies to see how front-line teams build AI into R&D, inspection, supply chains and customer service — and where projects most often stall.",
+       "Back in your own company, discuss priorities, deployment options and organizational fit, and leave with next steps you can act on."],
+  fit=[("Manufacturers", "Inspection, scheduling or maintenance: where does AI pay back fastest?"),
+       ("Consumer and service companies", "How do we rebuild marketing, service and customer operations with AI without losing the brand's warmth and customers' trust?"),
+       ("R&D-intensive companies", "Can AI shorten development cycles and raise experiment success rates, and what data foundation does it need?"),
+       ("Companies going digital", "Build, buy or co-develop: which route keeps total cost and risk under control?")],
+  ask=["Which use cases in my company deserve AI investment first?", "How long until AI pays back, and how should we set milestones and stop-loss conditions?", "What must change in our organization, data and talent for it to really work?"])
+LAB_DETAIL["chip"].update(
+  lead="Compute and connectivity are the foundation of the digital economy. Every generational leap in chips and communications rewrites cost structures and competition downstream — and the drive for a secure supply chain is opening a time-limited window for companies that are ready.",
+  why=[("Compute is a new factor of production", "As AI spreads, demand for compute keeps rising. Its cost, supply and security now shape digital investment and product competitiveness directly."),
+       ("Substitution is a time-limited window", "Many links in the chain are looking for new suppliers, but qualification is long and the bar to win customers is high. The window will not stay open forever; timing is everything."),
+       ("Connectivity and sensing are being upgraded", "Next-generation communications and on-device intelligence give equipment, lines and products new ways to connect and sense — and change how products are defined.")],
+  tech=[("Advanced packaging and chiplets", "As Moore's law slows, performance gains rely more and more on packaging and system integration."),
+        ("On-device AI chips", "Moving intelligence from the cloud into devices, creating new kinds of products."),
+        ("Next-generation communications", "Faster, lower-latency connections open new uses in industrial IoT and connected vehicles."),
+        ("Semiconductor materials and equipment", "High barriers and long qualification — and where supplier opportunities are most concentrated.")],
+  see=["Learn how chip design, advanced packaging and communications work and where they are heading — where the generational gaps are, and how fast they are closing.",
+       "Visit design, fabrication, packaging and application companies to understand the division of labor, qualification cycles and the bar for winning customers.",
+       "Discuss where your company fits in the chain: as a supplier, as an application player, or by upgrading your own products with new-generation components."],
+  ask=["Where does my business intersect with the chip and communications chain?", "How long will the substitution window stay open, and are we ready to step in?", "How will next-generation compute and connectivity change our products and cost structure?"])
+LAB_DETAIL["robot"].update(
+  lead="Embodied AI is moving from lab prototypes to production lines and real settings. For manufacturers it may be a tool for upgrading lines or a way into a new business — but between prototype and mass production stand yield, cost and the supply chain, for everyone.",
+  why=[("Closer than you think, further than the hype", "Humanoid and general-purpose robots are entering trials in specific settings. Seeing their real limits lets you neither miss the window nor pay for a concept."),
+       ("Manufacturing is the natural first site", "Handling, loading, assembly and inspection are becoming the first settings for robots at scale — and manufacturers are closest to that demand."),
+       ("Core components are being reshuffled", "Reducers, servos, sensors and dexterous hands open new supplier opportunities for precision and equipment makers.")],
+  tech=[("Embodied foundation models", "Moving robots from fixed programs to understanding tasks and adapting to change."),
+        ("Dexterous manipulation and multimodal sensing", "Combining vision, touch and force control decides whether robots can handle delicate work."),
+        ("Core components", "Reducers, servo motors and sensors are key to cost and reliability."),
+        ("Flexible manufacturing and integration", "Fitting robots into existing lines tests engineering more than any single machine.")],
+  see=["Take apart, with scientists, progress in robot perception, control and dexterous manipulation, and which capabilities are mature and which still need time.",
+       "Visit robot makers, core-component suppliers and integrators to see the yield, cost and supply-chain constraints between prototype and mass production.",
+       "Discuss how to pace robot adoption on your own lines, or how to enter the industry through components or use cases."])
+LAB_DETAIL["bio"].update(
+  lead="Life sciences are converging with AI, new materials and advanced manufacturing. Precision health, biomanufacturing and technology for an ageing society are taking health out of the hospital and into daily life, and opening new ground for companies from other industries — provided they understand the sector's own cycles and rules.",
+  why=[("From treatment to proactive health", "Health management is shifting from seeing a doctor to screening, monitoring and early intervention, giving rise to new products and services."),
+       ("Biomanufacturing changes how things are made", "Using cells and enzymes to make materials, food and chemicals is becoming a new option for traditional manufacturing."),
+       ("Ageing creates long-term demand", "Age-tech, rehabilitation and care services are a long-term market with clear demand.")],
+  tech=[("Synthetic biology and biomanufacturing", "Replacing some chemical synthesis with biological routes to make new materials and ingredients."),
+        ("AI-assisted drug and materials discovery", "Shortening the path from target to candidate, and from formula to sample."),
+        ("Smart medical devices and wearables", "Taking monitoring and intervention out of the hospital and into homes and daily life."),
+        ("Age-tech", "Rehabilitation, care and home safety are forming a new system of products and services.")],
+  see=["Visit life-science research platforms to understand how frontier technologies move from lab to product — the path, the timeline and the key milestones.",
+       "Visit biomanufacturing, medical-device and digital-health companies to see the key constraints of registration, clinical validation and distribution.",
+       "Discuss how to enter health from another industry — build, partner or invest — and at a pace that matches your capabilities."])
+LAB_DETAIL["energy"].update(
+  lead="The energy transition and breakthroughs in key materials are reshaping the cost structure and competitiveness of manufacturing. But new energy is highly cyclical and capacity swings are large — judging timing and pace often matters more than judging direction.",
+  why=[("Mistimed cycles cost the most", "Capacity and demand rarely move in step. Betting heavily at the wrong moment costs far more than arriving a little late."),
+       ("Key materials set the ceiling", "The competitiveness of batteries, solar, semiconductors and high-end equipment depends more and more on materials breakthroughs and secure supply."),
+       ("Low carbon is now a hard constraint", "Carbon costs, green-power ratios and green supply-chain rules are directly affecting orders, financing and overseas expansion.")],
+  tech=[("New battery technologies", "Solid-state, sodium-ion and other routes run in parallel, each with its own maturity and pace."),
+        ("Energy storage and smart grids", "Storage is moving from supporting infrastructure to a business model of its own."),
+        ("Key and advanced materials", "High-performance materials are a shared bottleneck for many industries."),
+        ("Industrial efficiency and green power", "The most direct lever for energy-intensive companies on both cost and compliance.")])
+LAB_DETAIL["space"].update(
+  lead="The low-altitude economy and commercial space are moving from policy blueprints to real use. Drone logistics, low-altitude inspection, satellite internet and remote-sensing data are opening a new dimension for manufacturing, logistics, energy and city services.",
+  why=[("Use cases are opening up", "As airspace management and infrastructure advance, low-altitude applications are spreading from pilots to more cities and industries."),
+       ("The industry is at an early stage", "Aircraft, core components, operations and infrastructure are all still taking shape, and the window for suppliers and service providers is opening."),
+       ("Space-based information is going mainstream", "Satellite communications, navigation and remote sensing are becoming capabilities more and more industries can draw on.")],
+  tech=[("eVTOL aircraft and drones", "Passenger and cargo aircraft are the core vehicles of the low-altitude economy."),
+        ("Satellite internet", "Extending coverage to oceans, remote areas and the sky."),
+        ("Remote sensing and spatial data", "Turning changes on the ground into decisions for agriculture, energy and city management."),
+        ("Low-altitude infrastructure", "Vertiports, communications, navigation and traffic management are the precondition for scale.")])

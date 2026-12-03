@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+# 本地测试与动态 LOGO 导出时生成的临时页面
+site/_t_*.html
+site/en/_t_*.html
+# 编译出的本地小工具（源码 .swift 保留）
+build/tools/cropr
+build/tools/whiten
+build/tools/bands
