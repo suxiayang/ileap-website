@@ -8,7 +8,7 @@ SITE = {
     "goal": "To build entrepreneurs' ability to spot innovation opportunities, make strategic judgments and drive innovation in their companies amid technological and market change.",
     "mission": "Developing entrepreneurs’ innovation leadership for an era of technological change",
     "slogan": ("Shine the future,", "shape the world."),
-    "email": "eic_info@sustech.edu.cn",
+    "email": "ileap@sustech.edu.cn",
     "address": "Southern University of Science and Technology, 1088 Xueyuan Avenue, Nanshan District, Shenzhen, China",
 }
 
@@ -22,7 +22,7 @@ MANIFESTO = ["As technology cycles and industry landscapes are rewritten ever fa
 
 VALUES = [
     ("01", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
-    ("02", "Independent Judgment", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
+    ("02", "Critical Thinking", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
     ("03", "Co-creation", "跨界共创", "net", "Scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
     ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
 ]

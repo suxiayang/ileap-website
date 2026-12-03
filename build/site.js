@@ -199,3 +199,22 @@
   set(0);
   if (!reduce) new IntersectionObserver(function (es) { if (manual) return; if (es[0].isIntersecting) { clearInterval(timer); timer = setInterval(function () { set((cur + 1) % segs.length); }, 3200); } else clearInterval(timer); }, { threshold: .4 }).observe(box);
 })();
+
+/* ── 视频：进入视口才加载并播放，离开即暂停；省流量或“减少动态效果”时只显示封面 ── */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
+  if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); }
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (v.src) v.pause();
+      });
+    }, { rootMargin: '120px' });
+    vids.forEach(function (v) { v.muted = true; io.observe(v); });
+  }
+})();

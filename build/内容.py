@@ -12,7 +12,7 @@ SITE = {
     "goal": "培养企业家在科技与市场变革中洞察创新机会、作出战略判断并推动企业创新行动的能力。",
     "mission": "培养科技变革时代的企业家创新领导力",
     "slogan": ("Shine the future,", "shape the world."),
-    "email": "eic_info@sustech.edu.cn",
+    "email": "ileap@sustech.edu.cn",
     "address": "广东省深圳市南山区学苑大道 1088 号 南方科技大学",
     "domain": "https://ileap.sustech.edu.cn",   # 上线时改成实际域名（用于 sitemap 与分享卡片）
     "form_endpoint": "",                          # 报名表提交地址（如表单服务的接口）；留空则自动生成邮件
@@ -28,7 +28,7 @@ MANIFESTO = ["当技术周期与产业格局加速重写，旧经验不再自动
 
 VALUES = [
     ("01", "拥抱变化", "Embrace Change", "wave", "技术周期与产业格局都在加速重写。把变化当作常态，主动更新认知，不被过去的经验困住。"),
-    ("02", "独立判断", "Independent Judgment", "ticks", "没有标准答案。我们训练的，是在不确定中权衡机会、风险与时机的判断力。"),
+    ("02", "独立判断", "Critical Thinking", "ticks", "没有标准答案。我们训练的，是在不确定中权衡机会、风险与时机的判断力。"),
     ("03", "跨界共创", "Co-creation", "net", "科学家、企业家与投资人平等对话，不同行业的视角在同一个真实问题上碰撞。"),
     ("04", "知行合一", "Insight into Action", "lines", "洞察的价值在于行动。所学最终回到企业的创新决策、组织调整与新业务布局。"),
 ]

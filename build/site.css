@@ -1554,3 +1554,11 @@ h1, h2, h3 { text-wrap:balance; }
 .vg h3 { font-size:32px; letter-spacing:2px; }
 @media (max-width:1000px) { .vg { grid-template-columns:1fr 1fr; } }
 @media (max-width:760px) { .vg { grid-template-columns:1fr; } }
+
+/* ── 视频：Lab 详情页画框短片、首页宣言一屏的背景画面 ── */
+.lxframe .lxv { position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); object-fit:cover; border-radius:26px; opacity:0; transition:opacity .8s var(--ease); }
+.lxframe .lxv.on { opacity:1; }
+.mfs { overflow:hidden; }
+.mfv { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; }
+.mfs::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, var(--night) 0%, rgba(1,13,30,.72) 18%, rgba(1,13,30,.7) 70%, var(--night2) 100%); pointer-events:none; }
+.mfs > .wrap { position:relative; z-index:2; }
