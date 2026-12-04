@@ -1744,3 +1744,86 @@ h1, h2, h3 { text-wrap:balance; }
 .qrb p { align-self:center; }
 @media (max-width:760px) { .qrb { gap:20px; } .qrb p { flex-basis:100%; align-self:auto; } }
 .fqr figure { flex:none; } .fqr img { aspect-ratio:1; object-fit:contain; }
+
+/* ════════ 手机端整体优化（≤760px）════════ */
+@media (max-width:760px) {
+  /* 版心与节奏：留白收紧，标题分行均衡，正文避免孤字 */
+  section { padding:64px 0; }
+  h1, h2, h3 { text-wrap:balance; } p, li, small { text-wrap:pretty; }
+  .sh { margin-bottom:32px; } .sh.row { gap:16px; }
+
+  /* 顶栏：手机上保留“第三期招生”入口 */
+  .ncta { display:inline-flex; margin-left:auto; padding:7px 14px; font-size:13px; } .ncta svg { display:none; }
+  .burger { margin-left:6px; }
+  .nav.open .ncta { visibility:hidden; }
+
+  /* 页内导航：加大点击区域，右侧渐隐提示可左右滑动 */
+  .subnav .wrap { gap:0; height:50px; -webkit-mask-image:linear-gradient(90deg, #000 86%, transparent); mask-image:linear-gradient(90deg, #000 86%, transparent); padding-right:36px; }
+  .subnav a { display:flex; align-items:center; height:50px; padding:0 13px; font-size:15px; } .subnav a:first-child { padding-left:0; }
+  .crumb { display:inline-block; padding:8px 0; }
+
+  /* 首页首屏：动效在文字区域减弱，不压标题 */
+  .hero { min-height:560px; }
+  #leap { -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 24%, rgba(0,0,0,.22) 36%, rgba(0,0,0,.22) 62%, #000 76%); mask-image:linear-gradient(180deg, #000 0%, #000 24%, rgba(0,0,0,.22) 36%, rgba(0,0,0,.22) 62%, #000 76%); }
+  .phero .field, .adhero .field, .lxh .field { opacity:.45; }
+
+  /* 三个 I 卡片：英文不再被截断，卡片不留大片空白 */
+  .icard { min-height:0; padding:28px 24px 26px; }
+  .icard .iw { font-size:32px; margin-top:18px; }
+  .icard h3 { padding-top:22px; font-size:26px; }
+
+  /* 立足南科大：内容不超出屏幕 */
+  .sxdna > *, .sxdt, .sxgw { min-width:0; max-width:100%; }
+  .sxdt h3 { font-size:24px; } .sxdt p { max-width:none; }
+  .sx3 b { font-size:24px; } .sx3 span { display:none; } .sx3 li { padding-top:16px; }
+  .sxgw { margin:0 auto; }
+
+  /* 价值观：四条左对齐一致 */
+  .vg article, .vg article:nth-child(even) { padding:26px 0 !important; border-left:0 !important; }
+  .vg h3 { margin-top:18px; font-size:28px; }
+
+  /* 前沿方向列表：序号不压文字 */
+  .lsi { grid-template-columns:40px minmax(0,1fr); gap:12px; padding:22px 8px 22px 4px; } .lsi.on { padding-left:12px; }
+  .lsn { font-size:24px; }
+
+  /* 报名区：先填表，咨询方式放在表单后面 */
+  .ap2 { display:flex; flex-direction:column; gap:28px; } .ap2 > div:first-child { display:contents; }
+  .ap2 .sh { margin-bottom:0; order:1; } .ap2 .form { order:2; } .ap2 .qrb { order:3; margin-top:4px; }
+  .form { padding:24px 20px; }
+
+  /* 页头与正文段落宽度 */
+  .phero p, .adhero > .wrap > p, .lxht > p:not(.lxalt) { max-width:none; }
+}
+
+/* ════════ 研修体系页：手机上改为上下滚动，不再左右翻页 ════════ */
+@media (max-width:760px) {
+  .deck { height:auto; min-height:0; display:block; }
+  .dbar { position:sticky; top:var(--navh); }
+  .dctl { display:none; }
+  .dtabs { -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); mask-image:linear-gradient(90deg, #000 88%, transparent); padding-right:30px; }
+  .dtabs button { height:38px; padding:0 14px; font-size:15px; }
+  .dtrack { display:block; overflow:visible; scroll-snap-type:none; }
+  .dp { height:auto; overflow:hidden; scroll-margin-top:calc(var(--navh) + 50px); }
+  .pin { height:auto; max-height:none; overflow:visible; display:block; padding:44px 0 52px; }
+  .dgo .i { transform:rotate(90deg); }
+}
+.dgm { display:none; } @media (max-width:760px) { .dgw { display:none; } .dgm { display:inline; } }
+@media (max-width:760px) {
+  /* 标题字号：常见的 11–12 字标题一行放得下，不留孤字 */
+  h2 { font-size:clamp(25px, 7.2vw, 30px); letter-spacing:0; }
+  .phero h1, .adhero h1, .nf h1 { font-size:clamp(27px, 7.6vw, 34px); letter-spacing:0; }
+  .wkht h1, .lxht h1 { font-size:clamp(27px, 7.6vw, 34px); }
+}
+@media (max-width:760px) {
+  .phero p, .adhero > .wrap > p, .nf p { text-wrap:pretty; }
+  .fbot { margin-top:48px; } .fbot span { font-size:12px; text-wrap:balance; }
+  .ap2 .sh .lead, .ap2 .sh p { margin-top:14px; }
+}
+@media (max-width:760px) {
+  .phero h1, .adhero h1, .nf h1 { font-size:clamp(26px, 7.2vw, 32px); }
+  .nb1 { white-space:nowrap; }
+}
+@media (max-width:760px) {
+  .en .sx3 b { font-size:15px; overflow-wrap:anywhere; } .en .sx3 li + li { padding-left:10px; }
+  .en .segc button { padding-left:16px; padding-right:16px; font-size:14px; white-space:nowrap; }
+}
