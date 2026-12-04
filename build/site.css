@@ -1903,3 +1903,62 @@ body.applyp { background:#fff; color:var(--ink); }
   .chip span { padding:8px 15px; }
   .apsub .btn { width:100%; justify-content:center; }
 }
+
+/* ════════ 手机端整改（2026-12）：菜单折叠、首页头图重排、点选内容就地展开 ════════ */
+/* 菜单：一级栏目一行一个，子栏目点右侧箭头展开 */
+.drawer { padding-top:8px; padding-bottom:40px; }
+.drawer .dlk, .drawer .dgh > a { font-size:21px; font-weight:500; }
+.drawer .dlk { padding:17px 0; }
+.drawer .dg { border-bottom:1px solid var(--dline); opacity:0; transform:translateY(16px); transition:opacity .5s, transform .5s var(--ease); transition-delay:calc(var(--i) * 50ms); }
+.nav.open .drawer .dg { opacity:1; transform:none; }
+.drawer .dgh { display:flex; align-items:stretch; }
+.drawer .dgh > a { flex:1; padding:17px 0; border:0; opacity:1; transform:none; transition:none; justify-content:flex-start; }
+.drawer .dgx { flex:none; width:56px; margin-right:-14px; display:grid; place-items:center; color:var(--lt); }
+.drawer .dgx .i { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .3s var(--ease); }
+.drawer .dg.open .dgx .i { transform:rotate(180deg); }
+.drawer .dgs { display:none; padding:0 0 16px; }
+.drawer .dg.open .dgs { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; }
+.drawer .dgs a { display:block; font-size:16px; font-weight:400; line-height:1.45; padding:10px 0; border:0; color:var(--pale); opacity:1; transform:none; transition:none; }
+.drawer .dgs a:active { color:#fff; }
+.drawer .dgs em { grid-column:1 / -1; font-size:13px; letter-spacing:1px; color:var(--lt); padding:10px 0 2px; }
+.drawer .dcta { display:inline-flex; width:100%; justify-content:center; margin-top:26px; font-size:17px; padding:0 26px; border:0; opacity:0; }
+.nav.open .drawer .dcta { opacity:1; }
+.drawer .dmeta { margin-top:22px; } .drawer .dmeta a { display:inline; font-size:inherit; padding:0; border:0; opacity:1; transform:none; }
+
+@media (max-width:760px) {
+  /* 首页头图：弧线占上半屏，文字贴在弧线下方，底部是三个 I，不再上下留空 */
+  .hero { height:100svh; min-height:560px; max-height:800px; justify-content:flex-end; }
+  .hero .hin { margin-top:0; padding-bottom:98px; }
+  #leap { -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 52%, rgba(0,0,0,.3) 66%, rgba(0,0,0,.3) 100%); mask-image:linear-gradient(180deg, #000 0%, #000 52%, rgba(0,0,0,.3) 66%, rgba(0,0,0,.3) 100%); }
+  .zh .hero h1 { font-size:min(8.8vw, 40px); letter-spacing:0; line-height:1.24; margin-top:16px; }
+  .en .hero h1 { font-size:min(7.7vw, 34px); line-height:1.16; margin-top:14px; margin-bottom:12px; } .en .hero .hz { font-size:15px; line-height:1.55; }
+  .wk .wcap p { font-size:14px; }
+  .hero .hcta { margin-top:26px; }
+
+  /* 核心课程、Lab“与你的企业”：点哪项，内容就在哪项下面展开 */
+  .mdets, .lxqs { display:none; }
+  .mlist { border-top:0; gap:10px; }
+  .mb { grid-template-columns:30px 1fr 22px; align-items:center; padding:16px 16px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+  .mb b { font-size:17px; } .mb em { font-size:14px; }
+  .mb::after { content:""; width:9px; height:9px; border-right:1.8px solid var(--mid); border-bottom:1.8px solid var(--mid); transform:rotate(45deg) translate(-2px,-2px); justify-self:center; transition:transform .3s var(--ease); }
+  .mb.on { background:var(--paper); border-color:var(--lt); border-radius:16px 16px 0 0; border-bottom-color:transparent; } .mb.on::before { display:none; }
+  .mb.on::after { transform:rotate(-135deg) translate(-2px,-2px); }
+  .mlist .mdet { margin-top:-10px; padding:4px 16px 20px; border:1px solid var(--lt); border-top:0; border-radius:0 0 16px 16px; background:var(--paper); animation:none; }
+  .mlist .mdet .mn, .mlist .mdet h3 { display:none; }
+  .mlist .mdet > p { font-size:15px; line-height:1.8; }
+  .mlist .mdet .mcols { display:block; margin-top:16px; }
+  .mlist .mdet h4 { font-size:14px; margin:18px 0 8px; }
+  .mlist .mdet .mq3 li { font-size:15px; }
+  .mlist .mdet .mtp li { font-size:15px; }
+  .lxtabs { gap:10px; }
+  .lxt { justify-content:flex-start; }
+  .lxt::after { content:""; margin-left:auto; width:9px; height:9px; border-right:1.8px solid currentColor; border-bottom:1.8px solid currentColor; transform:rotate(45deg); transition:transform .3s var(--ease); flex:none; }
+  .lxt.on { border-radius:18px 18px 0 0; box-shadow:none; } .lxt.on::after { transform:rotate(-135deg); }
+  .lxtabs .lxq { margin-top:-10px; padding:20px 20px 24px; border-radius:0 0 18px 18px; color:#fff; background:linear-gradient(160deg, #032A55, var(--night)); animation:none !important; }
+  .lxtabs .lxq em { font-size:14px; margin-bottom:8px; } .lxtabs .lxq p { font-size:20px; line-height:1.5; }
+
+  /* 师资体系：示意图放在选项上面，点选时图就在眼前 */
+  .rg { gap:24px; } .rg .rviz { order:-1; }
+  /* 研修体系首屏：按钮与下方图示留出间距 */
+  .sysl .dgo { margin-bottom:28px; }
+}

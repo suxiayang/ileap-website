@@ -71,6 +71,11 @@ def header(cur, dark):
         return f'<div class="dd{" wide" if len(M[h]) > 1 else ""}"><div class="ddi">{cols}</div></div>'
     def act(h): return h == cur or (h == "lab.html" and cur.startswith("lab-")) or (h == "program.html" and cur.startswith("workshop-"))
     links = "".join(f'<div class="ni{" has" if h in M else ""}"><a class="top{" on" if act(h) else ""}" href="{h}"{" aria-current=page" if act(h) else ""}{" aria-haspopup=true" if h in M else ""}>{tt}{ico("chev", cls="i cv") if h in M else ""}</a>{dd(h)}</div>' for h, tt in C.NAV[:-1])
+    def dgrp(k, h, tt):
+        if h not in M: return f'<a class="dlk" href="{h}" style="--i:{k}">{tt}<span>{ico("arrow")}</span></a>'
+        subs = "".join((f'<em>{g}</em>' if g and len(M[h]) > 1 else "") + "".join(f'<a href="{u}">{x}</a>' for u, x in ls) for g, ls in M[h])
+        return f'<div class="dg" style="--i:{k}"><div class="dgh"><a href="{h}">{tt}</a><button class="dgx" aria-expanded="false" aria-label="{t("展开", "Expand")} {tt}">{ico("chev")}</button></div><div class="dgs">{subs}</div></div>'
+    drawer = "".join(dgrp(k, h, tt) for k, (h, tt) in enumerate(C.NAV))
     return f'''<a class="skip" href="#main">{t("跳到正文", "Skip to content")}</a>
 <header class="nav{" dk" if dark else ""}" id="nav"><div class="wrap nb">
 <a href="index.html" class="logo" aria-label="{t("iLEAP 首页", "iLEAP home")}"><img class="lw" src="assets/img/brand/ileap_h_white_trim.png" alt="{S["name"]}"><img class="lc" src="assets/img/brand/ileap_h_color_trim.png" alt=""></a>
@@ -78,11 +83,11 @@ def header(cur, dark):
 <a class="lang" href="{other(cur)}" hreflang="{t("en", "zh-CN")}" lang="{t("en", "zh-CN")}" aria-label="{t("Switch to English", "切换到中文")}"><b{" class=on" if L == "zh" else ""}>中</b><i></i><b{" class=on" if L == "en" else ""}>EN</b></a>
 <a class="ncta" href="admissions.html">{t("第三期招生", "Apply 2027")} {ico("arrow")}</a>
 <button class="burger" aria-label="{t("打开菜单", "Open menu")}" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div>
-<div class="drawer" id="drawer"><div class="wrap">{"".join(f'<a href="{h}" style="--i:{k}">{tt}<span>{ico("arrow")}</span></a>' + (('<div class="dsub" style="--i:' + str(k) + '">' + "".join(f'<a href="{u}">{x}</a>' for g, ls in M[h] for u, x in ls) + '</div>') if h in M else "") for k, (h, tt) in enumerate(C.NAV))}
-<a href="{other(cur)}" class="dlang" style="--i:{len(C.NAV)}">{t("English", "中文")}<span>{ico("arrow")}</span></a><p class="dmeta">{S["org"]}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></header>'''
+<div class="drawer" id="drawer"><div class="wrap">{drawer}
+<a href="{other(cur)}" class="dlk dlang" style="--i:{len(C.NAV)}">{t("English", "中文")}<span>{ico("arrow")}</span></a><a class="btn lg dcta" href="apply.html">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a><p class="dmeta">{S["org"]}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></header>'''
 
 def footer():
-    cols = [(t("项目", "Program"), C.NAV[:3]), (t("社群与导师", "People"), C.NAV[3:5]), (t("加入", "Join"), [("admissions.html", t("第三期招生", "Cohort 3 admissions")), ("apply.html", t("在线报名", "Apply online")), ("admissions.html#faq", t("常见问题", "FAQ"))])]
+    cols = [(t("项目", "Program"), C.NAV[:3]), (t("社群与导师", "People"), C.NAV[3:5]), (t("加入", "Join"), [("admissions.html", t("第三期招生", "Cohort 3 admissions")), ("apply.html", t("在线申请", "Apply online")), ("admissions.html#faq", t("常见问题", "FAQ"))])]
     return f'''<footer class="ft"><div class="wrap">
 <div class="fcta"><div><span class="lab">{t("2027 · 第三期招生启动", "2027 · Cohort 3 now open")}</span><h2 class="fbig">{t("洞察 · 创新 · <span>行动</span>", "Insight · Innovation · <span>Implementation</span>")}</h2></div>
 <a class="btn lg" href="apply.html">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a></div>

@@ -1,3 +1,30 @@
+/* ── 点选切换内容：电脑上左右对照；手机上内容就地展开在被点的那一项下面（不用再往下找） ── */
+window.ileapAcc = function (btns, pans, key, hover) {
+  btns = [].slice.call(btns); pans = [].slice.call(pans); if (!btns.length || !pans.length) return;
+  var mq = matchMedia('(max-width:760px)'), home = pans[0].parentNode;
+  function pan(b) { return pans.filter(function (p) { return p.dataset[key] === b.dataset[key]; })[0]; }
+  function show(b) {
+    btns.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    pans.forEach(function (p) { p.hidden = !b || p.dataset[key] !== b.dataset[key]; });
+  }
+  function place() {
+    document.documentElement.style.overflowAnchor = mq.matches ? 'none' : '';   // 自己控制展开后的位置，不让浏览器再挪一次
+    if (mq.matches) btns.forEach(function (b) { var p = pan(b); if (p) b.after(p); });
+    else { pans.forEach(function (p) { home.appendChild(p); }); if (!btns.some(function (b) { return b.classList.contains('on'); })) show(btns[0]); }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!mq.matches) { show(b); return; }
+      var y0 = b.getBoundingClientRect().top, was = b.classList.contains('on');
+      show(was ? null : b);
+      var dy = b.getBoundingClientRect().top - y0; if (dy) scrollTo({ top: scrollY + dy, behavior: 'instant' });   // 上面那项收起时，被点的这一项留在原位
+    });
+    if (hover) b.addEventListener('mouseenter', function () { if (matchMedia('(pointer:fine)').matches && !mq.matches) show(b); });
+  });
+  if (mq.addEventListener) mq.addEventListener('change', place);
+  place();
+};
+
 
 /* ── 研修体系：横向翻页（每屏一块内容） ── */
 (function () {
@@ -74,15 +101,7 @@
   if (k > 0) { if (stacked()) setTimeout(function () { go(k, true); }, 60); else { scrollTo(0, 0); go(k, true); } }
   addEventListener('hashchange', function () { var j = panels.findIndex(function (p) { return p.id === location.hash.slice(1); }); if (j >= 0) { if (!stacked()) scrollTo(0, 0); go(j); } });
 
-  /* 核心课程：模块切换 */
-  var mb = [].slice.call(deck.querySelectorAll('.mb')), md = [].slice.call(deck.querySelectorAll('.mdet'));
-  mb.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var m = b.dataset.m;
-      mb.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      md.forEach(function (d) { d.hidden = d.dataset.m !== m; });
-    });
-  });
+  window.ileapAcc(deck.querySelectorAll('.mb'), deck.querySelectorAll('.mdet'), 'm');
 })();
 
 /* ── 真实课题：课题方向 / 全年共创 切换 ── */
@@ -206,10 +225,7 @@
 /* ── 前沿 Lab 页：行业选择器 + 研学步骤随滚动点亮 ── */
 (function () {
   var ts = [].slice.call(document.querySelectorAll('.lxt')), qs = [].slice.call(document.querySelectorAll('.lxq'));
-  ts.forEach(function (b) {
-    function pick() { ts.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); qs.forEach(function (q) { q.hidden = q.dataset.i !== b.dataset.i; }); }
-    b.addEventListener('click', pick); b.addEventListener('mouseenter', function () { if (matchMedia('(pointer:fine)').matches) pick(); });
-  });
+  window.ileapAcc(ts, qs, 'i', true);
   var st = document.querySelector('.lxsteps'); if (!st) return;
   var items = [].slice.call(st.querySelectorAll('.lxs')), line = st.querySelector('.lxline');
   function upd() {

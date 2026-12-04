@@ -62,7 +62,7 @@
   }
   /* ── 首页头图：飞跃弧线升级版——地平线光弧、周期掠过的“飞跃”光点、景深、指针视差、滚动抬升 ── */
   function leapHero(cv, opt) {
-    if (!cv || !cv.getContext) return; opt = opt || { d: 1, l: 1, cx: .6 };
+    if (!cv || !cv.getContext) return; opt = opt || { d: 1, l: 1, cx: .6, top: 1 };
     var ctx = cv.getContext('2d'), hero = cv.parentElement, W, H, arcs = [], dust = [], bok = [], K = 0;
     var mx = 0, my = 0, on = false, down = false, tx = 0, ty = 0, sx = 0, sy = 0, sc = 0, lastS = -1, run = true, t0 = null, mob = false;
     var comet = { t: -1, next: 350 };
@@ -72,8 +72,10 @@
       var dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       mob = W < 760; K = Math.round((mob ? 20 : 38) * opt.d); var per = mob ? 9 : 15; arcs = [];
+      /* 手机首页：弧线在上、文字在下。按文字块的位置算弧线，弧脚正好落在文字上方，不压字 */
+      var up = mob && opt.top, hin = up && hero.querySelector('.hin'), tt = hin ? (hin.offsetTop - 14) / H : .52, ucy = Math.max(.34, (tt - .035) / .75), ury = Math.max(.2, ucy - .14);
       for (var k = 0; k < K; k++) {
-        var a = { k: k, z: k / K, rx: W * (0.56 + k * 0.0065), ry: H * (0.5 + k * 0.0095) * opt.l, cx: W * (mob ? 0.5 : opt.cx), cy: H * (1.02 + k * 0.004), p: [], gx: W * .6, gy: H * .5, ga: 0, gs: 190, vx: 0, vy: 0, va: 0, vs: 0 };
+        var a = { k: k, z: k / K, rx: W * ((up ? 0.6 : 0.56) + k * 0.0065), ry: H * ((up ? ury : 0.5) + k * 0.0095) * opt.l, cx: W * (mob ? 0.5 : opt.cx), cy: H * ((up ? ucy : 1.02) + k * 0.004), p: [], gx: W * .6, gy: H * .5, ga: 0, gs: 190, vx: 0, vy: 0, va: 0, vs: 0 };
         for (var j = 0; j < per; j++) a.p.push({ t: Math.random(), v: 0.0006 + Math.random() * 0.0016, s: 0.6 + Math.random() * 1.5 });
         arcs.push(a);
       }
@@ -171,6 +173,7 @@
   });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav && nav.classList.contains('open')) burger.click(); });
   $$('.drawer a').forEach(function (a) { a.addEventListener('click', function () { if (nav.classList.contains('open')) burger.click(); }); });
+  $$('.drawer .dgx').forEach(function (b) { b.addEventListener('click', function () { var g = b.closest('.dg'), o = !g.classList.contains('open'); $$('.drawer .dg').forEach(function (x) { x.classList.remove('open'); $('.dgx', x).setAttribute('aria-expanded', 'false'); }); g.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }); });
   var tt = $('.totop'); if (tt) tt.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* ── 进入视口渐显 ── */
@@ -413,6 +416,33 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('canvas[data-v]'), run);
 })();
+/* ── 点选切换内容：电脑上左右对照；手机上内容就地展开在被点的那一项下面（不用再往下找） ── */
+window.ileapAcc = function (btns, pans, key, hover) {
+  btns = [].slice.call(btns); pans = [].slice.call(pans); if (!btns.length || !pans.length) return;
+  var mq = matchMedia('(max-width:760px)'), home = pans[0].parentNode;
+  function pan(b) { return pans.filter(function (p) { return p.dataset[key] === b.dataset[key]; })[0]; }
+  function show(b) {
+    btns.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    pans.forEach(function (p) { p.hidden = !b || p.dataset[key] !== b.dataset[key]; });
+  }
+  function place() {
+    document.documentElement.style.overflowAnchor = mq.matches ? 'none' : '';   // 自己控制展开后的位置，不让浏览器再挪一次
+    if (mq.matches) btns.forEach(function (b) { var p = pan(b); if (p) b.after(p); });
+    else { pans.forEach(function (p) { home.appendChild(p); }); if (!btns.some(function (b) { return b.classList.contains('on'); })) show(btns[0]); }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!mq.matches) { show(b); return; }
+      var y0 = b.getBoundingClientRect().top, was = b.classList.contains('on');
+      show(was ? null : b);
+      var dy = b.getBoundingClientRect().top - y0; if (dy) scrollTo({ top: scrollY + dy, behavior: 'instant' });   // 上面那项收起时，被点的这一项留在原位
+    });
+    if (hover) b.addEventListener('mouseenter', function () { if (matchMedia('(pointer:fine)').matches && !mq.matches) show(b); });
+  });
+  if (mq.addEventListener) mq.addEventListener('change', place);
+  place();
+};
+
 
 /* ── 研修体系：横向翻页（每屏一块内容） ── */
 (function () {
@@ -489,15 +519,7 @@
   if (k > 0) { if (stacked()) setTimeout(function () { go(k, true); }, 60); else { scrollTo(0, 0); go(k, true); } }
   addEventListener('hashchange', function () { var j = panels.findIndex(function (p) { return p.id === location.hash.slice(1); }); if (j >= 0) { if (!stacked()) scrollTo(0, 0); go(j); } });
 
-  /* 核心课程：模块切换 */
-  var mb = [].slice.call(deck.querySelectorAll('.mb')), md = [].slice.call(deck.querySelectorAll('.mdet'));
-  mb.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var m = b.dataset.m;
-      mb.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      md.forEach(function (d) { d.hidden = d.dataset.m !== m; });
-    });
-  });
+  window.ileapAcc(deck.querySelectorAll('.mb'), deck.querySelectorAll('.mdet'), 'm');
 })();
 
 /* ── 真实课题：课题方向 / 全年共创 切换 ── */
@@ -621,10 +643,7 @@
 /* ── 前沿 Lab 页：行业选择器 + 研学步骤随滚动点亮 ── */
 (function () {
   var ts = [].slice.call(document.querySelectorAll('.lxt')), qs = [].slice.call(document.querySelectorAll('.lxq'));
-  ts.forEach(function (b) {
-    function pick() { ts.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); qs.forEach(function (q) { q.hidden = q.dataset.i !== b.dataset.i; }); }
-    b.addEventListener('click', pick); b.addEventListener('mouseenter', function () { if (matchMedia('(pointer:fine)').matches) pick(); });
-  });
+  window.ileapAcc(ts, qs, 'i', true);
   var st = document.querySelector('.lxsteps'); if (!st) return;
   var items = [].slice.call(st.querySelectorAll('.lxs')), line = st.querySelector('.lxline');
   function upd() {
