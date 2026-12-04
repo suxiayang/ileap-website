@@ -1721,3 +1721,17 @@ h1, h2, h3 { text-wrap:balance; }
 .tck i.n::before { content:"＋"; margin-right:2px; }
 
 .fqr { display:flex; gap:16px; } .fqr figure { margin:0; }
+
+/* 手机上的流程步骤：序号在左、标题和说明在右，一步一行，用竖线串起来 */
+@media (max-width:760px) {
+  .wkflow ol, .wkflow.f5 ol { grid-template-columns:minmax(0,1fr); gap:0; }
+  .wkflow li { position:relative; display:grid; grid-template-columns:76px minmax(0,1fr); column-gap:16px; align-items:start; padding:0 0 26px; }
+  .wkflow li:last-child { padding-bottom:0; }
+  .wkflow li:hover { transform:none; }
+  .wkflow li::before { content:""; position:absolute; left:37px; top:44px; bottom:0; width:2px; background:var(--line); }
+  .wkflow li:last-child::before { display:none; }
+  .wkflow .fn { grid-column:1; grid-row:1 / span 2; justify-self:start; height:44px; padding:0 14px 0 12px; gap:8px; font-size:16px; z-index:1; }
+  .wkflow .fn i { width:10px; height:10px; }
+  .wkflow b, .wkflow.f5 b { grid-column:2; margin:8px 0 4px; font-size:20px; line-height:1.4; }
+  .wkflow p { grid-column:2; font-size:16px; }
+}

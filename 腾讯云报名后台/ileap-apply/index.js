@@ -54,6 +54,17 @@ async function handle(event, store, now) {
   try { d = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { return reply(400, { ok: false, error: 'json' }, origin); }
   if (!d || typeof d !== 'object') return reply(400, { ok: false, error: 'json' }, origin);
 
+  // 导出全部报名记录：只给本机的“更新报名表”小工具用。需要带上口令（云函数环境变量 ILEAP_EXPORT_TOKEN），
+  // 没配口令时此功能关闭；口令不对一律拒绝。从浏览器网页发来的请求（带 Origin）不允许导出。
+  if (d.action === 'export') {
+    const want = process.env.ILEAP_EXPORT_TOKEN || '';
+    const got = String(d.token || '');
+    const crypto = require('crypto');
+    const same = want.length >= 24 && got.length === want.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want));
+    if (origin || !same) return reply(403, { ok: false, error: 'forbidden' }, origin);
+    return reply(200, { ok: true, rows: await store.list() }, '');
+  }
+
   // 隐藏字段 website 是给自动程序设的陷阱：真人看不到、不会填；填了就当作成功但不入库。
   if (d.website) return reply(200, { ok: true }, origin);
 
@@ -129,6 +140,16 @@ function cloudStore() {
   _store = {
     recentByPhone: async (phone, since) => ((await col.where({ phone: phone, createdAt: _.gte(since) }).count()).total || 0) > 0,
     countByIp: async (ip, since) => (await col.where({ ip: ip, createdAt: _.gte(since) }).count()).total || 0,
+    list: async () => {
+      const out = [];
+      for (let skip = 0; skip < 20000; skip += 500) {
+        const r = await col.orderBy('createdAt', 'desc').skip(skip).limit(500).get();
+        const rows = (r && r.data) || [];
+        out.push.apply(out, rows);
+        if (rows.length < 500) break;
+      }
+      return out;
+    },
     add: async (doc) => { const r = await col.add(doc); await notify(doc); return r; },
   };
   return _store;
