@@ -233,7 +233,7 @@ LAYERS = [("Core curriculum", "From the big picture down to company decisions �
           ("Frontier Lab", "Led by top scientists: into frontier labs, then along the industry chain to tech companies, pilot plants and production lines, to see where technology turns into business.", "#lab"),
           ("Hands-on co-creation", "A real company project runs all year, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
 WORKSHOPS = [("scene/AI前线案例工作坊.jpg", "AI Frontline Case Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
-             ("gallery/课堂_小组共创工作坊.jpg", "Scenario Method Workshop", "Run with Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
+             ("gallery/课堂_小组共创工作坊.jpg", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
              ("gallery/产业参访_新能源企业.jpg", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
              ("gallery/课堂_学员听课.jpg", "Marketing Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
              ("gallery/课堂_小组研讨教室.jpg", "Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, capacity cycles and competition, and discuss the timing, pacing and fallback options for major investments."),
@@ -256,8 +256,8 @@ WORKSHOP_DETAIL = {
        ("Priorities and roadmap", "Groups discuss investment priorities, deployment options and organizational fit, with live feedback from mentors.")],
   ask=["Which parts of my company deserve AI first?", "Build, buy or partner: which deployment route fits us?", "What organizational support does an AI project need, and when should we expect a return?"]),
  "scene": dict(
-  lead="To turn technology and products into business, you need the right scenarios. Our Scenario Method Workshop, run with Wu Sheng’s Scene Lab, starts from customer and business needs and helps entrepreneurs map innovation scenarios and discuss solution design and pacing.",
-  partner=("Partner", "Wu Sheng’s Scene Lab", "Founded by Wu Sheng, who developed the scenario methodology. Since his book Scene Revolution came out in 2015, Scene Lab has focused on scenarios and new business species, and Wu Sheng gives an annual keynote, “New Species Explosion”."),
+  lead="To turn technology and products into business, you need the right scenarios. Our Scenario Method Workshop, led by Wu Sheng’s Scene Lab, starts from customer and business needs and helps entrepreneurs map innovation scenarios and discuss solution design and pacing.",
+  partner=("Led by", "Wu Sheng’s Scene Lab", "Founded by Wu Sheng, who developed the scenario methodology. Since his book Scene Revolution came out in 2015, Scene Lab has focused on scenarios and new business species, and Wu Sheng gives an annual keynote, “New Species Explosion”."),
   why=[("Technology needs a scenario to become a business", "Put the same technology into different scenarios and its value can be completely different."),
        ("Customer needs are shifting", "The needs of a new generation of consumers and industrial customers are changing, and old product definitions need a fresh look."),
        ("Scenarios can be designed", "The scenario method offers tools from insight to design, so innovation doesn’t depend on inspiration alone.")],
