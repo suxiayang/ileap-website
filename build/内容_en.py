@@ -39,15 +39,17 @@ POSITION = [("Aim", "Innovation decision-making", "For experienced entrepreneurs
             ("Knowledge source", "From labs and industry", "Led by SUSTech research teams, discussions extend along Greater Bay Area industry chains into labs and factories."),
             ("Way of learning", "A real project all year", "The curriculum is organized around key innovation decisions; cross-industry groups work on real company problems all year.")]
 
-HISTORY = [("Cohort 1", "A global view", "Partnered with HEC Paris, explored Europe's innovation ecosystem, and visited leading companies with mentors such as Song Zhiping.", "gallery/hec签约.jpg"),
-           ("Cohort 2", "A mentor network", "Academicians, leading entrepreneurs and economists joined, forming a mentor network spanning research, industry and policy.", "gallery/毕业_首期毕业仪式1.jpg"),
-           ("Cohort 3 · 2027", "Rooted in the Bay Area", "Built on SUSTech research and Bay Area industry, with Frontier Lab study and real-project co-creation, to build innovation decision-making in an era of change.", "gallery/实验室_走进实验室.jpg")]
+HISTORY = [("Cohort 1 · A global view", "Into the global innovation ecosystem", "Partnered with HEC Paris, explored Europe's innovation ecosystem, and visited leading companies with mentors such as Song Zhiping.", "gallery/hec签约.jpg"),
+           ("Cohort 2 · A mentor network", "Academicians and business leaders join", "Academicians, leading entrepreneurs and economists joined, forming a mentor network spanning research, industry and policy.", "gallery/毕业_首期毕业仪式1.jpg"),
+           ("Cohort 3 · 2027 · Rooted in the Bay Area", "Into research labs and industry", "As technology rewrites industries, entrepreneurs need to be closer to where research and industry happen. Cohort 3 builds on SUSTech research and Bay Area industry, with Frontier Lab study and real-project co-creation, to build innovation decision-making in an era of change.", "gallery/实验室_走进实验室.jpg")]
 
-MODULES = [("Strategic Vision", "Read the big picture", ["Technological change and the evolution of civilization", "The economy and the global landscape", "Technology and national strategy", "Society and ethics in the intelligent age"]),
+HIST_CHIPS = ["Global innovation ecosystem", "Academicians & business leaders", "Research labs & industry"]
+
+MODULES = [("Strategic Vision", "Read the big picture", ["The historical cycles of technological revolutions", "Tech competition and the global economy", "National technology strategy and industrial policy", "Entrepreneurial responsibility in the intelligent age"]),
            ("Technology & Market Insight", "Find opportunities in change", ["How frontier technologies reshape industries", "Shifting demand and the restructuring of global value chains", "Spotting promising sectors and market entry points"]),
-           ("Product & Business Innovation", "Design new value", ["Product and scenario innovation driven by new technology", "Technological change and business-model redesign", "Brand renewal and global competition in the AI era"]),
-           ("Technology Strategy & Feasibility", "Judge the path and the investment", ["Technology roadmaps and commercialization assessment", "Technical feasibility and return on investment"]),
-           ("Organizational Change & Strategy Execution", "Drive innovation in the company", ["Organizational change and innovation mechanisms", "Tech investment, valuation and strategic resource allocation", "Balancing core and new businesses; governing transformation"])]
+           ("Product & Business Innovation", "Create new value for customers", ["Product and scenario innovation driven by new technology", "Technological change and business-model redesign", "Brand renewal and global competition in the AI era"]),
+           ("Technology Pathways & Investment Decisions", "Judge whether it can be done and is worth the investment", ["Technology roadmaps and commercialization assessment", "Technical feasibility and return on investment"]),
+           ("Organizational Change & Innovation in Action", "Turn judgment into action", ["Organizational change and innovation mechanisms", "Tech investment, valuation and strategic resource allocation", "Balancing core and new businesses; governing transformation"])]
 
 LABS = [("ai", "AI & Data Science", "AI reshaping manufacturing, R&D and operations", "Model capabilities and limits, the cost of private deployment, and process redesign — judging which use cases pay off."),
         ("chip", "Integrated Circuits & ICT", "Compute chips and next-generation communications", "Compute and connectivity infrastructure, domestic-substitution windows and supply-chain collaboration — judging where to enter."),
@@ -66,7 +68,7 @@ TOPICS = [("New sectors", "Core business slowing; choosing where to play next", 
 FORMATS = [("gallery/课堂_对话访谈.jpg", "Classroom", "Scientists and entrepreneurs together", "Scholars read technology trends and the macro landscape; entrepreneurs review real innovation decisions."),
            ("gallery/实验室_走进实验室.jpg", "On site", "Inside a tech company", "Face to face with front-line engineers — how far is a technology from industry?"),
            ("gallery/产业参访_工厂产线.jpg", "Industry site", "Production lines and factory floors", "Unpack the journey from prototype to mass production with executives, and the opportunities and constraints of the chain."),
-           ("scene/AI前线案例工作坊.jpg", "Workshop", "AI Frontline Case Workshop", "Deployment teams take real projects apart, helping entrepreneurs judge AI priorities, organizational fit and payback."),
+           ("scene/AI前线案例工作坊.jpg", "Workshop", "AI Deployment Workshop", "Deployment teams take real projects apart, helping entrepreneurs judge AI priorities, organizational fit and payback."),
            ("gallery/课堂_小组共创工作坊.jpg", "Group", "Cross-industry co-creation", "Entrepreneurs from different industries form groups and work on one real problem through discussion, challenge and defense.")]
 
 JOURNEY = [("Form groups", "Entrepreneurs from different industries form cross-industry groups."), ("Choose a project", "Each group takes a core pain point of one member company as its shared project, with that company deeply involved."),
@@ -134,8 +136,8 @@ ADMIT = {
 
 # Module detail (same order as MODULES): (introduction, key questions)
 MODULE_DETAIL = [
-    ("Viewed through the lens of civilizational change, the global landscape and national strategy, this module traces the long-term direction and limits of technological change — helping entrepreneurs look beyond industry cycles and locate their company in its era.",
-     ["How will this technological revolution change industry and society?", "What constraints and opportunities do shifts in the global landscape and national strategy create?", "Which social and ethical boundaries must innovation respect in the intelligent age?"]),
+    ("Viewed through the history of technological revolutions, the global economy and national technology strategy, this module traces the long-term direction and limits of technological change — helping entrepreneurs look beyond industry cycles and locate their company in its era.",
+     ["How will this technological revolution change industry and society?", "What constraints and opportunities do shifts in the global landscape and national strategy create?", "What responsibilities do entrepreneurs carry in the intelligent age?"]),
     ("Starting from how frontier technologies spread through industries and how demand is shifting, participants identify the structural changes under way and use them to choose sectors and entry points worth pursuing.",
      ["Which frontier technologies are reshaping my industry?", "How are customer needs and global value chains shifting?", "Which sectors deserve attention, and where should we enter?"]),
     ("Turning technological change into customer value: from product and scenario innovation, to redesigning the business model, to brand renewal and global competition in the AI era.",
@@ -232,12 +234,12 @@ LAB_DETAIL = {
 LAYERS = [("Core curriculum", "From the big picture down to company decisions — a systematic framework for innovation decision-making.", "#core"),
           ("Frontier Lab", "Led by top scientists: into frontier labs, then along the industry chain to tech companies, pilot plants and production lines, to see where technology turns into business.", "#lab"),
           ("Hands-on co-creation", "A real company project runs all year, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
-WORKSHOPS = [("scene/AI前线案例工作坊.jpg", "AI Frontline Case Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
-             ("gallery/课堂_小组共创工作坊.jpg", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
-             ("gallery/产业参访_新能源企业.jpg", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
-             ("gallery/课堂_学员听课.jpg", "Marketing Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
-             ("gallery/课堂_小组研讨教室.jpg", "Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, capacity cycles and competition, and discuss the timing, pacing and fallback options for major investments."),
-             ("gallery/课堂_科技成果转化授课.jpg", "Tech Transfer Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
+WORKSHOPS = [("scene/AI前线案例工作坊.jpg", "AI Deployment Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
+             ("scene/场景方法论工作坊.jpg", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
+             ("scene/产品创新工作坊.jpg", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
+             ("gallery/课堂_学员听课.jpg", "AI Marketing & Growth Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
+             ("gallery/课堂_小组研讨教室.jpg", "AI Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, capacity cycles and competition, and discuss the timing, pacing and fallback options for major investments."),
+             ("gallery/课堂_科技成果转化授课.jpg", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
              ("gallery/stationf参访.jpg", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
 WORKSHOP_NOTE = "The workshop library keeps growing. The workshops offered in each cohort are set by participants’ needs and partner resources, subject to the actual schedule."
 LAYER_SHORT = ["From the big picture down to company decisions", "Into frontier labs and along the industry chain", "A year of real-project co-creation and workshops"]
@@ -280,7 +282,7 @@ WORKSHOP_DETAIL.update({
        ("Refinement and launch", "Discuss prototyping, small-batch production and launch timing, and the resources each step needs.")],
   ask=["What new product opportunities can frontier technology and new materials open for us?", "How should we define the target customer and core value of a new product to make it more competitive?", "How should resources and timing be planned from prototype to launch?"]),
  "marketing": dict(
-  lead="AI and new channels are changing how customers discover, compare and buy products. The Marketing Workshop takes real marketing cases apart, helping entrepreneurs see what is changing in customers, channels and brands, and discuss the go-to-market approach that fits their company.",
+  lead="AI and new channels are changing how customers discover, compare and buy products. The AI Marketing & Growth Workshop takes real marketing cases apart, helping entrepreneurs see what is changing in customers, channels and brands, and discuss the go-to-market approach that fits their company.",
   partner=None,
   why=[("How you reach customers is changing", "Content platforms, social commerce and AI recommendations have reshaped how customers find information and decide what to buy."),
        ("Brands need a new story", "When technology and products move forward, the brand story has to keep up to make sense to a new generation of customers."),
@@ -290,7 +292,7 @@ WORKSHOP_DETAIL.update({
        ("Go-to-market", "Groups discuss target customers, channel mix and brand story, and shape go-to-market recommendations.")],
   ask=["How are our target customers finding information and deciding what to buy?", "With new channels and AI tools, how should our marketing investment change?", "After upgrading our technology and products, how should we retell our brand story?"]),
  "strategy": dict(
-  lead="Once a major investment is made, it is hard to undo. The Strategy Simulation Workshop puts shifts in technology routes, capacity cycles and competitors on the same table through scenario simulation, so entrepreneurs can play out key decisions before they make the real call.",
+  lead="AI transformation touches technology, organisation and the business, and once a major investment is made, it is hard to undo. The AI Strategy Simulation Workshop puts shifts in technology routes, capacity cycles and competitors on the same table through scenario simulation, so entrepreneurs can play out key decisions before they make the real call.",
   partner=None,
   why=[("Heavy-asset decisions are hard to reverse", "Once a production line, acquisition or new business is underway, correcting course is very costly."),
        ("More variables than ever", "Technology routes, policy, demand and competition are all shifting at once, so any single forecast is less and less reliable."),
@@ -300,7 +302,7 @@ WORKSHOP_DETAIL.update({
        ("Debrief and decide", "Review the results and discuss investment timing, pacing and fallback options, with live feedback from mentors.")],
   ask=["Under which scenarios would this major investment go wrong?", "Invest now, invest in stages or wait: which pace is safer?", "How might competitors and customers respond, and what is our fallback plan?"]),
  "transfer": dict(
-  lead="Many of the technologies companies need are sitting in university and research-institute labs. The Tech Transfer Workshop draws on university research and technology-transfer practice to help entrepreneurs understand what it takes to turn research into products, and how companies and research teams can work together more smoothly.",
+  lead="Many of the technologies companies need are sitting in university and research-institute labs. The Tech Partnership Workshop draws on university research and technology-transfer practice to help entrepreneurs understand what it takes to turn research into products, and how companies and research teams can work together more smoothly.",
   partner=None,
   why=[("The technology is already in the lab", "Frontier technologies often appear first in universities and research institutes. The earlier a company engages, the better it can seize the window."),
        ("The collaboration model matters", "Contract development, joint labs, licensing and equity-for-technology deals each carry different responsibilities and risks."),

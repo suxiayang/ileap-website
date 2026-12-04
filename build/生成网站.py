@@ -268,7 +268,7 @@ def about():
     parts = _re.split(r"(<em>.*?</em>)", hero_h)
     hero = "".join(f'<em>{split(p[4:-5])}</em>' if p.startswith("<em>") else split(p) for p in parts)
     vals = "".join(f'''<article class="vp{" on" if i == 0 else ""}" tabindex="0"><span class="vn">{n}</span><div class="vgl">{glyph(k, "#fff")}</div><div class="vtx"><h3>{zh}</h3>{t(f"<em>{en}</em>", "")}<p>{d}</p></div><b class="vv">{zh}</b></article>''' for i, (n, zh, en, k, d) in enumerate(C.VALUES))
-    hist = "".join(f'''<div class="tl rv" style="--d:{i*160}ms"><span class="tn">0{i+1}</span><i class="tdot"></i><div class="tli"><img src="assets/img/{img}" alt="{tt}" loading="lazy"></div><em>{p}</em><h3>{tt}</h3><p>{d}</p></div>''' for i, (p, tt, d, img) in enumerate(C.HISTORY))
+    hist = "".join(f'''<div class="tl rv" style="--d:{i*160}ms"><span class="tn">0{i+1}</span><i class="tdot"></i><div class="tli"><img src="assets/img/{img}" alt="{tt}" loading="lazy"></div><em>{p}</em><h3>{tt}</h3><p>{d}</p><div class="tck">{"".join(f'<i{" class=n" if k == i else ""}>{x}</i>' for k, x in enumerate(C.HIST_CHIPS[:i+1]))}</div></div>''' for i, (p, tt, d, img) in enumerate(C.HISTORY))
     tiles = "".join(f'<div class="mt rv" style="--d:{i*120}ms"><em>{a}</em><b{b2}>{v}</b></div>' for i, (a, v, b2) in enumerate([(t("培养目标", "Goal"), S["goal"], "")]))
     body = f'''<section class="abh"><div class="abbg" aria-hidden="true"><img src="assets/img/brand/campus_wide.jpg" alt=""></div><canvas class="field" data-v="bridge" aria-hidden="true"></canvas><div class="abgrid" aria-hidden="true"><i class="cx"></i><i class="cy"></i><span class="co a">22.60°N · 113.99°E</span><span class="co b">SHENZHEN · SUSTECH</span><span class="co c">iLEAP / 2027</span></div>
 <div class="wrap abhw"><div class="lab rv">{t("About · 关于 iLEAP", "About")}</div><h1 class="abt1">{hero}</h1><p class="rv" style="--d:900ms">{S["goal"]}</p></div><a class="abscroll" href="#mission" aria-label="{t("向下", "Scroll")}"><i></i></a></section>
@@ -287,7 +287,7 @@ def about():
 <div class="xl">{"".join(f'<div class="rv" style="--d:{i*120}ms"><em>{en}</em><b>{zh}<small>{sub}</small></b><p>{d}</p></div>' for i, (en, zh, sub, d) in enumerate(C.CROSS))}</div></div>
 <div class="pos3">{"".join(f'<div class="rv" style="--d:{i*100}ms"><em>{k}</em><b>{h}</b><p>{d}</p></div>' for i, (k, h, d) in enumerate(C.POSITION))}</div></div></section>
 
-<section class="abtl" id="history"><div class="wrap">{sh(t("Milestones · 发展历程", "Milestones"), t("从国际视野，到扎根湾区", "From a global view<br>to roots in the Bay Area"))}<div class="tline"><div class="tbar"><i></i></div>{hist}</div></div></section>
+<section class="abtl" id="history"><div class="wrap">{sh(t("Milestones · 发展历程", "Milestones"), t("从国际视野到扎根湾区，<br>每一期多接入一层创新资源", "From a global view to Bay Area roots:<br>each cohort adds a layer"))}<div class="tline"><div class="tbar"><i></i></div>{hist}</div></div></section>
 
 {sustech_block("host")}'''
     page("about.html", t("关于 iLEAP", "About"), t("iLEAP 企业家培养计划的使命、价值观、命名与发展历程。", "The mission, values, name and milestones of the iLEAP Business Leaders Program."), body)
