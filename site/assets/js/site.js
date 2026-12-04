@@ -283,6 +283,93 @@
   }
 })();
 
+/* ── 真实课题轮盘：点击/悬停联动，自动轮播 ── */
+(function () {
+  var box = document.querySelector('[data-wheel]'); if (!box) return;
+  var segs = box.querySelectorAll('.seg'), items = box.querySelectorAll('.tpi'), cur = 0, timer = null, manual = false;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(k) { cur = +k; segs.forEach(function (s) { s.classList.toggle('on', +s.dataset.k === cur); }); items.forEach(function (b) { b.classList.toggle('on', +b.dataset.k === cur); }); }
+  function stop() { manual = true; clearInterval(timer); }
+  segs.forEach(function (s) { s.addEventListener('click', function () { stop(); set(s.dataset.k); }); s.addEventListener('mouseenter', function () { stop(); set(s.dataset.k); }); });
+  items.forEach(function (b) { b.addEventListener('click', function () { stop(); set(b.dataset.k); }); b.addEventListener('mouseenter', function () { stop(); set(b.dataset.k); }); b.addEventListener('focus', function () { stop(); set(b.dataset.k); }); });
+  set(0);
+  if (!reduce) new IntersectionObserver(function (es) { if (manual) return; if (es[0].isIntersecting) { clearInterval(timer); timer = setInterval(function () { set((cur + 1) % segs.length); }, 3200); } else clearInterval(timer); }, { threshold: .4 }).observe(box);
+})();
+
+/* ── 视频：进入视口才加载并播放，离开即暂停；省流量或“减少动态效果”时只显示封面 ── */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
+  if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); }
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (v.src) v.pause();
+      });
+    }, { rootMargin: '120px' });
+    vids.forEach(function (v) { v.muted = true; io.observe(v); });
+  }
+})();
+
+/* ── 首页“立足南科大”：照片叠层轮转、随滚动点亮的隶属链、光标跟随的卡片 ── */
+(function () {
+  var sec = document.querySelector('.susx'); if (!sec) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var figs = [].slice.call(sec.querySelectorAll('.sxdeck figure')), caps = [].slice.call(sec.querySelectorAll('.sxcap li')), dots = [].slice.call(sec.querySelectorAll('.sxdots button'));
+  var rows = [].slice.call(sec.querySelectorAll('.sxrows li'));
+  var n = figs.length, cur = 0, timer = null, DUR = 3800;
+  function show(k) {
+    cur = (k + n) % n;
+    figs.forEach(function (f, i) { var pos = (i - cur + n) % n; f.dataset.pos = pos === n - 1 && n > 3 ? 3 : Math.min(pos, 2); });
+    caps.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
+    dots.forEach(function (d, i) { d.classList.remove('on'); if (i === cur) { void d.offsetWidth; d.classList.add('on'); } });
+    rows.forEach(function (r) { var on = r.dataset.ph.split(',').indexOf(String(cur)) >= 0; r.classList.remove('on'); if (on) { void r.offsetWidth; r.classList.add('on'); } });
+  }
+  function start() { stop(); if (!reduce) timer = setInterval(function () { show(cur + 1); }, DUR); }
+  function stop() { clearInterval(timer); timer = null; }
+  sec.style.setProperty('--sxdur', DUR + 'ms');
+  dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.i); start(); }); });
+  var deck = sec.querySelector('.sxdeck'); if (deck) deck.addEventListener('click', function () { show(cur + 1); start(); });
+  rows.forEach(function (r) {
+    var first = +r.dataset.ph.split(',')[0];
+    function go() { stop(); if (r.dataset.ph.split(',').indexOf(String(cur)) < 0) show(first); }
+    r.addEventListener('mouseenter', go); r.addEventListener('focus', go); r.addEventListener('click', function () { show(first); start(); });
+    r.addEventListener('mouseleave', start);
+  });
+  show(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: .2 }).observe(sec);
+  else start();
+
+  [].slice.call(document.querySelectorAll('.susx .sbr')).forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+})();
+
+/* ── 首页三个 I：悬停/点按展开，光斑、圆环与倾斜跟随光标 ── */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ig3 .icard')); if (!cards.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function open(k) { cards.forEach(function (c, i) { var on = i === k; if (on && !c.classList.contains('act')) { c.classList.remove('act'); void c.offsetWidth; } c.classList.toggle('act', on); c.setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
+  open(0);
+  cards.forEach(function (c, i) {
+    c.addEventListener('mouseenter', function () { if (fine) open(i); });
+    c.addEventListener('focus', function () { open(i); });
+    c.addEventListener('click', function (e) { if (!c.classList.contains('act')) { e.preventDefault(); open(i); } });
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      c.style.setProperty('--px', (x - .5).toFixed(3)); c.style.setProperty('--py', (y - .5).toFixed(3));
+      if (fine && !reduce) { c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); }
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--px', 0); c.style.setProperty('--py', 0); });
+  });
+})();
+
 /* ── 子页头图动效：同一“弧形”语言下的六种变体（2026-12-02） ──
    bridge 关于 · layers 研修体系 · matrix 前沿Lab · network 导师 · ripple 社群 · launch 招生 */
 (function () {
