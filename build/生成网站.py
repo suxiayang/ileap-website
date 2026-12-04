@@ -9,7 +9,7 @@ OUT = HERE.parent / "site"
 def load(fn):
     sp = importlib.util.spec_from_file_location(fn, HERE / fn); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 CZ, CE = load("内容.py"), load("内容_en.py")
-CE.SITE.update({k: CZ.SITE[k] for k in ("domain", "form_endpoint")})
+CE.SITE.update({k: CZ.SITE[k] for k in ("domain", "form_endpoint", "form_email")})
 L, C, S = "zh", CZ, CZ.SITE
 def t(zh, en): return en if L == "en" else zh
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
@@ -87,7 +87,7 @@ def footer():
 <div class="fcta"><div><span class="lab">{t("2027 · 第三期招生启动", "2027 · Cohort 3 now open")}</span><h2 class="fbig">{t("洞察 · 创新 · <span>行动</span>", "Insight · Innovation · <span>Implementation</span>")}</h2></div>
 <a class="btn lg" href="admissions.html#apply">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a></div>
 <div class="fgrid"><div class="fbrand">{alogo("h", "white", "flogo", S["name"], True)}<p>{S["mission"]}</p>
-<div class="fqr"><figure><img src="assets/img/brand/qr_follow.png" alt="{t("iLEAP 公众号二维码", "iLEAP WeChat QR code")}" loading="lazy"><figcaption>{t("关注我们", "Follow us on WeChat")}</figcaption></figure></div></div>
+<div class="fqr"><figure><img src="assets/img/brand/qr_follow.png?v=2" alt="{t("南方科技大学创新创业学院公众号二维码", "SUSTech School of Innovation and Entrepreneurship WeChat QR code")}" loading="lazy"><figcaption>{t("关注我们", "Follow us on WeChat")}</figcaption></figure><figure><img src="assets/img/brand/qr_consult.png" alt="{t("招生咨询微信二维码", "Admissions enquiry WeChat QR code")}" loading="lazy"><figcaption>{t("微信咨询", "Enquire on WeChat")}</figcaption></figure></div></div>
 {"".join(f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}">{n}</a>' for h, n in ls) + '</div>' for t, ls in cols)}
 <div><h4>{t("联系", "Contact")}</h4><p class="fc">{ico("mail")}<a href="mailto:{S["email"]}">{S["email"]}</a></p><p class="fc">{ico("pin")}<span>{S["address"]}</span></p></div></div>
 <div class="fbot"><img src="assets/img/brand/sustech_eic_white_trim.png" alt="{S["org"]}"><span>© {datetime.date.today().year} {S["org"]} · {S["name"]}</span><button class="totop" aria-label="{t("回到顶部", "Back to top")}">{ico("up")}</button></div>
@@ -102,7 +102,7 @@ def page(fn, title, desc, body, dark=True, cls=""):
 <link rel="canonical" href="{S["domain"]}/{me}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="x-default" href="{zh_url}"><meta property="og:locale" content="{t("zh_CN", "en_US")}"><link rel="icon" href="assets/img/brand/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/brand/icon-512.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{S["domain"]}/assets/img/brand/og.jpg">
 <link rel="preload" href="assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.css?v={VER}">
-<script>document.documentElement.classList.add('js');window.ILEAP={json.dumps({"endpoint": S["form_endpoint"], "email": S["email"], "lang": L, "msg": MSG[L]}, ensure_ascii=False)};</script></head>
+<script>document.documentElement.classList.add('js');window.ILEAP={json.dumps({"endpoint": S["form_endpoint"], "email": S["email"], "formEmail": S.get("form_email") or S["email"], "lang": L, "msg": MSG[L]}, ensure_ascii=False)};</script></head>
 <body class="{cls} {L}"><i class="sprog" aria-hidden="true"></i>{header(fn, dark)}<main id="main">{body}</main>{footer()}
 <script src="assets/js/site.js?v={VER}" defer></script></body></html>'''
     if L == "en":
@@ -521,8 +521,9 @@ def admissions():
 <section class="light" id="who"><div class="wrap ad2"><div>{sh(t("Who · 招生对象", "Who"), t("我们在找<br>这样的企业家", "Who we are<br>looking for"))}</div><ul class="chk">{who}</ul></div></section>
 <section class="paper" id="process"><div class="wrap">{sh(t("Process · 申请流程", "Process"), t("从申请到入学", "From application to enrollment"))}<div class="wkflow f5"><div class="fline"><i></i></div><ol>{steps}</ol></div></div></section>
 <section class="dark" id="apply"><div class="wrap ap2"><div>{sh(t("Apply · 在线报名", "Apply"), t("提交申请，<br>开启第三期之旅", "Apply now<br>for Cohort 3"), t("提交后，项目团队将与您联系，发送招生简章并安排创新需求交流。", "After you apply, the program team will contact you, send the prospectus and arrange a conversation about your innovation needs."))}
-<div class="qrb rv"><figure><img src="assets/img/brand/qr_apply.png" alt="{t("报名二维码", "Application QR code")}" loading="lazy"><figcaption>{t("也可微信扫码报名", "Or apply via WeChat")}</figcaption></figure><p>{t("咨询邮箱", "Enquiries")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div>
+<div class="qrb rv"><figure><img src="assets/img/brand/qr_apply.png" alt="{t("报名二维码", "Application QR code")}" loading="lazy"><figcaption>{t("也可微信扫码报名", "Or apply via WeChat")}</figcaption></figure><figure><img src="assets/img/brand/qr_consult.png" alt="{t("招生咨询微信二维码", "Admissions enquiry WeChat QR code")}" loading="lazy"><figcaption>{t("微信咨询", "Enquire on WeChat")}</figcaption></figure><p>{t("咨询邮箱", "Enquiries")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div>
 <form class="form rv" id="applyForm" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="fr2"><label><span>{t("姓名", "Name")} *</span><input name="name" required autocomplete="name"></label><label><span>{t("手机", "Phone")} *</span><input name="phone" required inputmode="tel" pattern="{t("^1[3-9]\\d{{9}}$", "^\\+?[0-9 ()\\-]{{6,20}}$")}" autocomplete="tel"></label></div>
 <div class="fr2"><label><span>{t("企业名称", "Company")} *</span><input name="company" required autocomplete="organization"></label><label><span>{t("职务", "Title")} *</span><input name="title" required autocomplete="organization-title"></label></div>
 <div class="fr2"><label><span>{t("邮箱", "Email")}</span><input name="email" type="email" autocomplete="email"></label><label><span>{t("所属行业", "Industry")} *</span><select name="industry" required><option value="">{t("请选择", "Please select")}</option>{inds}</select></label></div>

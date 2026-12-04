@@ -14,8 +14,9 @@ SITE = {
     "slogan": ("Shine the future,", "shape the world."),
     "email": "ileap@sustech.edu.cn",
     "address": "广东省深圳市南山区学苑大道 1088 号 南方科技大学",
-    "domain": "https://ileap.sustech.edu.cn",   # 上线时改成实际域名（用于 sitemap 与分享卡片）
-    "form_endpoint": "",                          # 报名表提交地址（如表单服务的接口）；留空则自动生成邮件
+    "domain": "http://ie-school.sustech.edu.cn/ileap",   # 上线时改成实际域名（用于 sitemap 与分享卡片）
+    "form_email": "",                             # 报名表邮件的收件人；留空则用上面的对外邮箱（测试时可临时填个人邮箱，推送前清空）
+    "form_endpoint": "https://willing-xerinae-d8f9meaoa19fee7c-1300666083.ap-shanghai.app.tcloudbase.com/ileap-apply",                          # 报名表提交地址：腾讯云开发 HTTP 网关给云函数 ileap-apply 的完整网址；留空则退回“生成邮件”方式
 }
 
 NAV = [("about.html", "关于 iLEAP"), ("program.html", "研修体系"), ("lab.html", "前沿 Lab"),

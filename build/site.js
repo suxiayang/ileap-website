@@ -261,11 +261,11 @@
       function done() { form.reset(); msg.className = 'fmsg ok'; msg.textContent = M.ok; btn.disabled = false; }
       if (cfg.endpoint) {
         fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw 0; done(); })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw 0; done(); }); })
           .catch(function () { msg.className = 'fmsg'; msg.textContent = M.fail + cfg.email; btn.disabled = false; });
       } else {
         var F = M.f, sep = cfg.lang === 'en' ? ': ' : '：', vals = [data.name, data.phone, data.company, data.title, data.email || '', data.industry, data.topic || ''], body = F.map(function (k, i) { return k + sep + vals[i]; }).join('\n') + '\n\nLanguage: ' + (cfg.lang || 'zh');
-        location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(M.subj + data.name + ' · ' + data.company) + '&body=' + encodeURIComponent(body);
+        location.href = 'mailto:' + (cfg.formEmail || cfg.email) + '?subject=' + encodeURIComponent(M.subj + data.name + ' · ' + data.company) + '&body=' + encodeURIComponent(body);
         msg.className = 'fmsg ok'; msg.textContent = M.mail_ok; btn.disabled = false;
       }
     });
