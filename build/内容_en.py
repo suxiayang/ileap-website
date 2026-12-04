@@ -120,7 +120,7 @@ GALLERY = [("合影_全体合影.jpg", "Alumni group photo", "cohort"), ("毕业
 GALLERY_TAGS = [("all", "All"), ("cohort", "Cohorts"), ("class", "Classroom"), ("field", "Field study"), ("global", "Global"), ("life", "Community life")]
 
 ADMIT = {
-    "facts": [("Starts", "April 2027"), ("Format", "12 modules across the year"), ("Schedule", "2 days each, usually on weekends"), ("Location", "SUSTech, Shenzhen")],
+    "facts": [("Starts", "April 2027"), ("Format", "12 modules across the year"), ("Schedule", "2 days each, usually on weekends"), ("Location", "SUSTech, Shenzhen"), ("Tuition", "RMB 198,000"), ("Certificate", "Certificate of completion")],
     "who": ["Founders, chairs, CEOs and key decision-makers", "Looking to explore new growth through technological innovation", "Facing key decisions on new products, new businesses or industrial upgrading",
             "Seeking stronger innovation decision-making and leadership amid technological change", "Willing to engage with scientists and fellow entrepreneurs over time"],
     "steps": [("Apply", "Submit the online application"), ("Review", "Eligibility review"), ("Conversation", "A conversation about your innovation needs"), ("Admission", "Formal offer"), ("Enrollment", "Join a cross-industry group")],
@@ -130,8 +130,17 @@ ADMIT = {
             ("What is Frontier Lab study?", "Led by top scientists, participants enter frontier labs and follow the industry chain into tech companies, pilot plants and production lines, focusing on real commercialization questions. Directions are set according to SUSTech's strengths and participants' needs."),
             ("How do real projects work? Is company information kept confidential?", "Each cross-industry group takes a core pain point of one member company as its project, works on it all year and presents at the iLEAP Innovation Showcase. Commercially sensitive information is protected under confidentiality arrangements and released only with the company's authorization."),
             ("Do I need a technical background?", "No. The program is designed for business decision-makers. The focus is on understanding technology, judging opportunities and driving action; scientists and mentors help everyone understand the technology."),
-            ("What are the fees and deadlines?", "Please contact the program team through the form below or by email, and we will send you the Cohort 3 prospectus and details.")],
+            ("What is the tuition? Is there a certificate?", "Tuition is RMB 198,000 per participant, covering teaching and course materials; accommodation, meals and travel are not included. Participants who complete the program and meet the completion requirements receive the iLEAP Business Leaders Program certificate of completion from the School of Innovation and Entrepreneurship, SUSTech. For the application deadline and other details, complete the online application or contact the program team by email, and we will send the Cohort 3 prospectus.")],
     "industries": ["Advanced manufacturing", "Electronics & IT", "New energy & materials", "Biomedicine & health", "Consumer & retail", "Construction & real estate", "Finance & investment", "Modern services", "Other"],
+    "form": {
+        "role": ["Founder / Chair", "CEO / President / General Manager", "Co-founder / Partner", "Senior executive", "Next-generation successor", "Other"],
+        "stage": ["Start-up", "Fast growth", "Mature and stable", "Transformation and upgrading"],
+        "listed": ["Listed", "Preparing to list", "Not listed"],
+        "revenue": ["Under RMB 50 million", "RMB 50–100 million", "RMB 100–500 million", "RMB 500 million–1 billion", "RMB 1–5 billion", "Over RMB 5 billion"],
+        "staff": ["Under 100", "100–500", "500–1,000", "1,000–5,000", "Over 5,000"],
+        "focus": ["New products and technology directions", "New businesses and new sectors", "Applying AI in the company", "Industrial upgrading and smart manufacturing", "University–industry technology collaboration", "Going global", "Innovation organization and talent"],
+        "channel": ["Referred by an iLEAP alumnus", "Friend or peer", "Innovation and Entrepreneurship Forum", "SUSTech or School WeChat account", "iLEAP website", "Media coverage", "Other"],
+    },
 }
 
 # Module detail (same order as MODULES): (introduction, key questions)

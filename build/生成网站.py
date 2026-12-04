@@ -82,10 +82,10 @@ def header(cur, dark):
 <a href="{other(cur)}" class="dlang" style="--i:{len(C.NAV)}">{t("English", "中文")}<span>{ico("arrow")}</span></a><p class="dmeta">{S["org"]}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></header>'''
 
 def footer():
-    cols = [(t("项目", "Program"), C.NAV[:3]), (t("社群与导师", "People"), C.NAV[3:5]), (t("加入", "Join"), [("admissions.html", t("第三期招生", "Cohort 3 admissions")), ("admissions.html#apply", t("在线报名", "Apply online")), ("admissions.html#faq", t("常见问题", "FAQ"))])]
+    cols = [(t("项目", "Program"), C.NAV[:3]), (t("社群与导师", "People"), C.NAV[3:5]), (t("加入", "Join"), [("admissions.html", t("第三期招生", "Cohort 3 admissions")), ("apply.html", t("在线报名", "Apply online")), ("admissions.html#faq", t("常见问题", "FAQ"))])]
     return f'''<footer class="ft"><div class="wrap">
 <div class="fcta"><div><span class="lab">{t("2027 · 第三期招生启动", "2027 · Cohort 3 now open")}</span><h2 class="fbig">{t("洞察 · 创新 · <span>行动</span>", "Insight · Innovation · <span>Implementation</span>")}</h2></div>
-<a class="btn lg" href="admissions.html#apply">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a></div>
+<a class="btn lg" href="apply.html">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a></div>
 <div class="fgrid"><div class="fbrand">{alogo("h", "white", "flogo", S["name"], True)}<p>{S["mission"]}</p>
 <div class="fqr"><figure><img src="assets/img/brand/qr_follow.png?v=2" alt="{t("南方科技大学创新创业学院公众号二维码", "SUSTech School of Innovation and Entrepreneurship WeChat QR code")}" loading="lazy"><figcaption>{t("关注我们", "Follow us on WeChat")}</figcaption></figure><figure><img src="assets/img/brand/qr_consult.png" alt="{t("招生咨询微信二维码", "Admissions enquiry WeChat QR code")}" loading="lazy"><figcaption>{t("微信咨询", "Enquire on WeChat")}</figcaption></figure></div></div>
 {"".join(f'<div><h4>{t}</h4>' + "".join(f'<a href="{h}">{n}</a>' for h, n in ls) + '</div>' for t, ls in cols)}
@@ -93,17 +93,17 @@ def footer():
 <div class="fbot"><img src="assets/img/brand/sustech_eic_white_trim.png" alt="{S["org"]}"><span>© {datetime.date.today().year} {S["org"]} · {S["name"]}</span><button class="totop" aria-label="{t("回到顶部", "Back to top")}">{ico("up")}</button></div>
 </div></footer>'''
 
-def page(fn, title, desc, body, dark=True, cls=""):
+def page(fn, title, desc, body, dark=True, cls="", bare=False):
     full = f'{title} | {S["name"]}' if title else f'{S["name"]} | {S["theme"]}'
     pre = "../" if L == "en" else ""; alt = ("" if L == "en" else "en/") + ("" if fn == "index.html" else fn); me = ("en/" if L == "en" else "") + ("" if fn == "index.html" else fn)
     zh_url = f'{S["domain"]}/{"" if fn == "index.html" else fn}'; en_url = f'{S["domain"]}/en/{"" if fn == "index.html" else fn}'
     html = f'''<!doctype html><html lang="{t("zh-CN", "en")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{full}</title><meta name="description" content="{esc(desc)}"><meta name="theme-color" content="#010D1E">
+<title>{full}</title><meta name="description" content="{esc(desc)}"><meta name="theme-color" content="{"#FFFFFF" if bare else "#010D1E"}">
 <link rel="canonical" href="{S["domain"]}/{me}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="x-default" href="{zh_url}"><meta property="og:locale" content="{t("zh_CN", "en_US")}"><link rel="icon" href="assets/img/brand/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/brand/icon-512.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{S["domain"]}/assets/img/brand/og.jpg">
 <link rel="preload" href="assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.css?v={VER}">
 <script>document.documentElement.classList.add('js');window.ILEAP={json.dumps({"endpoint": S["form_endpoint"], "email": S["email"], "formEmail": S.get("form_email") or S["email"], "lang": L, "msg": MSG[L]}, ensure_ascii=False)};</script></head>
-<body class="{cls} {L}"><i class="sprog" aria-hidden="true"></i>{header(fn, dark)}<main id="main">{body}</main>{footer()}
+<body class="{cls} {L}">{"" if bare else '<i class="sprog" aria-hidden="true"></i>' + header(fn, dark)}<main id="main">{body}</main>{"" if bare else footer()}
 <script src="assets/js/site.js?v={VER}" defer></script></body></html>'''
     if L == "en":
         html = re.sub(r'(["\'(])assets/', r'\1../assets/', html)
@@ -113,13 +113,14 @@ def page(fn, title, desc, body, dark=True, cls=""):
 
 def other(fn): return ("../" if L == "en" else "en/") + fn
 
-MSG = {"zh": {"phone": "请填写正确的手机号码。", "agree": "请勾选同意后提交。", "req": "请完整填写带 * 的必填项。", "ok": "提交成功！项目团队将尽快与您联系，并发送第三期招生简章。",
-              "fail": "提交未成功，请稍后重试，或发送邮件至 ", "mail_ok": "已为您生成报名邮件，请在邮件程序中点击发送。", "subj": "iLEAP 第三期报名：",
-              "f": ["姓名", "手机", "企业", "职务", "邮箱", "行业", "关注的创新问题"]},
-       "en": {"phone": "Please enter a valid phone number.", "agree": "Please tick the consent box before submitting.", "req": "Please complete all required fields marked *.",
-              "ok": "Thank you! The program team will be in touch soon and send you the Cohort 3 prospectus.", "fail": "Submission failed. Please try again later or email ",
-              "mail_ok": "An application email has been prepared — please click Send in your mail app.", "subj": "iLEAP Cohort 3 application: ",
-              "f": ["Name", "Phone", "Company", "Title", "Email", "Industry", "Innovation question"]}}
+MSG = {"zh": {"phone": "请填写正确的手机号码。", "email": "请填写正确的邮箱地址。", "agree": "请勾选同意后提交。", "req": "请完整填写带 * 的必填项。",
+              "fail": "提交未成功，请稍后重试，或发送邮件至 ", "mail_ok": "已为您生成申请邮件，请在邮件程序中点击发送。", "subj": "iLEAP 第三期申请：", "sending": "正在提交…", "sep": "：", "join": "、",
+              "f": {"name": "姓名", "phone": "手机", "wechat": "微信号", "email": "邮箱", "company": "企业名称", "title": "职务", "role": "身份", "industry": "所属行业", "city": "企业所在城市",
+                    "stage": "发展阶段", "listed": "上市情况", "revenue": "年营业收入", "staff": "员工规模", "labs": "感兴趣的前沿方向", "focus": "关注的创新议题", "topic": "最关注的创新问题", "channel": "了解渠道", "referrer": "推荐人"}},
+       "en": {"phone": "Please enter a valid phone number.", "email": "Please enter a valid email address.", "agree": "Please tick the consent box before submitting.", "req": "Please complete all required fields marked *.",
+              "fail": "Submission failed. Please try again later or email ", "mail_ok": "An application email has been prepared — please click Send in your mail app.", "subj": "iLEAP Cohort 3 application: ", "sending": "Submitting…", "sep": ": ", "join": "、",
+              "f": {"name": "Name", "phone": "Phone", "wechat": "WeChat ID", "email": "Email", "company": "Company", "title": "Title", "role": "Role", "industry": "Industry", "city": "City",
+                    "stage": "Stage", "listed": "Listing status", "revenue": "Annual revenue", "staff": "Employees", "labs": "Frontier directions", "focus": "Innovation topics", "topic": "Innovation question", "channel": "Heard from", "referrer": "Referred by"}}}
 
 def phero(kick, title, lead, img=None, v=""):
     bg = f'<div class="phbg"><img src="assets/img/{img}" alt="" fetchpriority="high"></div>' if img else ""
@@ -251,7 +252,7 @@ def home():
 
 <section class="hadm"><div class="wrap">{sh(t("Admissions · 第三期招生", "Admissions · Cohort 3"), t("2027，第三期招生启动", "Cohort 3 opens in 2027"), t("湾区前沿科研领衔 · 跨界导师专业支持 · 企业家持续共创", "Led by Bay Area frontier research · Supported by cross-sector mentors · Built on peer co-creation"), True)}
 <div class="hadg">{"".join(f'<div class="rv" style="--d:{i*90}ms"><em>{k}</em><b>{v}</b></div>' for i, (k, v) in enumerate(C.ADMIT["facts"]))}</div>
-<div class="hadc rv"><a class="btn lg" href="admissions.html#apply">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="admissions.html">{t("了解招生详情", "Admissions details")}</a></div></div></section>'''
+<div class="hadc rv"><a class="btn lg" href="apply.html">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="admissions.html">{t("了解招生详情", "Admissions details")}</a></div></div></section>'''
     page("index.html", "", S["goal"], body, dark=True, cls="home")
 
 # ════════════════ 关于 ════════════════
@@ -512,26 +513,69 @@ def admissions():
     who = "".join(f'<li class="rv" style="--d:{i*80}ms">{ico("check")}{w}</li>' for i, w in enumerate(A["who"]))
     steps = "".join(f'<li class="rv" style="--d:{i*120}ms"><span class="fn"><i></i>0{i+1}</span><b>{tt}</b><p>{d}</p></li>' for i, (tt, d) in enumerate(A["steps"]))
     faq = "".join(f'<details class="faq rv"><summary>{q}<span>{ico("plus")}</span></summary><p>{a}</p></details>' for q, a in A["faq"])
-    inds = "".join(f'<option>{x}</option>' for x in A["industries"])
     body = f'''<section class="adhero"><canvas class="field" data-v="launch" aria-hidden="true"></canvas><div class="wrap">
 <div class="lab rv">Admissions · 2027</div><h1 class="rv" style="--d:120ms">{t("第三期，<br><span class=gr>招生启动</span>", "Cohort 3<br><span class=gr>is now open</span>")}</h1>
 <p class="rv" style="--d:240ms">{t("湾区前沿科研领衔 · 跨界导师专业支持 · 企业家持续共创", "Led by Bay Area frontier research · Supported by cross-sector mentors · Built on peer co-creation")}</p>
-<div class="hcta rv" style="--d:360ms"><a class="btn lg" href="#apply">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="#faq">{t("常见问题", "FAQ")}</a></div>
-<div class="kp">{facts}</div></div></section>''' + subnav([("who", t("招生对象", "Who should apply")), ("process", t("申请流程", "Process")), ("apply", t("在线报名", "Apply")), ("faq", t("常见问题", "FAQ"))]) + f'''
+<div class="hcta rv" style="--d:360ms"><a class="btn lg" href="apply.html">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="#faq">{t("常见问题", "FAQ")}</a></div>
+<div class="kp">{facts}</div></div></section>''' + subnav([("who", t("招生对象", "Who should apply")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ")), ("apply", t("在线申请", "Apply"))]) + f'''
 <section class="light" id="who"><div class="wrap ad2"><div>{sh(t("Who · 招生对象", "Who"), t("我们在找<br>这样的企业家", "Who we are<br>looking for"))}</div><ul class="chk">{who}</ul></div></section>
 <section class="paper" id="process"><div class="wrap">{sh(t("Process · 申请流程", "Process"), t("从申请到入学", "From application to enrollment"))}<div class="wkflow f5"><div class="fline"><i></i></div><ol>{steps}</ol></div></div></section>
-<section class="dark" id="apply"><div class="wrap ap2"><div>{sh(t("Apply · 在线报名", "Apply"), t("提交申请，<br>开启第三期之旅", "Apply now<br>for Cohort 3"), t("提交后，项目团队将与您联系，发送招生简章并安排创新需求交流。", "After you apply, the program team will contact you, send the prospectus and arrange a conversation about your innovation needs."))}
-<div class="qrb rv"><figure><img src="assets/img/brand/qr_consult.png" alt="{t("招生咨询微信二维码", "Admissions enquiry WeChat QR code")}" loading="lazy"><figcaption>{t("微信咨询", "Enquire on WeChat")}</figcaption></figure><p>{t("咨询邮箱", "Enquiries")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div>
-<form class="form rv" id="applyForm" novalidate>
-<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<div class="fr2"><label><span>{t("姓名", "Name")} *</span><input name="name" required autocomplete="name"></label><label><span>{t("手机", "Phone")} *</span><input name="phone" required inputmode="tel" pattern="{t("^1[3-9]\\d{{9}}$", "^\\+?[0-9 ()\\-]{{6,20}}$")}" autocomplete="tel"></label></div>
-<div class="fr2"><label><span>{t("企业名称", "Company")} *</span><input name="company" required autocomplete="organization"></label><label><span>{t("职务", "Title")} *</span><input name="title" required autocomplete="organization-title"></label></div>
-<div class="fr2"><label><span>{t("邮箱", "Email")}</span><input name="email" type="email" autocomplete="email"></label><label><span>{t("所属行业", "Industry")} *</span><select name="industry" required><option value="">{t("请选择", "Please select")}</option>{inds}</select></label></div>
-<label><span>{t("当前最关注的创新问题", "Your most pressing innovation question")}</span><textarea name="topic" rows="4" placeholder="{t("例如：主业增长放缓，正在判断下一阶段的新赛道", "e.g. our core business is slowing and we are deciding which sector to enter next")}"></textarea></label>
-<label class="agree"><input type="checkbox" name="agree" required><span>{t("我同意项目团队使用以上信息与我联系，信息仅用于本次招生。", "I agree that the program team may use this information to contact me. It will be used for this admissions round only.")}</span></label>
-<button class="btn lg" type="submit">{t("提交申请", "Submit application")} {ico("arrow")}</button><p class="fmsg" role="status" aria-live="polite"></p></form></div></section>
-<section class="light" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<p class="note">{t("具体安排以学校正式公布的信息为准。", "Arrangements are subject to official announcements by the University.")}</p></div></div></section>'''
+<section class="light" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<p class="note">{t("具体安排以学校正式公布的信息为准。", "Arrangements are subject to official announcements by the University.")}</p></div></div></section>
+<section class="dark" id="apply"><div class="wrap apc"><div>{sh(t("Apply · 在线申请", "Apply"), t("提交申请，<br>开启第三期之旅", "Apply now<br>for Cohort 3"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与您联系，发送招生简章并安排创新需求交流。", "The online application takes about 3 minutes. After you apply, the program team will contact you, send the prospectus and arrange a conversation about your innovation needs."))}
+<a class="btn lg rv" href="apply.html">{t("填写申请表", "Start your application")} {ico("arrow")}</a></div>
+<div class="qrb rv"><figure><img src="assets/img/brand/qr_consult.png" alt="{t("招生咨询微信二维码", "Admissions enquiry WeChat QR code")}" loading="lazy"><figcaption>{t("微信咨询", "Enquire on WeChat")}</figcaption></figure><p>{t("咨询邮箱", "Enquiries")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></section>'''
     page("admissions.html", t("第三期招生", "Cohort 3 Admissions"), t("iLEAP 企业家培养计划第三期招生：2027 年 4 月开学，全年 12 次集中研修。在线报名与常见问题。", "iLEAP Business Leaders Program Cohort 3: starting April 2027, 12 modules across the year. Apply online and read the FAQ."), body)
+
+# ════════════════ 在线申请表（独立的白底页面，只做填表一件事） ════════════════
+def apply_page():
+    A, Z = C.ADMIT, CZ.ADMIT
+    F, ZF = A["form"], Z["form"]
+    def txt(name, label, req=False, **kw):
+        attrs = "".join(f' {k.replace("_", "-")}="{v}"' for k, v in kw.items())
+        return f'<label class="fld"><span>{label}{" *" if req else ""}</span><input name="{name}"{" required" if req else ""}{attrs}></label>'
+    def chips(name, label, labels, values, multi=False):
+        its = "".join(f'<label class="chip"><input type="{"checkbox" if multi else "radio"}" name="{name}" value="{esc(v)}"><span>{x}</span></label>' for x, v in zip(labels, values))
+        hint = f'<em>{t("可多选", "Select all that apply")}</em>' if multi else ""
+        return f'<fieldset class="chips"><legend>{label}{hint}</legend><div>{its}</div></fieldset>'
+    def sec(n, title, *parts): return f'<section class="fsec"><h2><b>{n}</b>{title}</h2>' + "\n".join(parts) + '</section>'
+    def row(*parts): return '<div class="fr2">' + "".join(parts) + '</div>'
+    inds = "".join(f'<option value="{esc(v)}">{x}</option>' for x, v in zip(A["industries"], Z["industries"]))
+    pat = t(r"^1[3-9]\d{9}$", r"^\+?[0-9 ()\-]{6,20}$")
+    industry = f'<label class="fld"><span>{t("所属行业", "Industry")} *</span><select name="industry" required><option value="">{t("请选择", "Please select")}</option>{inds}</select></label>'
+    topic = f'<label class="fld"><span>{t("当前最关注的创新问题", "Your most pressing innovation question")}</span><textarea name="topic" rows="4" maxlength="1000" placeholder="{t("例如：主业增长放缓，正在判断下一阶段的新赛道", "e.g. our core business is slowing and we are deciding which sector to enter next")}"></textarea></label>'
+    s1 = sec("01", t("您的信息", "About you"),
+             row(txt("name", t("姓名", "Name"), True, autocomplete="name"), txt("phone", t("手机", "Phone"), True, inputmode="tel", autocomplete="tel", pattern=pat)),
+             row(txt("wechat", t("微信号", "WeChat ID"), autocomplete="off"), txt("email", t("邮箱", "Email"), type="email", autocomplete="email")))
+    s2 = sec("02", t("您的企业", "Your company"),
+             row(txt("company", t("企业名称", "Company"), True, autocomplete="organization"), txt("title", t("职务", "Title"), True, autocomplete="organization-title")),
+             chips("role", t("您在企业中的身份", "Your role in the company"), F["role"], ZF["role"]),
+             row(industry, txt("city", t("企业所在城市", "City where the company is based"), autocomplete="address-level2")),
+             chips("stage", t("企业发展阶段", "Stage of the company"), F["stage"], ZF["stage"]),
+             chips("listed", t("上市情况", "Listing status"), F["listed"], ZF["listed"]),
+             chips("revenue", t("上一年度营业收入", "Revenue last year"), F["revenue"], ZF["revenue"]),
+             chips("staff", t("员工规模", "Number of employees"), F["staff"], ZF["staff"]))
+    s3 = sec("03", t("您关注的创新", "Your innovation agenda"),
+             chips("labs", t("感兴趣的前沿方向", "Frontier directions you are interested in"), [r[1] for r in C.LABS], [r[1] for r in CZ.LABS], True),
+             chips("focus", t("当前关注的创新议题", "Innovation topics on your agenda"), F["focus"], ZF["focus"], True), topic)
+    s4 = sec("04", t("其他", "And finally"),
+             chips("channel", t("您从哪里了解到 iLEAP", "How did you hear about iLEAP"), F["channel"], ZF["channel"]),
+             txt("referrer", t("推荐人（如有）", "Referred by (if any)"), autocomplete="off"))
+    body = f'''<header class="aph"><a href="index.html" class="aplogo" aria-label="{t("iLEAP 首页", "iLEAP home")}"><img src="assets/img/brand/ileap_h_color_trim.png" alt="{S["name"]}"></a>
+<nav><a class="apback" href="admissions.html">{ico("arrow")}{t("返回招生页", "Back to admissions")}</a><a class="lang" href="{other("apply.html")}" hreflang="{t("en", "zh-CN")}" lang="{t("en", "zh-CN")}" aria-label="{t("Switch to English", "切换到中文")}"><b{" class=on" if L == "zh" else ""}>中</b><i></i><b{" class=on" if L == "en" else ""}>EN</b></a></nav></header>
+<div class="apwrap">
+<div class="aphd"><p class="apk">{t("iLEAP 企业家培养计划 · 第三期", "iLEAP Business Leaders Program · Cohort 3")}</p><h1>{t("在线申请表", "Application form")}</h1>
+<p>{t("填写约需 3 分钟，带 * 的为必填项。提交后，项目团队将与您联系，发送招生简章并安排创新需求交流。", "This takes about 3 minutes. Fields marked * are required. After you apply, the program team will contact you, send the prospectus and arrange a conversation about your innovation needs.")}</p></div>
+<form class="apform" id="applyForm" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+{s1}
+{s2}
+{s3}
+{s4}
+<div class="apsub"><label class="agree"><input type="checkbox" name="agree" required><span>{t("我同意项目团队使用以上信息与我联系，信息仅用于本次招生。", "I agree that the program team may use this information to contact me. It will be used for this admissions round only.")}</span></label>
+<button class="btn lg" type="submit">{t("提交申请", "Submit application")} {ico("arrow")}</button><p class="fmsg" role="status" aria-live="polite"></p></div></form>
+<div class="apdone" id="applyDone" hidden tabindex="-1"><i>{ico("check")}</i><h1>{t("申请已提交", "Application received")}</h1><p>{t("感谢您的申请。项目团队将尽快与您联系，发送第三期招生简章，并安排创新需求交流。", "Thank you for applying. The program team will be in touch soon, send you the Cohort 3 prospectus and arrange a conversation about your innovation needs.")}</p><a class="btn lg" href="admissions.html">{t("返回招生页", "Back to admissions")}</a></div>
+<p class="apft">{t("咨询邮箱", "Enquiries")}　<a href="mailto:{S["email"]}">{S["email"]}</a></p></div>'''
+    page("apply.html", t("第三期在线申请", "Apply for Cohort 3"), t("iLEAP 企业家培养计划第三期在线申请表。", "Online application form for iLEAP Business Leaders Program Cohort 3."), body, dark=False, cls="applyp", bare=True)
 
 def notfound():
     body = f'''<section class="nf"><canvas class="field" aria-hidden="true"></canvas><div class="wrap">{alogo("v", "white", "nflogo", S["name"], True)}<div class="lab">404</div><h1>{t("这一页还在飞跃途中", "This page is still mid-leap")}</h1><p>{t("您访问的页面不存在或已移动。", "The page you are looking for does not exist or has moved.")}</p><a class="btn lg" href="index.html">{t("返回首页", "Back to home")}</a></div></section>'''
@@ -541,12 +585,12 @@ def notfound():
 OUT.mkdir(exist_ok=True)
 for L, C in (("zh", CZ), ("en", CE)):
     S = C.SITE
-    for f in (home, about, program, workshops, lab, labs, faculty, community, admissions, notfound): f()
+    for f in (home, about, program, workshops, lab, labs, faculty, community, admissions, apply_page, notfound): f()
 L, C, S = "zh", CZ, CZ.SITE
 shutil.copy(HERE / "site.css", OUT / "assets/css/site.css")
 (OUT / "assets/js/site.js").write_text((HERE / "site.js").read_text(encoding="utf-8") + (HERE / "hero-variants.js").read_text(encoding="utf-8") + (HERE / "deck.js").read_text(encoding="utf-8"), encoding="utf-8")
 # 网站图标取自官方 LOGO（弧形＋iLEAP 字标），文件 assets/img/brand/icon-32/180/512.png
-pages = ["", "about.html", "program.html", "lab.html"] + [f"lab-{r[0]}.html" for r in CZ.LABS] + [f"workshop-{k}.html" for k in CZ.WORKSHOP_KEYS] + ["faculty.html", "community.html", "admissions.html"]
+pages = ["", "about.html", "program.html", "lab.html"] + [f"lab-{r[0]}.html" for r in CZ.LABS] + [f"workshop-{k}.html" for k in CZ.WORKSHOP_KEYS] + ["faculty.html", "community.html", "admissions.html", "apply.html"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{S["domain"]}/{lp}{p}</loc><lastmod>{datetime.date.today()}</lastmod></url>' for lp in ("", "en/") for p in pages) + '</urlset>\n', encoding="utf-8")
 (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {S["domain"]}/sitemap.xml\n', encoding="utf-8")
 # 分享卡片图

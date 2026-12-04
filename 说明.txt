@@ -12,7 +12,9 @@ iLEAP 企业家培养计划 · 品牌官网（2026-12-02）
   lab.html         前沿 Lab 研学：研学方式、研学方向
   faculty.html     导师与专家：分类筛选＋搜索＋点击查看个人卡片；师资体系矩阵
   community.html   社群：往期影像（分类筛选＋大图浏览，可左右切换）
-  admissions.html  第三期招生：关键信息、招生对象、申请流程、在线报名表、常见问题
+  admissions.html  第三期招生：关键信息、招生对象、申请流程、常见问题、申请入口
+  apply.html       在线申请表：独立的白底页面，只放表单（不带网站导航和页脚）；选项在 build/内容.py 的 ADMIT["form"] 里改
+                   申请表增减题目时，腾讯云报名后台/ileap-apply/index.js 的 FIELDS 和 04_招生宣传/排版源文件/导出报名表.py 的列要同步，并重新部署云函数
   404.html / sitemap.xml / robots.txt / assets/（css、js、字体、图片）
 
 三、怎样修改

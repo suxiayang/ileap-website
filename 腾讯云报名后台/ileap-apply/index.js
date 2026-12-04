@@ -14,7 +14,9 @@ const ALLOW_ORIGINS = [
   'http://localhost:8791',
 ];
 
-const FIELDS = { name: 50, phone: 30, company: 100, title: 50, email: 100, industry: 50, topic: 1000 };
+const FIELDS = { name: 50, phone: 30, company: 100, title: 50, email: 100, industry: 50, topic: 1000,
+  // 申请表新增的选填项（多选题由网页用顿号拼成一段文字）
+  wechat: 60, city: 50, role: 40, stage: 30, listed: 20, revenue: 30, staff: 30, labs: 300, focus: 300, channel: 50, referrer: 60 };
 const REQUIRED = ['name', 'phone', 'company', 'title', 'industry'];
 
 function header(headers, key) {
@@ -102,8 +104,11 @@ async function handle(event, store, now) {
 // 发信失败只记日志，不影响报名结果。
 function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function mailContent(doc) {
-  const rows = [['姓名', doc.name], ['手机', doc.phone], ['企业', doc.company], ['职务', doc.title], ['行业', doc.industry],
-    ['邮箱', doc.email || '（未填）'], ['关注的创新问题', doc.topic || '（未填）'], ['提交时间', doc.createdAtText], ['来源', doc.source]];
+  const opt = [['微信号', doc.wechat], ['邮箱', doc.email], ['身份', doc.role], ['所在城市', doc.city], ['发展阶段', doc.stage], ['上市情况', doc.listed],
+    ['年营业收入', doc.revenue], ['员工规模', doc.staff], ['感兴趣的前沿方向', doc.labs], ['关注的创新议题', doc.focus], ['最关注的创新问题', doc.topic],
+    ['了解渠道', doc.channel], ['推荐人', doc.referrer]].filter((r) => r[1]);
+  const rows = [['姓名', doc.name], ['手机', doc.phone], ['企业', doc.company], ['职务', doc.title], ['行业', doc.industry]]
+    .concat(opt, [['提交时间', doc.createdAtText], ['来源', doc.source]]);
   return {
     subject: 'iLEAP 新报名：' + doc.name + '｜' + doc.company + '｜' + doc.title,
     text: rows.map((r) => r[0] + '：' + r[1]).join('\n'),

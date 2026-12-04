@@ -247,117 +247,35 @@
   /* ── FAQ：一次只展开一个 ── */
   $$('.faq').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) $$('.faq').forEach(function (o) { if (o !== d) o.open = false; }); }); });
 
-  /* ── 报名表 ── */
+  /* ── 申请表（apply.html） ── */
   var form = $('#applyForm');
   if (form) {
-    var msg = $('.fmsg', form), cfg = window.ILEAP || {}, M = cfg.msg || {};
+    var msg = $('.fmsg', form), cfg = window.ILEAP || {}, M = cfg.msg || {}, donePane = $('#applyDone');
+    // 单选的选项再点一次可以取消（这些题都不是必填）
+    $$('.chip input[type=radio]', form).forEach(function (r) {
+      r.addEventListener('click', function () { if (r.dataset.on === '1') { r.checked = false; r.dataset.on = ''; } else { $$('input[name="' + r.name + '"]', form).forEach(function (o) { o.dataset.on = ''; }); r.dataset.on = '1'; } });
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = $$('input,select,textarea', form).filter(function (el) { el.classList.remove('bad'); return !el.checkValidity(); });
       bad.forEach(function (el) { el.classList.add('bad'); });
-      if (bad.length) { msg.className = 'fmsg'; msg.textContent = bad[0].name === 'phone' ? M.phone : bad[0].name === 'agree' ? M.agree : M.req; bad[0].focus(); return; }
-      var data = { lang: cfg.lang || 'zh' }; new FormData(form).forEach(function (v, k) { data[k] = v; });
-      var btn = $('button[type=submit]', form); btn.disabled = true;
-      function done() { form.reset(); msg.className = 'fmsg ok'; msg.textContent = M.ok; btn.disabled = false; }
+      if (bad.length) { msg.className = 'fmsg'; msg.textContent = bad[0].name === 'phone' ? M.phone : bad[0].name === 'email' ? M.email : bad[0].name === 'agree' ? M.agree : M.req; bad[0].focus(); bad[0].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return; }
+      var data = { lang: cfg.lang || 'zh' };
+      new FormData(form).forEach(function (v, k) { v = String(v).trim(); if (!v) return; data[k] = data[k] ? data[k] + (M.join || '、') + v : v; });
+      var btn = $('button[type=submit]', form); btn.disabled = true; msg.className = 'fmsg'; msg.textContent = M.sending || '';
+      function done() { form.reset(); form.hidden = true; var hd = $('.aphd'); if (hd) hd.hidden = true; if (donePane) { donePane.hidden = false; donePane.focus(); } window.scrollTo(0, 0); btn.disabled = false; }
       if (cfg.endpoint) {
         fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw 0; done(); }); })
           .catch(function () { msg.className = 'fmsg'; msg.textContent = M.fail + cfg.email; btn.disabled = false; });
       } else {
-        var F = M.f, sep = cfg.lang === 'en' ? ': ' : '：', vals = [data.name, data.phone, data.company, data.title, data.email || '', data.industry, data.topic || ''], body = F.map(function (k, i) { return k + sep + vals[i]; }).join('\n') + '\n\nLanguage: ' + (cfg.lang || 'zh');
+        var F = M.f || {}, body = Object.keys(F).filter(function (k) { return data[k]; }).map(function (k) { return F[k] + M.sep + data[k]; }).join('\n') + '\n\nLanguage: ' + (cfg.lang || 'zh');
         location.href = 'mailto:' + (cfg.formEmail || cfg.email) + '?subject=' + encodeURIComponent(M.subj + data.name + ' · ' + data.company) + '&body=' + encodeURIComponent(body);
         msg.className = 'fmsg ok'; msg.textContent = M.mail_ok; btn.disabled = false;
       }
     });
     $$('input,select,textarea', form).forEach(function (el) { el.addEventListener('input', function () { el.classList.remove('bad'); }); });
   }
-})();
-
-/* ── 真实课题轮盘：点击/悬停联动，自动轮播 ── */
-(function () {
-  var box = document.querySelector('[data-wheel]'); if (!box) return;
-  var segs = box.querySelectorAll('.seg'), items = box.querySelectorAll('.tpi'), cur = 0, timer = null, manual = false;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function set(k) { cur = +k; segs.forEach(function (s) { s.classList.toggle('on', +s.dataset.k === cur); }); items.forEach(function (b) { b.classList.toggle('on', +b.dataset.k === cur); }); }
-  function stop() { manual = true; clearInterval(timer); }
-  segs.forEach(function (s) { s.addEventListener('click', function () { stop(); set(s.dataset.k); }); s.addEventListener('mouseenter', function () { stop(); set(s.dataset.k); }); });
-  items.forEach(function (b) { b.addEventListener('click', function () { stop(); set(b.dataset.k); }); b.addEventListener('mouseenter', function () { stop(); set(b.dataset.k); }); b.addEventListener('focus', function () { stop(); set(b.dataset.k); }); });
-  set(0);
-  if (!reduce) new IntersectionObserver(function (es) { if (manual) return; if (es[0].isIntersecting) { clearInterval(timer); timer = setInterval(function () { set((cur + 1) % segs.length); }, 3200); } else clearInterval(timer); }, { threshold: .4 }).observe(box);
-})();
-
-/* ── 视频：进入视口才加载并播放，离开即暂停；省流量或“减少动态效果”时只显示封面 ── */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var save = navigator.connection && navigator.connection.saveData;
-  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
-  if (vids.length && !reduce && !save && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) {
-          if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); }
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else if (v.src) v.pause();
-      });
-    }, { rootMargin: '120px' });
-    vids.forEach(function (v) { v.muted = true; io.observe(v); });
-  }
-})();
-
-/* ── 首页“立足南科大”：照片叠层轮转、随滚动点亮的隶属链、光标跟随的卡片 ── */
-(function () {
-  var sec = document.querySelector('.susx'); if (!sec) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var figs = [].slice.call(sec.querySelectorAll('.sxdeck figure')), caps = [].slice.call(sec.querySelectorAll('.sxcap li')), dots = [].slice.call(sec.querySelectorAll('.sxdots button'));
-  var rows = [].slice.call(sec.querySelectorAll('.sxrows li'));
-  var n = figs.length, cur = 0, timer = null, DUR = 3800;
-  function show(k) {
-    cur = (k + n) % n;
-    figs.forEach(function (f, i) { var pos = (i - cur + n) % n; f.dataset.pos = pos === n - 1 && n > 3 ? 3 : Math.min(pos, 2); });
-    caps.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
-    dots.forEach(function (d, i) { d.classList.remove('on'); if (i === cur) { void d.offsetWidth; d.classList.add('on'); } });
-    rows.forEach(function (r) { var on = r.dataset.ph.split(',').indexOf(String(cur)) >= 0; r.classList.remove('on'); if (on) { void r.offsetWidth; r.classList.add('on'); } });
-  }
-  function start() { stop(); if (!reduce) timer = setInterval(function () { show(cur + 1); }, DUR); }
-  function stop() { clearInterval(timer); timer = null; }
-  sec.style.setProperty('--sxdur', DUR + 'ms');
-  dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.i); start(); }); });
-  var deck = sec.querySelector('.sxdeck'); if (deck) deck.addEventListener('click', function () { show(cur + 1); start(); });
-  rows.forEach(function (r) {
-    var first = +r.dataset.ph.split(',')[0];
-    function go() { stop(); if (r.dataset.ph.split(',').indexOf(String(cur)) < 0) show(first); }
-    r.addEventListener('mouseenter', go); r.addEventListener('focus', go); r.addEventListener('click', function () { show(first); start(); });
-    r.addEventListener('mouseleave', start);
-  });
-  show(0);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: .2 }).observe(sec);
-  else start();
-
-  [].slice.call(document.querySelectorAll('.susx .sbr')).forEach(function (c) {
-    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-  });
-})();
-
-/* ── 首页三个 I：悬停/点按展开，光斑、圆环与倾斜跟随光标 ── */
-(function () {
-  var cards = [].slice.call(document.querySelectorAll('.ig3 .icard')); if (!cards.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  function open(k) { cards.forEach(function (c, i) { var on = i === k; if (on && !c.classList.contains('act')) { c.classList.remove('act'); void c.offsetWidth; } c.classList.toggle('act', on); c.setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
-  open(0);
-  cards.forEach(function (c, i) {
-    c.addEventListener('mouseenter', function () { if (fine) open(i); });
-    c.addEventListener('focus', function () { open(i); });
-    c.addEventListener('click', function (e) { if (!c.classList.contains('act')) { e.preventDefault(); open(i); } });
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      c.style.setProperty('--px', (x - .5).toFixed(3)); c.style.setProperty('--py', (y - .5).toFixed(3));
-      if (fine && !reduce) { c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); }
-    });
-    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--px', 0); c.style.setProperty('--py', 0); });
-  });
 })();
 
 /* ── 子页头图动效：同一“弧形”语言下的六种变体（2026-12-02） ──
