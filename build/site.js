@@ -23,7 +23,7 @@
       }
       nodes = []; var N = Math.round((mob ? 24 : 56) * opt.density);
       for (var n = 0; n < N; n++) nodes.push({ x: Math.random() * W, y: Math.random() * H * 0.8, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 });
-      ctx.fillStyle = '#010D1E'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#062650'; ctx.fillRect(0, 0, W, H);
     }
     function pt(a, t, tm) {
       var ang = Math.PI * (1.08 + t * 0.84), x = a.cx + a.rx * Math.cos(ang), y = a.cy + a.ry * Math.sin(ang);
@@ -32,7 +32,7 @@
     }
     function frame(tm) {
       if (!run) return;
-      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(1,13,30,0.22)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(6,38,80,0.22)'; ctx.fillRect(0, 0, W, H);
       ctx.lineWidth = 0.6;
       for (var i = 0; i < nodes.length; i++) {
         var a = nodes[i]; a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H * .85) a.vy *= -1;
@@ -283,7 +283,7 @@
   }
 })();
 
-/* ── 真实课题轮盘：点击/悬停联动，自动轮播 ── */
+/* ── 真实课题轮盘：点击/悬停联动 ── */
 (function () {
   var box = document.querySelector('[data-wheel]'); if (!box) return;
   var segs = box.querySelectorAll('.seg'), items = box.querySelectorAll('.tpi'), cur = 0, timer = null, manual = false;
@@ -293,7 +293,7 @@
   segs.forEach(function (s) { s.addEventListener('click', function () { stop(); set(s.dataset.k); }); s.addEventListener('mouseenter', function () { stop(); set(s.dataset.k); }); });
   items.forEach(function (b) { b.addEventListener('click', function () { stop(); set(b.dataset.k); }); b.addEventListener('mouseenter', function () { stop(); set(b.dataset.k); }); b.addEventListener('focus', function () { stop(); set(b.dataset.k); }); });
   set(0);
-  if (!reduce) new IntersectionObserver(function (es) { if (manual) return; if (es[0].isIntersecting) { clearInterval(timer); timer = setInterval(function () { set((cur + 1) % segs.length); }, 3200); } else clearInterval(timer); }, { threshold: .4 }).observe(box);
+  /* 不自动轮播：只在悬停或点按时切换，页面更安静 */
 })();
 
 /* ── 视频：进入视口才加载并播放，离开即暂停；省流量或“减少动态效果”时只显示封面 ── */
@@ -367,5 +367,12 @@
       if (fine && !reduce) { c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); }
     });
     c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--px', 0); c.style.setProperty('--py', 0); });
+  });
+})();
+
+/* ── 导航下拉面板：高光跟随鼠标 ── */
+(function () {
+  [].forEach.call(document.querySelectorAll('.links .dd.mg .ddi'), function (el) {
+    el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--gx', (e.clientX - r.left) + 'px'); el.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
   });
 })();

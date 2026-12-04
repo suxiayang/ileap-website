@@ -104,17 +104,20 @@ window.ileapAcc = function (btns, pans, key, hover) {
   window.ileapAcc(deck.querySelectorAll('.mb'), deck.querySelectorAll('.mdet'), 'm');
 })();
 
-/* ── 真实课题：课题方向 / 全年共创 切换 ── */
+/* ── 研修体系 · 实战工作坊：悬停哪一行，右边换成哪一场的大图和说明 ── */
 (function () {
-  var box = document.querySelector('.segc'); if (!box) return;
-  var bs = [].slice.call(box.querySelectorAll('button')), vs = [].slice.call(document.querySelectorAll('.sv'));
-  function show(k) {
-    box.dataset.k = k;
-    bs.forEach(function (b) { var on = b.dataset.s == k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    vs.forEach(function (v) { v.hidden = v.dataset.s != k; });
-  }
-  bs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.s); }); });
-  if (location.hash === '#journey') { show(1); var t = document.querySelector('.dtabs [aria-controls="project"]'); if (t) t.click(); }
+  var box = document.querySelector('[data-wkl]'); if (!box) return;
+  var rows = [].slice.call(box.querySelectorAll('.wr')), ims = [].slice.call(box.querySelectorAll('.wkf img')), ps = [].slice.call(box.querySelectorAll('.wkd p')), no = box.querySelector('.wkno');
+  function on(i) { [rows, ims, ps].forEach(function (g) { g.forEach(function (x) { x.classList.toggle('on', x.dataset.i === i); }); }); no.textContent = ('0' + (+i + 1)).slice(-2); }
+  rows.forEach(function (r) { r.addEventListener('mouseenter', function () { on(r.dataset.i); }); r.addEventListener('focus', function () { on(r.dataset.i); }); });
+})();
+
+/* ── 研修体系 · 真实课题：弧线上的四个阶段，悬停或点按哪个，右侧展开哪个，弧线亮到那里 ── */
+(function () {
+  var box = document.querySelector('[data-lq]'); if (!box) return;
+  var ns = [].slice.call(box.querySelectorAll('.lqs')), xs = [].slice.call(box.querySelectorAll('.lqx'));
+  function on(k) { ns.forEach(function (n) { n.classList.toggle('on', n.dataset.k === k); n.classList.toggle('past', +n.dataset.k < +k); }); xs.forEach(function (x) { x.classList.toggle('on', x.dataset.k === k); }); box.style.setProperty('--px', ns[+k].style.getPropertyValue('--x')); }
+  ns.forEach(function (n) { n.addEventListener('mouseenter', function () { on(n.dataset.k); }); n.addEventListener('focus', function () { on(n.dataset.k); }); n.addEventListener('click', function () { on(n.dataset.k); }); });
 })();
 
 /* ── 实战工作坊页：头图视差倾斜 + 问题打字效果 ── */
