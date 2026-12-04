@@ -63,12 +63,38 @@ def nav_menus():
       "faculty.html": [("", [("faculty.html#network", t("专家网络", "Mentor network")), ("faculty.html#people", t("导师名录", "Mentor directory")), ("faculty.html#roles", t("师资体系", "Mentor roles"))])],
     }
 
+def mega(h):
+    # 电脑版导航的下拉面板：每个栏目一种版式（编号＋一句话说明 / 缩略图 / 图片卡）
+    M = nav_menus()
+    if h not in M: return ''
+    def mi(k, u, x, d, tag=None): return f'<a class="mi" href="{u}" style="--k:{k}"><i>{tag or f"{k+1:02d}"}</i><span><b>{x}</b><em>{d}</em></span></a>'
+    if h == "about.html":
+        ds = [C.SITE["mission"] if L == "zh" else "Innovation leadership for an era of technological change", "、".join(v[1] for v in C.VALUES) if L == "zh" else "The beliefs that shape how we teach",
+              t("三个 I，与一道飞跃的弧线", "Three I&rsquo;s and the arc of a leap"), t("科研、产业与创新教育的交汇处", "Where research, industry and education meet"),
+              t("从国际视野到扎根湾区", "From a global view to roots in the Bay Area"), t("生长在南方科技大学", "Grown at SUSTech")]
+        inner = '<div class="mgl mgl2">' + "".join(mi(k, u, x, ds[k]) for k, (u, x) in enumerate(M[h][0][1])) + '</div>'
+        return f'<div class="dd mg"><div class="ddi">{inner}</div></div>'
+    if h == "program.html":
+        (g1, l1), (g2, l2) = M[h]
+        tags = [t("总览", "ALL"), "I·1", "I·2", "I·3", "+"]
+        ds = [t("以真实课题为主线，三层研修贯穿全年", "One real project, three layers, one year")] + list(C.LAYER_SHORT) + [t("把方法带进真实场景", "Methods, applied to real situations")]
+        left = f'<div class="mgc"><em class="mgh">{g1}</em>' + "".join(mi(k, u, x, ds[k], tags[k]) for k, (u, x) in enumerate(l1)) + '</div>'
+        right = f'<div class="mgc mgw"><em class="mgh">{g2}</em><div class="mgt">' + "".join(f'<a class="mt" href="{u}" style="--k:{k+2}"><img src="assets/img/nav/wk-{C.WORKSHOP_KEYS[k]}.jpg" alt="" loading="lazy"><b>{x}</b></a>' for k, (u, x) in enumerate(l2)) + '</div></div>'
+        return f'<div class="dd mg"><div class="ddi mg2">{left}{right}</div></div>'
+    if h == "lab.html":
+        ls = M[h][0][1]
+        feat = f'<a class="mgf" href="{ls[0][0]}" style="--k:0"><em>{t("前沿 Lab 研学", "Frontier Lab")}</em><b>{ls[0][1]}</b><p>{t("从科研源头，沿产业链走到商业判断", "From the source of research, along the industry chain, to a business call")}</p><span>{ico("arrow")}</span></a>'
+        tiles = "".join(f'<a class="mp" href="{u}" style="--k:{k+1}"><div><img src="assets/img/nav/lab-{C.LABS[k][0]}.jpg" alt="" loading="lazy"></div><span><i>{k+1:02d}</i><b>{x}</b></span></a>' for k, (u, x) in enumerate(ls[1:]))
+        return f'<div class="dd mg"><div class="ddi mg2 mglab">{feat}<div class="mgp">{tiles}</div></div></div>'
+    if h == "faculty.html":
+        ds = [t("一张持续生长的专家网络", "A network that keeps growing"), t("院士科学家、领军企业家与战略学者", "Scientists, business leaders and scholars"), t("每类师资在三条研修主线中的角色", "Who leads and who contributes, across the program")]
+        inner = '<div class="mgl">' + "".join(mi(k, u, x, ds[k]) for k, (u, x) in enumerate(M[h][0][1])) + '</div>'
+        return f'<div class="dd mg"><div class="ddi">{inner}</div></div>'
+    return ''
+
 def header(cur, dark):
     M = nav_menus()
-    def dd(h):
-        if h not in M: return ''
-        cols = ''.join('<div>' + (f'<em>{g}</em>' if g else '') + ''.join(f'<a href="{u}">{x}</a>' for u, x in ls) + '</div>' for g, ls in M[h])
-        return f'<div class="dd{" wide" if len(M[h]) > 1 else ""}"><div class="ddi">{cols}</div></div>'
+    dd = mega
     def act(h): return h == cur or (h == "lab.html" and cur.startswith("lab-")) or (h == "program.html" and cur.startswith("workshop-"))
     links = "".join(f'<div class="ni{" has" if h in M else ""}"><a class="top{" on" if act(h) else ""}" href="{h}"{" aria-current=page" if act(h) else ""}{" aria-haspopup=true" if h in M else ""}>{tt}{ico("chev", cls="i cv") if h in M else ""}</a>{dd(h)}</div>' for h, tt in C.NAV[:-1])
     def dgrp(k, h, tt):

@@ -1962,3 +1962,54 @@ body.applyp { background:#fff; color:var(--ink); }
   /* 研修体系首屏：按钮与下方图示留出间距 */
   .sysl .dgo { margin-bottom:28px; }
 }
+
+/* ════════ 电脑版导航下拉面板：编号＋说明、缩略图、图片卡，逐项入场 ════════ */
+.links .dd.mg { width:max-content; transform:translate(calc(-50% + var(--dx, 0px)), 10px); }
+.links .ni:hover .dd.mg, .links .ni:focus-within .dd.mg { transform:translate(calc(-50% + var(--dx, 0px)), 0); }
+.links .dd.mg .ddi { display:block; padding:14px; border-radius:24px; position:relative; overflow:hidden; background:linear-gradient(160deg, rgba(4,30,62,.97), rgba(1,13,30,.97)); }
+.links .dd.mg .ddi::before { content:""; position:absolute; right:-80px; top:-120px; width:320px; height:260px; background:radial-gradient(closest-side, rgba(0,160,215,.28), transparent); pointer-events:none; }
+.links .dd.mg .ddi > * { position:relative; }
+.links .dd.mg .ddi.mg2 { display:grid; grid-template-columns:auto auto; gap:6px; }
+.links .dd.mg .ddi > div { min-width:0; }
+.links .dd.mg a { white-space:normal; opacity:1; }
+.links .dd.mg a:hover, .links .dd.mg a:focus-visible { padding-left:14px; }
+.links .dd.mg .mgl { display:grid; width:300px; } .links .dd.mg .mgl.mgl2 { grid-template-columns:1fr 1fr; width:660px; }
+.links .dd.mg .mgc { display:flex; flex-direction:column; width:336px; }
+.links .dd.mg .mgc.mgw { width:auto; padding-left:8px; border-left:1px solid rgba(127,203,235,.16); }
+.links .dd.mg em.mgh { display:block; font-size:12px; font-weight:600; letter-spacing:2px; color:var(--sky); padding:8px 14px 8px; }
+.links .dd.mg a.mi { display:grid; grid-template-columns:38px 1fr; column-gap:6px; align-items:start; padding:11px 14px; border-radius:14px; background:transparent; transition:background .25s; }
+.mg .mi i { font-family:var(--en); font-size:12px; font-weight:700; letter-spacing:.5px; color:var(--sky); padding-top:5px; transition:color .25s; }
+.zh .mg .mi i { font-family:var(--en), var(--cn); }
+.mg .mi b { display:block; font-size:16px; font-weight:500; color:#fff; line-height:1.4; }
+.links .dd.mg .mi em { display:block; padding:0; margin-top:3px; font-size:13px; font-weight:400; letter-spacing:0; line-height:1.5; color:var(--pale); }
+.mg .mi b::after { content:"→"; display:inline-block; margin-left:8px; font-family:var(--en); color:var(--lt); opacity:0; transform:translateX(-6px); transition:opacity .25s, transform .3s var(--ease); }
+.links .dd.mg a.mi:hover, .links .dd.mg a.mi:focus-visible { background:rgba(0,160,215,.16); }
+.mg .mi:hover b::after, .mg .mi:focus-visible b::after { opacity:1; transform:none; }
+.mg .mi:hover i { color:#fff; }
+/* 工作坊：缩略图＋名称 */
+.links .dd.mg .mgt { display:grid; grid-template-columns:1fr 1fr; gap:2px 4px; width:470px; }
+.links .dd.mg a.mt { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:14px; transition:background .25s; }
+.mg .mt img { width:52px; height:52px; border-radius:12px; object-fit:cover; flex:none; transition:transform .5s var(--ease); }
+.mg .mt b { font-size:14.5px; font-weight:500; line-height:1.4; color:#fff; }
+.links .dd.mg a.mt:hover, .links .dd.mg a.mt:focus-visible { background:rgba(0,160,215,.16); } .mg .mt:hover img { transform:scale(1.08) rotate(-2deg); }
+/* 前沿 Lab：左侧总入口＋六个方向图片卡（图上字下） */
+.links .dd.mg .ddi.mglab { grid-template-columns:210px auto; gap:12px; }
+.links .dd.mg a.mgf { display:flex; flex-direction:column; padding:20px 20px 18px; border-radius:16px; background:var(--g1); color:#fff; transition:filter .3s, transform .4s var(--ease); }
+.links .dd.mg .mgf em { padding:0; font-size:12px; letter-spacing:2px; color:var(--pale); }
+.mg .mgf b { font-size:19px; font-weight:600; line-height:1.35; margin:10px 0 8px; }
+.mg .mgf p { font-size:13.5px; line-height:1.6; color:#fff; }
+.mg .mgf span { margin-top:auto; padding-top:16px; } .mg .mgf span .i { width:22px; height:22px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .35s var(--ease); }
+.links .dd.mg a.mgf:hover, .links .dd.mg a.mgf:focus-visible { padding-left:20px; filter:brightness(1.1); } .mg .mgf:hover span .i { transform:translateX(6px); }
+.links .dd.mg .mgp { display:grid; grid-template-columns:repeat(3, 196px); gap:10px; }
+.links .dd.mg a.mp { display:block; padding:0; border-radius:14px; overflow:hidden; background:rgba(127,203,235,.08); box-shadow:inset 0 0 0 1px rgba(127,203,235,.14); transition:background .25s, transform .4s var(--ease); }
+.mg .mp > div { aspect-ratio:16 / 9; overflow:hidden; } .mg .mp img { width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+.mg .mp > span { display:flex; gap:8px; align-items:baseline; padding:9px 12px 11px; }
+.mg .mp i { font-family:var(--en); font-size:11px; font-weight:700; color:var(--sky); } .mg .mp b { font-size:13.5px; font-weight:500; line-height:1.4; color:#fff; text-wrap:balance; }
+.links .dd.mg a.mp:hover, .links .dd.mg a.mp:focus-visible { padding-left:0; background:rgba(0,160,215,.22); transform:translateY(-3px); } .mg .mp:hover img { transform:scale(1.08); }
+/* 逐项入场 */
+@keyframes mgin { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.links .ni:hover .mg [style*="--k"], .links .ni:focus-within .mg [style*="--k"] { animation:mgin .45s var(--ease) both; animation-delay:calc(var(--k) * 35ms + 40ms); }
+.en .mg .mi b { font-size:15px; } .en .links .dd.mg .mgl.mgl2 { width:720px; } .en .links .dd.mg .mgc { width:340px; } .en .links .dd.mg .mgt { width:500px; } .en .mg .mt b, .en .mg .mp b { font-size:13px; } .en .links .dd.mg .mgp { grid-template-columns:repeat(3, 176px); }
+@media (max-width:1280px) { .links .dd.mg .mgp { grid-template-columns:repeat(3, 170px); } .links .dd.mg .mgt { width:420px; } .links .dd.mg .mgc { width:280px; } .en .links .dd.mg .mgp { grid-template-columns:repeat(3, 150px); } .en .links .dd.mg .mgt { width:430px; } .en .links .dd.mg .mgc { width:300px; } }
+@media (prefers-reduced-motion: reduce) { .links .ni:hover .mg [style*="--k"], .links .ni:focus-within .mg [style*="--k"] { animation:none; } }
+.links .dd.mg .mgc.mgw, .en .links .dd.mg .mgc.mgw { width:auto !important; }

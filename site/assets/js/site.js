@@ -173,6 +173,8 @@
   });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav && nav.classList.contains('open')) burger.click(); });
   $$('.drawer a').forEach(function (a) { a.addEventListener('click', function () { if (nav.classList.contains('open')) burger.click(); }); });
+  /* 下拉面板靠近屏幕边缘时往里挪，不超出屏幕 */
+  $$('.links .ni.has').forEach(function (ni) { var dd = $('.dd', ni); if (!dd) return; function fit() { dd.style.setProperty('--dx', '0px'); var r = dd.getBoundingClientRect(), dx = r.right > innerWidth - 16 ? innerWidth - 16 - r.right : r.left < 16 ? 16 - r.left : 0; dd.style.setProperty('--dx', dx + 'px'); } ni.addEventListener('mouseenter', fit); ni.addEventListener('focusin', fit); });
   $$('.drawer .dgx').forEach(function (b) { b.addEventListener('click', function () { var g = b.closest('.dg'), o = !g.classList.contains('open'); $$('.drawer .dg').forEach(function (x) { x.classList.remove('open'); $('.dgx', x).setAttribute('aria-expanded', 'false'); }); g.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }); });
   var tt = $('.totop'); if (tt) tt.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
