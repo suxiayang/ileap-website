@@ -389,6 +389,107 @@
   });
 })();
 
+/* ── Lab 详情页：流星划过夜色 ──
+   每个深色区块里有一颗流星，位置跟着滚动走：往下滚，它从右上斜着落向区块的边界，落到边界的一刻，一道光沿边界向两边铺开，下一个区块就此展开；
+   从浅色区块滚进深色区块时反过来，光先在边界亮起，流星从那里飞进夜色。 */
+(function () {
+  if (!document.body.classList.contains('labx')) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var secs = [].slice.call(document.querySelectorAll('main > section')).concat([].slice.call(document.querySelectorAll('footer.ft')));
+  var isDark = function (s) { return /\b(lx2|dark|lxin|wkq|ft)\b/.test(s.className); };
+  var items = [];
+  function add(sec, kind) {
+    var m = document.createElement('div'); m.className = 'mtr ' + kind; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<span class="mtb"></span><span class="mtu"></span>';
+    sec.classList.add('mtx'); sec.appendChild(m); items.push({ sec: sec, kind: kind, b: m.firstChild, u: m.lastChild });
+  }
+  secs.forEach(function (s, i) {
+    if (!isDark(s)) return;
+    if (i > 0 && !isDark(secs[i - 1])) add(s, 'in');
+    if (i < secs.length - 1) add(s, 'out');
+  });
+  var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, tick = false;
+  function draw() {
+    tick = false; var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    items.forEach(function (it) {
+      var r = it.sec.getBoundingClientRect(), out = it.kind === 'out';
+      var seam = out ? r.bottom : r.top, p = (vh - seam) / (vh * (out ? .62 : .8));
+      if (p <= 0 || p > 1.8) { it.b.style.opacity = 0; it.u.style.opacity = 0; return; }
+      var ix = vw * (out ? .3 : .68), dx = -vw * .44, dy = Math.min(vh * .6, r.height * .8), q = cl(p), x, y, f, fo;
+      if (out) { x = ix - dx * (1 - q); y = -dy * (1 - q); it.b.style.opacity = p >= 1 ? 0 : cl(q / .18); f = cl((p - .92) / .3); fo = p < 1.22 ? cl((p - .92) / .08) : cl(1 - (p - 1.22) / .5); }
+      else { x = ix + dx * q; y = dy * q; it.b.style.opacity = cl(q / .1) * cl((1 - q) / .3); f = cl(p / .3); fo = cl(p / .06) * cl(1 - (p - .3) / .5); }
+      it.b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + Math.atan2(dy, dx).toFixed(4) + 'rad)';
+      it.u.style.left = ix + 'px'; it.u.style.opacity = fo; it.u.style.transform = 'scaleX(' + (f * (2 - f)).toFixed(3) + ')';
+    });
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+  window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); draw();
+})();
+
+/* ── Lab 详情页：首屏影像随滚动放大到整屏 ──
+   影像其实一直铺满整屏，只是被裁成右侧一扇窗；往下滚，窗向四周打开，文字退场，最后只剩现场。 */
+(function () {
+  var wrap = document.querySelector('.cine'); if (!wrap || wrap.classList.contains('glow') || wrap.classList.contains('imm')) return;
+  var sec = wrap.querySelector('.lx2'), ph = sec.querySelector('.lxframe'), layer = sec.querySelector('.cinel'), vid = layer.querySelector('video');
+  var fade = [].slice.call(sec.querySelectorAll('.lxht, .lx2n, .lx2v figcaption')), tick = false;
+  var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  function draw() {
+    tick = false;
+    if (window.innerWidth <= 1000) { document.body.classList.remove('cining'); layer.style.clipPath = ''; fade.forEach(function (x) { x.style.opacity = ''; }); return; }
+    var vh = window.innerHeight, s = sec.getBoundingClientRect(), r = ph.getBoundingClientRect();
+    var p = cl(-wrap.getBoundingClientRect().top / (vh * .85)), e = p * p * (3 - 2 * p), k = 1 - e;
+    layer.style.clipPath = 'inset(' + ((r.top - s.top) * k).toFixed(1) + 'px ' + ((s.right - r.right) * k).toFixed(1) + 'px ' + ((s.bottom - r.bottom) * k).toFixed(1) + 'px ' + ((r.left - s.left) * k).toFixed(1) + 'px round ' + (26 * k).toFixed(1) + 'px)';
+    vid.style.transform = 'translateX(' + (20 * k).toFixed(2) + 'vw) scale(' + (1.12 - .12 * e).toFixed(4) + ')';
+    document.body.classList.toggle('cining', p > .02 && wrap.getBoundingClientRect().bottom > vh * .5);
+    var o = 1 - cl(p / .32); fade.forEach(function (x) { x.style.opacity = o; x.style.pointerEvents = o < .05 ? 'none' : ''; });
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+  window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); window.addEventListener('load', req);
+  draw(); setTimeout(draw, 900);
+})();
+
+/* ── Lab 详情页：自发光的影像融进夜色，随滚动向主体深处推进 ──
+   影像是纯黑底的，用“滤色”叠在页面的夜色上，所以没有窗口也没有边框，光像是从页面里长出来的。
+   往下滚：文字退场，主体移到正中并不断放大，像镜头推进去；最后它化进黑暗，下一个区块接上。 */
+(function () {
+  var wrap = document.querySelector('.cine.glow'); if (!wrap) return;
+  var sec = wrap.querySelector('.lx2'), fig = sec.querySelector('.gxv'), vid = fig.querySelector('video');
+  var fade = [].slice.call(sec.querySelectorAll('.lxht, .lx2n')), tick = false;
+  var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  function draw() {
+    tick = false;
+    if (window.innerWidth <= 1000) { document.body.classList.remove('cining'); vid.style.transform = ''; vid.style.opacity = ''; fade.forEach(function (x) { x.style.opacity = ''; }); return; }
+    var vh = window.innerHeight, vw = document.documentElement.clientWidth, top = -wrap.getBoundingClientRect().top;
+    var p = cl(top / (vh * 1.0)), e = p * p * (3 - 2 * p), r = fig.getBoundingClientRect();
+    var dx = (vw / 2 - (r.left + r.width / 2)) * e, dy = (vh / 2 - (r.top + r.height / 2)) * e;
+    vid.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + (1 + 1.5 * e * e).toFixed(4) + ')';
+    vid.style.opacity = 1 - cl((top / vh - 1.0) / .28);
+    var o = 1 - cl(p / .3); fade.forEach(function (x) { x.style.opacity = o; x.style.pointerEvents = o < .05 ? 'none' : ''; });
+    document.body.classList.toggle('cining', p > .02 && wrap.getBoundingClientRect().bottom > vh * .5);
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+  window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); draw();
+})();
+
+/* ── Lab 详情页：整屏沉浸（影像铺满首屏，文字压在上面）；地址加 ?v=mask 时改为“字是窗口”：影像只从巨大的标题笔画里透出来，往下滚，字放大到把整屏让给影像 ── */
+(function () {
+  var wrap = document.querySelector('.cine.imm'); if (!wrap) return;
+  if (/[?&]v=mask/.test(location.search)) wrap.classList.add('mask');
+  var mask = wrap.classList.contains('mask'), sec = wrap.querySelector('.lx2'), vid = sec.querySelector('.imv video');
+  var txt = sec.querySelector('.lxhg'), nav = sec.querySelector('.lx2n'), ks = [].slice.call(sec.querySelectorAll('.imk b')), imk = sec.querySelector('.imk'), tick = false;
+  var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  function draw() {
+    tick = false;
+    if (window.innerWidth <= 1000) { document.body.classList.remove('cining'); vid.style.transform = ''; vid.style.opacity = ''; txt.style.opacity = ''; txt.style.transform = ''; nav.style.opacity = ''; return; }
+    var vh = window.innerHeight, top = -wrap.getBoundingClientRect().top, p = cl(top / vh), e = p * p * (3 - 2 * p);
+    vid.style.opacity = 1 - cl((top / vh - 1.02) / .26); nav.style.opacity = 1 - cl(p / .25);
+    if (!mask) { vid.style.transform = 'scale(' + (1 + .8 * e).toFixed(4) + ')'; txt.style.opacity = 1 - cl(p / .4); txt.style.transform = 'translateY(' + (-70 * p).toFixed(1) + 'px) scale(' + (1 + .08 * p).toFixed(4) + ')'; }
+    else { var s = 1 + Math.pow(p, 3) * 30; ks.forEach(function (b) { b.style.transform = 'scale(' + s.toFixed(3) + ')'; }); var o = 1 - cl((p - .5) / .42); [].forEach.call(imk.children, function (c) { c.style.opacity = o; }); }
+    document.body.classList.toggle('cining', p > .02 && wrap.getBoundingClientRect().bottom > vh * .5);
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+  window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); draw();
+})();
+
 /* ── 子页头图动效：同一“弧形”语言下的六种变体（2026-12-02） ──
    bridge 关于 · layers 研修体系 · matrix 前沿Lab · network 导师 · ripple 社群 · launch 招生 */
 (function () {
