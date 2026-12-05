@@ -3243,3 +3243,45 @@ body.applyp { background:#fff; color:var(--ink); }
 .wsh .sh .lab::before { display:none; } .wsh .sh .lab { padding-left:0; }
 @media (max-width:1000px) { .dd-a, .dd-s, .dd-r { display:none; } }
 @media (prefers-reduced-motion: reduce) { .dd path { stroke-dashoffset:0; transition:none; } .rv.in .dd { animation:none; } }
+
+/* ════════ 夹板上的三页纸 ════════
+   理念：工作坊不是“最后交一张表”。夹板上是一叠课堂材料，三步各对应一页：案例拆解提纲、对照表、小组讨论记录。
+   点左边的步骤就翻到那一页；纸从夹子处向上掀起。后面的纸露出一点边，让人知道还有。 */
+.wcb { position:relative; } .wcb > .dd-r { z-index:6; }
+.wcb .wshp { display:grid; background:none; box-shadow:none; padding:0; border-radius:0; transform:none; cursor:pointer; perspective:1800px; } .wcb .wshp::before { z-index:5; top:-14px; }
+@media (min-width:1001px) { .js .wcb.rv.in { transform:rotate(-1.3deg); } .js .wcb .wshp.rv.in, .js .wshp { transform:none; } }
+.wpg { grid-area:1 / 1; position:relative; z-index:calc(4 - var(--k, 0)); background:#fff; border-radius:6px; padding:clamp(34px, 3.2vw, 50px) clamp(24px, 2.6vw, 42px) 24px; min-height:clamp(360px, 30vw, 430px); box-shadow:0 0 0 1px var(--line), 0 40px 60px -44px rgba(0,50,110,.5); transform-origin:50% 0; transform:translate(calc(var(--k, 0) * 9px), calc(var(--k, 0) * 9px)) rotate(calc(var(--k, 0) * .7deg)); transition:transform .75s cubic-bezier(.4,.1,.2,1), opacity .45s .15s; }
+.wpg:not(.on) > * { opacity:0; } .wpg > * { transition:opacity .3s .25s; }
+.wpg.past { transform:rotateX(-104deg); opacity:0; pointer-events:none; z-index:5; }
+.wpg h4 { font-size:15px; font-weight:600; letter-spacing:2px; color:var(--mid); padding-bottom:14px; margin-bottom:6px; border-bottom:2px solid var(--brand); }
+.wcq { list-style:none; counter-reset:q; } .wcq li { counter-increment:q; position:relative; padding:19px 0 19px 46px; border-bottom:1px dashed #9CC4DC; font-size:clamp(18px, 1.5vw, 21px); font-weight:600; color:var(--brand); line-height:1.5; }
+.wcq li::before { content:counter(q); position:absolute; left:4px; top:17px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-family:var(--en); font-size:15px; color:var(--mid); box-shadow:inset 0 0 0 1.5px var(--mid); }
+.wcr { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:18px 22px; padding-top:22px; }
+.wcr li { position:relative; padding:18px 20px; border-radius:14px; background:var(--wa, #EEF2F8); } .wcr li:first-child { background:linear-gradient(135deg, var(--brand), #0A6DB8); }
+.wcr b { display:block; font-size:clamp(18px, 1.5vw, 21px); color:var(--brand); } .wcr span { display:block; margin-top:4px; font-size:16px; font-weight:600; color:var(--mid); } .wcr li:first-child :is(b, span) { color:#fff; }
+.wcbn { display:flex; align-items:center; justify-content:flex-end; gap:14px; margin-top:26px; font-family:var(--en); font-size:15px; letter-spacing:1px; color:var(--brand); }
+.wcbn button { width:40px; height:40px; border-radius:50%; border:0; background:#fff; box-shadow:0 0 0 1px var(--line); color:var(--brand); cursor:pointer; display:grid; place-items:center; transition:background .25s, color .25s; } .wcbn button:hover { background:var(--brand); color:#fff; }
+.wcbn button .i { width:16px; height:16px; } .wcbn button[data-d="-1"] .i { transform:rotate(180deg); }
+.wsts li { cursor:pointer; border-radius:16px; padding:16px 18px; margin:0 -18px; transition:background .3s; } .wsts li:hover { background:rgba(0,120,190,.06); } .wsts li.on { background:#fff; box-shadow:0 0 0 1px var(--line), 0 24px 40px -30px rgba(0,50,110,.45); }
+.wsts li:last-child b { background:none; } .wsts li.on b { display:inline; background:linear-gradient(transparent 62%, rgba(0,160,215,.4) 62%); } .wsts li p { margin-top:6px; }
+.wsts li:not(.on) .dd-c path { stroke:#9CC4DC; }
+@media (max-width:1000px) { .wpg { min-height:0; overflow-x:auto; } .wcr { grid-template-columns:1fr; } .wsts li { margin:0; } }
+@media (prefers-reduced-motion: reduce) { .wpg { transition:none; } }
+
+/* 首页 Lab 轨道：六张卡片换成循环影像（与静图同一夜色底），进入视口才加载播放；省流量模式、减少动态时保持静图 */
+.lrm { position:relative; display:block; aspect-ratio:4/3; border-radius:var(--r); overflow:hidden; background:var(--night2); transition:box-shadow .5s var(--ease); }
+.lrm img { position:absolute !important; inset:0; width:100%; height:100% !important; aspect-ratio:auto !important; border-radius:0 !important; object-fit:cover; }
+.lrm video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s; } .lrm video.on { opacity:1; }
+.lrc:hover img { box-shadow:none !important; } .lrc:hover .lrm { box-shadow:0 0 0 2px var(--sky), 0 30px 60px -30px rgba(0,160,215,.7); }
+/* 手机：工作坊名字整行不拆；夹板只显示当前这一页，避免下方大片空白 */
+@media (max-width:760px) {
+  .wbh.big h1 { font-size:clamp(30px, 8.6vw, 40px); text-wrap:wrap; }
+  .wpg:not(.on) { display:none; } .wpg.on { transform:none; } .wcb .wshp::before { top:-12px; }
+}
+
+/* Lab 总览大图、其他前沿方向卡片：静图打底，视频就位后淡入 */
+.lsf .lsp { position:absolute; inset:0; opacity:0; transform:scale(1.08); transition:opacity .8s var(--ease), transform 1.6s var(--ease); } .lsf .lsp.on { opacity:1; transform:none; }
+.lsf .lsp img { opacity:1 !important; transform:none !important; transition:none; }
+.lsf .lsp video, .lxo > div video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s, transform 1.2s var(--ease); } .lsf .lsp video.on, .lxo > div video.on { opacity:1; }
+.lxo:hover > div video { transform:scale(1.07); }
+.lxo > div i { z-index:2; }

@@ -252,9 +252,10 @@ window.ileapAcc = function (btns, pans, key, hover) {
     e.preventDefault(); document.body.classList.add('leaving'); setTimeout(function () { location.href = a.href; }, 200);
   });
   addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
-  var its = [].slice.call(document.querySelectorAll('.lsi')), ims = [].slice.call(document.querySelectorAll('.lsf img')), cnt = document.querySelector('.lsc b');
+  var lsq = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  var its = [].slice.call(document.querySelectorAll('.lsi')), ims = [].slice.call(document.querySelectorAll('.lsf .lsp')), cnt = document.querySelector('.lsc b');
   its.forEach(function (it) {
-    function on() { var i = it.dataset.i; its.forEach(function (x) { x.classList.toggle('on', x === it); }); ims.forEach(function (m) { m.classList.toggle('on', m.dataset.i === i); }); if (cnt) cnt.textContent = ('0' + (+i + 1)).slice(-2); }
+    function on() { var i = it.dataset.i; its.forEach(function (x) { x.classList.toggle('on', x === it); }); ims.forEach(function (m) { var a = m.dataset.i === i, v = m.querySelector('video'); m.classList.toggle('on', a); if (!v) return; if (a && !lsq) { if (!v.src) { v.src = v.dataset.src || v.dataset.vsrc; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); } var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (v.src) v.pause(); }); if (cnt) cnt.textContent = ('0' + (+i + 1)).slice(-2); }
     it.addEventListener('mouseenter', on); it.addEventListener('focus', on);
   });
 })();

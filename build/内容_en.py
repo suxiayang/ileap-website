@@ -408,7 +408,7 @@ LAB_DETAIL["space"].update(
 
 WORKSHOP_DETAIL["ai"]["story"] = dict(
   hook=("Every demo looks great.", "Why does so little go live?"),
-  pain_h="This may<br>sound familiar",
+  pain_h="This may sound familiar",
   pains=["We have run several pilots. None has entered a real workflow.", "Every vendor demo looks great. We cannot tell whose advice to take.", "Everyone says we should invest. No one can say how much, or when it pays back."],
   turn=("The gap is rarely the model.", "It is data, process and people."),
   sheet_lab="In class", sheet_h="Put your own operations<br>on the table, one by one",
@@ -428,7 +428,7 @@ WORKSHOP_DETAIL["ai"]["story"].update(
   close_h="Bring this question with you.")
 
 def _st(k, **kw):
-    d = dict(pain_h="This may<br>sound familiar", how_lab="How it works", close_h="Bring this question with you.", sheet_note="Sample content for illustration; not a real company.", sheet_lab="", sheet_h="", sheet_p="")
+    d = dict(pain_h="This may sound familiar", how_lab="How it works", close_h="Bring this question with you.", sheet_note="Sample content for illustration; not a real company.", sheet_lab="", sheet_h="", sheet_p="")
     d.update(kw); WORKSHOP_DETAIL[k]["story"] = d
 _st("scene", hook=("The technology is advanced.", "Why doesn't it sell?"),
   pains=["Our specs beat the competition, yet customers say they have no use for it.", "The new product is built, but we cannot say who uses it, or when.", "Old use cases are crowded. Where the new ones are, everyone on the team says something different."],
@@ -460,3 +460,12 @@ _st("global", hook=("It sells well at home.", "Why doesn't it work abroad?"),
   turn=("Going global", "is more than shipping goods out."), lead="Business leaders and specialist firms with overseas experience take real cases apart: where to go, how, and how fast.",
   how_h="Three steps, landing on one market-selection sheet", sheet_cols=["Market", "Demand fit", "Entry mode", "Compliance & localization", "Group view"],
   sheet_rows=[("Southeast Asia", "High", "Local plant", "Medium", "Go first"), ("Middle East", "Medium", "Partner", "Medium", "Second"), ("Europe", "High", "Export", "Demanding", "Certify first"), ("Latin America", "Medium", "Export", "Medium", "Watch")])
+
+# 夹板上的三页：案例拆解提纲／对照表／小组讨论记录（均为示例）
+WORKSHOP_DETAIL["ai"]["story"].update(p1='Case walkthrough outline', p2='Operations sheet', p3='Group discussion notes', case=['Which business problem did the project start from?', 'Where did the data come from, and how long did preparation take?', 'Which departments took part, and who led?', 'After launch, how was the return measured?'], sheet_note='Sample materials for illustration; not a real company.')
+WORKSHOP_DETAIL["scene"]["story"].update(p1='Case walkthrough outline', p2='Scenario sheet', p3='Group discussion notes', case=['Who is the user in this scenario?', 'At what moment do they need it?', "Where do today's options fall short?", 'Which step of the experience did the new design change?'], sheet_note='Sample materials for illustration; not a real company.')
+WORKSHOP_DETAIL["product"]["story"].update(p1='Case walkthrough outline', p2='Product-definition sheet', p3='Group discussion notes', case=['How have user needs changed?', 'Which new technologies and materials are now usable?', 'How is the core value stated?', 'What are the steps from prototype to launch?'], sheet_note='Sample materials for illustration; not a real company.')
+WORKSHOP_DETAIL["marketing"]["story"].update(p1='Case walkthrough outline', p2='Customer-journey sheet', p3='Group discussion notes', case=["Where do this brand's users first hear of it?", 'Which channel has changed most in effect?', 'At which step of marketing is AI used?', 'How has the brand story been adjusted?'], sheet_note='Sample materials for illustration; not a real company.')
+WORKSHOP_DETAIL["strategy"]["story"].update(p1='Case walkthrough outline', p2='Scenario sheet', p3='Group discussion notes', case=['What are the key variables in this decision?', 'Who plays each party?', 'In which scenario is the plan most fragile?', 'Which signals would call for a change?'], sheet_note='Sample materials for illustration; not a real company.')
+WORKSHOP_DETAIL["transfer"]["story"].update(p1='Case walkthrough outline', p2='Partnership sheet', p3='Group discussion notes', case=['What stage is this result at in the lab?', 'What steps remain from sample to product?', 'What does each side put in?', 'How are IP and returns agreed?'], sheet_note='Sample materials for illustration; not a real company.')
+WORKSHOP_DETAIL["global"]["story"].update(p1='Case walkthrough outline', p2='Market-selection sheet', p3='Group discussion notes', case=['Why this market?', 'What was the entry mode?', 'How long did compliance and certification take?', 'How was the local team built?'], sheet_note='Sample materials for illustration; not a real company.')

@@ -454,6 +454,22 @@
   window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); draw();
 })();
 
+/* 工作坊页：夹板上的三页纸。点左边的步骤、点纸、或点翻页箭头，都会翻到对应的一页。 */
+(function () {
+  var b = document.querySelector('.wcb'); if (!b) return;
+  var ps = b.querySelectorAll('.wpg'), st = document.querySelectorAll('.wsts li'), no = b.querySelector('.wcbn b'), cur = 0;
+  function go(i) {
+    cur = (i + ps.length) % ps.length;
+    ps.forEach(function (p, j) { p.classList.toggle('on', j === cur); p.classList.toggle('past', j < cur); p.style.setProperty('--k', Math.max(0, j - cur)); });
+    st.forEach(function (s, j) { s.classList.toggle('on', j === cur); });
+    if (no) no.textContent = cur + 1;
+  }
+  st.forEach(function (s, j) { s.addEventListener('click', function () { go(j); }); s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(j); } }); });
+  b.querySelector('.wshp').addEventListener('click', function () { go(cur + 1); });
+  b.querySelectorAll('.wcbn button').forEach(function (x) { x.addEventListener('click', function () { go(cur + (+x.dataset.d)); }); });
+  go(0);
+})();
+
 /* ── 子页头图动效：同一“弧形”语言下的六种变体（2026-12-02） ──
    bridge 关于 · layers 研修体系 · matrix 前沿Lab · network 导师 · ripple 社群 · launch 招生 */
 (function () {
@@ -843,9 +859,10 @@ window.ileapAcc = function (btns, pans, key, hover) {
     e.preventDefault(); document.body.classList.add('leaving'); setTimeout(function () { location.href = a.href; }, 200);
   });
   addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
-  var its = [].slice.call(document.querySelectorAll('.lsi')), ims = [].slice.call(document.querySelectorAll('.lsf img')), cnt = document.querySelector('.lsc b');
+  var lsq = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  var its = [].slice.call(document.querySelectorAll('.lsi')), ims = [].slice.call(document.querySelectorAll('.lsf .lsp')), cnt = document.querySelector('.lsc b');
   its.forEach(function (it) {
-    function on() { var i = it.dataset.i; its.forEach(function (x) { x.classList.toggle('on', x === it); }); ims.forEach(function (m) { m.classList.toggle('on', m.dataset.i === i); }); if (cnt) cnt.textContent = ('0' + (+i + 1)).slice(-2); }
+    function on() { var i = it.dataset.i; its.forEach(function (x) { x.classList.toggle('on', x === it); }); ims.forEach(function (m) { var a = m.dataset.i === i, v = m.querySelector('video'); m.classList.toggle('on', a); if (!v) return; if (a && !lsq) { if (!v.src) { v.src = v.dataset.src || v.dataset.vsrc; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); } var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (v.src) v.pause(); }); if (cnt) cnt.textContent = ('0' + (+i + 1)).slice(-2); }
     it.addEventListener('mouseenter', on); it.addEventListener('focus', on);
   });
 })();

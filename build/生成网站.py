@@ -247,7 +247,7 @@ def sustech_block(sid="sustech", x=False):
 def home():
     iii_cards = "".join(f'''<a class="icard rv" style="--d:{k*120}ms" href="program.html#system"><span class="inum">0{k+1}</span>
 <b class="iw"><u>I</u>{en[1:]}</b><h3>{pw}<small>{sub}</small></h3><p>{d}</p><span class="more">{t("了解研修体系", "Explore the program")} {ico("arrow")}</span></a>''' for k, (en, zh, pw, sub, d) in enumerate(C.III))
-    lab_rail = "".join(f'''<a class="lrc" href="lab-{k}.html"><img src="assets/img/lab/{k}.jpg?v=4" alt="{n}" loading="lazy"><div><i>{j+1:02d}</i><b>{n}</b><span>{e}</span></div></a>''' for j, (k, n, e, d) in enumerate(C.LABS))
+    lab_rail = "".join(f'''<a class="lrc" href="lab-{k}.html"><span class="lrm"><img src="assets/img/lab/{k}.jpg?v=4" alt="{n}" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/lab-{k}-card.mp4"></video></span><div><i>{j+1:02d}</i><b>{n}</b><span>{e}</span></div></a>''' for j, (k, n, e, d) in enumerate(C.LABS))
     vals = "".join(f'<article class="rv" style="--d:{i*100}ms"><div class="vt"><i>{n}</i>{glyph(k)}</div><h3>{zh}</h3>{t(f"<em>{en}</em>", "")}<p>{d}</p></article>' for i, (n, zh, en, k, d) in enumerate(C.VALUES))
     marquee_people = [p for _, (_, ps) in C.PEOPLE.items() for p in ps]
     mq = "".join(f'<div class="mqp"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{n}</b><span>{tt}</span></div>' for n, full, f, tt in marquee_people)
@@ -483,9 +483,14 @@ def workshop_detail(i, k):
         rows = "".join("<tr>" + f"<th>{r[0]}</th>" + "".join(f"<td>{x}</td>" for x in r[1:4]) + f'<td class="v{" on" if j == 0 else ""}"><b>{r[4]}</b>{CIR if j == 0 else ""}</td></tr>' for j, r in enumerate(ST["sheet_rows"]))
         sheet = f'<section class="wsh"><div class="wrap wshg"><div class="wsht">{sh(ST["sheet_lab"], ST["sheet_h"])}<p class="rv" style="--d:150ms">{ST["sheet_p"]}</p></div><div class="wshp rv" style="--d:200ms"><table><thead><tr>{"".join(f"<th>{c}</th>" for c in ST["sheet_cols"])}</tr></thead><tbody>{rows}</tbody></table><p class="wshn">{ST["sheet_note"]}</p></div></div></section>'
         lead = ST["lead"]
-        steps = "".join(f'<li class="rv" style="--d:{j*150}ms"><em>{j+1}{DC}</em><div><b>{a}</b><p>{b}</p></div></li>' for j, (a, b) in enumerate(D["how"]))
-        howsec = f'<section class="wsh" id="how"><div class="wrap">{sh(ST["how_lab"], ST["how_h"])}<div class="wshg"><ol class="wsts">{steps}</ol><div class="wshp rv" style="--d:200ms">{DR}<table><thead><tr>{"".join(f"<th>{c}</th>" for c in ST["sheet_cols"])}</tr></thead><tbody>{rows}</tbody></table><p class="wshn">{ST["sheet_note"]}</p></div></div></div></section>'
-        close = f'<section class="wbc"><div class="wrap"><p class="wbk rv">{ST["hook"][0]}{ST["hook"][1]}</p><h2 class="rv" style="--d:120ms"><span>{ST["close_h"]}{DU}</span></h2><a class="btn lg rv" style="--d:240ms" href="admissions.html">{t("2027 年入学", "Apply for 2027 entry")} {ico("arrow")}</a></div></section>'
+        steps = "".join(f'<li class="rv{" on" if j == 0 else ""}" style="--d:{j*150}ms" data-i="{j}" tabindex="0" role="button"><em>{j+1}{DC}</em><div><b>{a}</b><p>{b}</p></div></li>' for j, (a, b) in enumerate(D["how"]))
+        note = f'<p class="wshn">{ST["sheet_note"]}</p>'
+        pg1 = f'<div class="wpg on" data-i="0"><h4>{ST["p1"]}</h4><ol class="wcq">{"".join(f"<li>{q}</li>" for q in ST["case"])}</ol>{note}</div>'
+        pg2 = f'<div class="wpg" data-i="1"><h4>{ST["p2"]}</h4><table><thead><tr>{"".join(f"<th>{c}</th>" for c in ST["sheet_cols"])}</tr></thead><tbody>{rows}</tbody></table>{note}</div>'
+        pg3 = f'<div class="wpg" data-i="2"><h4>{ST["p3"]}</h4><ol class="wcr">{"".join(f"<li><b>{r[0]}</b><span>{r[4]}</span></li>" for r in ST["sheet_rows"])}</ol>{note}</div>'
+        nav = f'<div class="wcbn"><button type="button" data-d="-1" aria-label="{t("上一页", "Previous page")}">{ico("arrow")}</button><span><b>1</b> / 3</span><button type="button" data-d="1" aria-label="{t("下一页", "Next page")}">{ico("arrow")}</button></div>'
+        howsec = f'<section class="wsh" id="how"><div class="wrap">{sh(ST["how_lab"], t("工作坊怎样进行", "How the workshop runs"))}<div class="wshg"><ol class="wsts">{steps}</ol><div class="wcb rv" style="--d:200ms">{DR}<div class="wshp">{pg1}{pg2}{pg3}</div>{nav}</div></div></div></section>'
+        close = f'<section class="wbc"><div class="wrap"><p class="wbk rv">{ST["hook"][0]}{" " if L != "zh" else ""}{ST["hook"][1]}</p><h2 class="rv" style="--d:120ms"><span>{ST["close_h"]}{DU}</span></h2><a class="btn lg rv" style="--d:240ms" href="admissions.html">{t("2027 年入学", "Apply for 2027 entry")} {ico("arrow")}</a></div></section>'
     body = f"""<section class="wbh{hcls}"><div class="wrap wbhg">
 <div class="wbht"><div class="lab rv">{t("实战工作坊", "Workshops")} · {code} / W{N:02d}</div>{kick}<h1 class="rv" style="--d:160ms">{h1}</h1><p class="rv" style="--d:260ms">{lead}</p>
 <div class="wkcta rv" style="--d:320ms"><a class="btn" href="admissions.html">{t("2027 年入学", "Apply for 2027 entry")} {ico("arrow")}</a><a class="lnk" href="#how">{t("工作坊怎样进行", "How it works")}</a></div></div>
@@ -503,7 +508,7 @@ def workshops():
 def lab():
     N = len(C.LABS)
     items = "".join(f'''<a class="lsi{" on" if i == 0 else ""}" data-i="{i}" href="lab-{k}.html"><span class="lsn">{i+1:02d}</span><img class="lsth" src="assets/img/lab/{k}.jpg?v=4" alt="" loading="lazy"><span class="lst"><b>{n}</b><em>{e}</em><small>{d}</small></span>{ico("arrow")}</a>''' for i, (k, n, e, d) in enumerate(C.LABS))
-    imgs = "".join(f'<img class="{"on" if i == 0 else ""}" data-i="{i}" src="assets/img/lab/{k}.jpg?v=4" alt="{n}" loading="lazy">' for i, (k, n, e, d) in enumerate(C.LABS))
+    imgs = "".join(f'<span class="lsp{" on" if i == 0 else ""}" data-i="{i}"><img src="assets/img/lab/{k}.jpg?v=4" alt="{n}" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" {"data-src" if i == 0 else "data-vsrc"}="assets/video/lab-{k}-card.mp4"></video></span>' for i, (k, n, e, d) in enumerate(C.LABS))
     steps = "".join(f'<li class="rv" style="--d:{i*160}ms"><span class="fn"><i></i>0{i+1}</span><b>{tt}</b><p>{d}</p></li>' for i, (tt, d) in enumerate(C.LAB_STEPS))
     body = phero(t("Frontier Lab · 前沿 Lab 研学", "Frontier Lab"), t("顶尖科学家领衔，<br>深入前沿科技与产业一线", "Led by top scientists,<br>into frontier labs and industry"), t("前沿 Lab 与产业链研学（简称 Lab 研学）：深入科研源头与产业一线，聚焦真实商业化问题。", "Frontier Lab & industry-chain study (Frontier Lab for short): going to the source of research and the front line of industry to focus on real commercialization questions."), "lab/robot.jpg?v=4", "matrix") + f"""
 <section class="light wkhow"><div class="wrap">{sh(t("Method · 研学方式", "Method"), t("从科研源头，<br>沿产业链走到商业判断", "From the lab, along the chain,<br>to a business judgment"))}<div class="wkflow"><div class="fline"><i></i></div><ol>{steps}</ol></div></div></section>
@@ -524,7 +529,7 @@ def lab_detail(i, k, n, e, d):
     tabs = "".join(f'<button class="lxt{" on" if j == 0 else ""}" data-i="{j}" role="tab" aria-selected="{"true" if j == 0 else "false"}"><span>0{j+1}</span>{a}</button>' for j, (a, q) in enumerate(D["fit"]))
     qs = "".join(f'<div class="lxq" data-i="{j}"{"" if j == 0 else " hidden"} role="tabpanel"><em>{t("如果你是", "If you lead")} {a}</em><p>{q}</p></div>' for j, (a, q) in enumerate(D["fit"]))
     ask = "".join(f'<li><em>Q{j+1}</em><span class="tq">{q}</span></li>' for j, q in enumerate(D["ask"]))
-    others = "".join(f'<a href="lab-{k2}.html" class="lxo"><div><img src="assets/img/lab/{k2}.jpg?v=4" alt="" loading="lazy"><i>{j+1:02d}</i></div><b>{n2}</b><span>{e2}</span></a>' for j, (k2, n2, e2, d2) in enumerate(C.LABS) if k2 != k)
+    others = "".join(f'<a href="lab-{k2}.html" class="lxo"><div><img src="assets/img/lab/{k2}.jpg?v=4" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/lab-{k2}-card.mp4"></video><i>{j+1:02d}</i></div><b>{n2}</b><span>{e2}</span></a>' for j, (k2, n2, e2, d2) in enumerate(C.LABS) if k2 != k)
     import math
     def _wave(j):
         c, f = [150, 300, 450][j % 3], [0.16, 0.105, 0.21][j % 3]
