@@ -78,7 +78,7 @@
       if (h1 && cta) {
         var hr = hero.getBoundingClientRect(), top = h1.getBoundingClientRect().bottom - hr.top, bot = cta.getBoundingClientRect().top - hr.top, gap = Math.max(160, bot - top);
         var low = top + gap * .74, spread = gap * .5, ry0 = Math.max(60, (bot - 8 - low) / .22), dr = ry0 * .018;
-        hz = { low: low, ry0: ry0, dr: dr, dc: dr - spread / (K || 1) }; hero.style.setProperty('--ya', Math.round(vmode ? top + gap * .52 : low - spread * .4) + 'px');
+        hz = { low: low, ry0: ry0, dr: dr, dc: dr - spread / (K || 1) }; hero.style.setProperty('--ya', Math.round(vmode ? top + gap * .36 : low - spread * .4) + 'px');
       }
       for (var k = 0; k < K; k++) {
         var a = hz ? { rx: W * (0.8 + k * 0.012), ry: hz.ry0 + k * hz.dr, cx: W * .5, cy: hz.low + hz.ry0 + k * hz.dc }

@@ -3499,3 +3499,16 @@ section.dark.lrs > * { position:relative; }
 @media (min-width:760px) {
   .hero .hvh { transform:scale(1.26) translate(6%, 8%); transform-origin:50% 50%; -webkit-mask:linear-gradient(180deg, transparent 0, #000 22%); mask:linear-gradient(180deg, transparent 0, #000 22%); }
 }
+/* 手机头图：标题组不再贴顶。上方留白与“标题—按钮”之间的空间等分，标题落到地平线上方 */
+@media (max-width:759px) {
+  .hero .hin .eyebrow { margin-top:auto; }
+  .hero .hin .hcta { margin-top:auto; }
+  .hero .hin { top:calc(env(safe-area-inset-top, 0px) + 78px); }
+}
+/* 上方留白 : 标题与按钮之间 = 1 : 2，地平线有足够空间 */
+.hsp { display:none; }
+@media (max-width:759px) {
+  .hero .hin .eyebrow, .hero .hin .hcta { margin-top:0; }
+  .hero .hin::before { content:""; flex:1 1 0; }
+  .hero .hin .hsp { display:block; flex:2 1 0; }
+}

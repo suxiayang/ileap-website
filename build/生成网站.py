@@ -286,7 +286,7 @@ def home():
 <div class="eyebrow rv" style="--d:100ms"><i></i><span>{S["name"]}</span><span class="eo">{S["org"]}</span></div>
 <h1 class="rv" style="--d:250ms">{t('<span>面向科技变革时代的</span><span class="gr">企业家创新<br class="mbr">领导力培养</span>', '<span>Innovation leadership</span><span class="gr">for an era of change</span>')}</h1>
 {t("", '<p class="hz rv" style="--d:420ms">For entrepreneurs leading their companies through technological change</p>')}
-<div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>2027</b>{t("年入学 · 申请开启", "entry · Applications open")}<span>{ico("arrow")}</span></a></div></div>
+<div class="hsp" aria-hidden="true"></div><div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>2027</b>{t("年入学 · 申请开启", "entry · Applications open")}<span>{ico("arrow")}</span></a></div></div>
 <div class="wrap hfoot"><span><u>I</u>nsight</span><span><u>I</u>nnovation</span><span><u>I</u>mplementation</span><img class="hco" src="assets/img/brand/sustech_eic_white_trim.png" alt="{S["org"]}"><span class="sc">{t("向下探索", "Scroll")}<i></i></span></div></section>
 
 <section class="dark mfs"><video class="mfv" muted loop playsinline preload="none" poster="assets/video/reel.jpg" data-src="assets/video/reel.mp4" aria-hidden="true"></video><div class="wrap"><div class="lab rv">{t("Manifesto · 我们相信", "Manifesto")}</div><h2 class="mfh rv">{C.MANIFESTO_H}</h2><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div></div></section>
