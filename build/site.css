@@ -3468,3 +3468,34 @@ body::after { content:""; position:fixed; inset:0; z-index:59; pointer-events:no
   .ncta { white-space:nowrap; }
 }
 @media (max-width:380px) { .ncta { padding:6px 11px; font-size:12.5px; } }
+
+/* ════════ 首页前沿 Lab 区块：底色沉到和六张 Lab 卡片同一片“深空” ════════
+   理念：卡片不是贴在蓝底上的六块黑板，而是同一片深空里的六扇窗——底色、星尘、光晕都从卡片里延伸出来。 */
+section.dark.lrs { position:relative; background:radial-gradient(55% 45% at 82% 0%, rgba(0,114,177,.26), transparent 70%), radial-gradient(45% 40% at 6% 100%, rgba(0,70,135,.3), transparent 70%), linear-gradient(180deg, #051A3A 0%, #03112A 38%, #020A1C 100%); overflow:hidden; }
+section.dark.lrs::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(205,238,252,.5) .7px, transparent 1.1px), radial-gradient(rgba(127,203,235,.35) .6px, transparent 1px); background-size:140px 140px, 90px 90px; background-position:0 0, 45px 60px; -webkit-mask:linear-gradient(180deg, transparent, #000 35%, #000 80%, transparent); mask:linear-gradient(180deg, transparent, #000 35%, #000 80%, transparent); opacity:.55; }
+section.dark.lrs > * { position:relative; }
+.lrs h2 { max-width:none; }
+.lrs .lrm { box-shadow:0 0 0 1px rgba(127,203,235,.16), 0 30px 60px -30px rgba(0,0,0,.8), 0 0 80px -30px rgba(0,160,215,.35); }
+.lrs .lrc:hover .lrm { box-shadow:0 0 0 1px rgba(127,203,235,.4), 0 30px 60px -30px rgba(0,0,0,.8), 0 0 90px -20px rgba(0,160,215,.55); }
+@media (min-width:761px) { .zh .lrs h2 { white-space:nowrap; } }
+
+/* ════════ 首页头图视频：视频画光弧，画布只做可交互的星尘 ════════
+   电脑：横版视频，弧线在右下，左侧留白放标题；手机：竖版“轨道黎明”，弧顶落在标题与按钮之间。 */
+.hero .hvd { position:absolute; z-index:1; pointer-events:none; opacity:0; transition:opacity 1.6s ease; }
+.hero .hvd.on { opacity:1; }
+.hero .hvh { inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 50%; transform:scale(1.1) translate(5%, 9%); transform-origin:100% 50%; }
+.hero .hvv { display:none; }
+.hero.hvid #leap { z-index:2; }
+.hero.hvid::before { opacity:.55; }
+@media (max-width:759px) {
+  .hero .hvh { display:none; }
+  .hero .hvv { display:block; left:0; width:100%; height:100%; top:calc(var(--ya, 55%) - 54.5%); object-fit:cover; mix-blend-mode:screen; }
+  .hero.hvid::before { opacity:.7; }
+}
+@media (prefers-reduced-motion: reduce) { .hero .hvd { opacity:1; } }
+/* 海报帧先顶上：省流量模式不加载视频时，仍能看到静态的光弧 */
+.hero .hvd { opacity:1; }
+/* 横版视频：放大量要大于位移量，四边都不露底；上缘再渐隐进背景 */
+@media (min-width:760px) {
+  .hero .hvh { transform:scale(1.26) translate(6%, 8%); transform-origin:50% 50%; -webkit-mask:linear-gradient(180deg, transparent 0, #000 22%); mask:linear-gradient(180deg, transparent 0, #000 22%); }
+}

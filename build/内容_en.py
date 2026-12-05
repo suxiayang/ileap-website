@@ -23,7 +23,7 @@ MANIFESTO = ["As technology cycles and industry landscapes are rewritten ever fa
 VALUES = [
     ("01", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
     ("02", "Critical Thinking", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
-    ("03", "Co-creation", "跨界共创", "net", "Scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
+    ("03", "Openness", "开放跨界", "net", "Stepping beyond the limits of one industry's experience: scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
     ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
 ]
 

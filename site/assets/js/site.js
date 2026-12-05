@@ -63,7 +63,7 @@
   /* ── 首页头图：飞跃弧线升级版——地平线光弧、周期掠过的“飞跃”光点、景深、指针视差、滚动抬升 ── */
   function leapHero(cv, opt) {
     if (!cv || !cv.getContext) return; opt = opt || { d: 1, l: 1, cx: .6, top: 1 };
-    var ctx = cv.getContext('2d'), hero = cv.parentElement, W, H, arcs = [], dust = [], bok = [], K = 0;
+    var TR = null, vmode = cv.parentElement.classList.contains('hvid'), ctx = cv.getContext('2d'), hero = cv.parentElement, W, H, arcs = [], dust = [], bok = [], K = 0;
     var mx = 0, my = 0, on = false, down = false, tx = 0, ty = 0, sx = 0, sy = 0, sc = 0, lastS = -1, run = true, t0 = null, mob = false;
     var comet = { t: -1, next: 350 };
     var C1 = [0, 70, 135], C2 = [0, 160, 215], C3 = [205, 238, 252];
@@ -71,14 +71,14 @@
     function size() {
       var dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      mob = W < 760; K = Math.round((mob ? 20 : 38) * opt.d); var per = mob ? 9 : 15; arcs = [];
+      mob = W < 760; K = vmode ? 0 : Math.round((mob ? 20 : 38) * opt.d); var per = mob ? 9 : 15; arcs = [];
       /* 手机首页：弧线在上、文字在下。按文字块的位置算弧线，弧脚正好落在文字上方，不压字 */
       /* 手机首页：弧线是标题与按钮之间的一道“地平线”——标题在弧上升起，按钮落在弧下。按 h1 与按钮的实际位置算 */
       var up = mob && opt.top, h1 = up && hero.querySelector('h1'), cta = up && hero.querySelector('.hcta'), hz = null;
       if (h1 && cta) {
         var hr = hero.getBoundingClientRect(), top = h1.getBoundingClientRect().bottom - hr.top, bot = cta.getBoundingClientRect().top - hr.top, gap = Math.max(160, bot - top);
         var low = top + gap * .74, spread = gap * .5, ry0 = Math.max(60, (bot - 8 - low) / .22), dr = ry0 * .018;
-        hz = { low: low, ry0: ry0, dr: dr, dc: dr - spread / K }; hero.style.setProperty('--ya', Math.round(low - spread * .4) + 'px');
+        hz = { low: low, ry0: ry0, dr: dr, dc: dr - spread / (K || 1) }; hero.style.setProperty('--ya', Math.round(vmode ? top + gap * .52 : low - spread * .4) + 'px');
       }
       for (var k = 0; k < K; k++) {
         var a = hz ? { rx: W * (0.8 + k * 0.012), ry: hz.ry0 + k * hz.dr, cx: W * .5, cy: hz.low + hz.ry0 + k * hz.dc }
@@ -87,8 +87,9 @@
         for (var j = 0; j < per; j++) a.p.push({ t: Math.random(), v: 0.0006 + Math.random() * 0.0016, s: 0.6 + Math.random() * 1.5 });
         arcs.push(a);
       }
-      dust = []; for (var d = 0; d < (mob ? 22 : 54); d++) dust.push({ x: Math.random(), y: Math.random() * .72, ph: Math.random() * 6.28, z: .3 + Math.random() * .7 });
-      bok = []; for (var b = 0; b < (mob ? 4 : 9); b++) bok.push({ a: K - 1 - (Math.random() * 10 | 0), t: Math.random(), v: 0.0003 + Math.random() * 0.0005, r: 5 + Math.random() * 9 });
+      var th = hero.querySelector('h1'), hb = hero.getBoundingClientRect(); TR = th ? (function (r) { return { l: r.left - hb.left - 30, r: r.right - hb.left + 30, t: r.top - hb.top - 30, b: r.bottom - hb.top + 30 }; })(th.getBoundingClientRect()) : null;
+      dust = []; for (var d = 0; d < (vmode ? (mob ? 34 : 72) : (mob ? 22 : 54)); d++) dust.push({ x: Math.random(), y: Math.random() * (vmode ? 1 : .72), ph: Math.random() * 6.28, z: .3 + Math.random() * .7, ox: 0, oy: 0, vx: 0, vy: 0 });
+      bok = []; for (var b = 0; b < (vmode ? 0 : (mob ? 4 : 9)); b++) bok.push({ a: K - 1 - (Math.random() * 10 | 0), t: Math.random(), v: 0.0003 + Math.random() * 0.0005, r: 5 + Math.random() * 9 });
     }
     function pt(a, t, tm) {
       var ang = Math.PI * (1.08 + t * 0.84), par = 1 + a.k * 0.09;
@@ -119,8 +120,22 @@
       }
       ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
-      for (var d = 0; d < dust.length; d++) { var D = dust[d], al = .05 * (.5 + .5 * Math.sin(tm * .0011 + D.ph)) * D.z; ctx.fillStyle = 'rgba(205,238,252,' + al.toFixed(3) + ')'; ctx.fillRect(D.x * W + sx * 14 * D.z, D.y * H + sy * 10 * D.z - sc * H * .08, 1.3, 1.3); }
-      limb(tm, R);
+      if (vmode) {
+        if (on) { var gl = ctx.createRadialGradient(mx, my, 0, mx, my, down ? 220 : 150); gl.addColorStop(0, 'rgba(0,160,215,' + (down ? .16 : .09) + ')'); gl.addColorStop(1, 'rgba(0,160,215,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(mx, my, down ? 220 : 150, 0, 6.283); ctx.fill(); }
+        for (var d = 0; d < dust.length; d++) {
+          var D = dust[d]; if (!reduce) { D.y -= .00004 * (.4 + D.z); if (D.y < -.02) { D.y = 1.02; D.x = Math.random(); } }
+          var px = D.x * W + sx * 18 * D.z, py = D.y * H + sy * 12 * D.z - sc * H * .1;
+          if (on) { var ddx = px + D.ox - mx, ddy = py + D.oy - my, dd = Math.sqrt(ddx * ddx + ddy * ddy) || 1, rr = down ? 200 : 130; if (dd < rr) { var f = (1 - dd / rr) * (down ? 3.2 : 1.6); D.vx += ddx / dd * f; D.vy += ddy / dd * f; } }
+          D.vx = (D.vx - D.ox * .04) * .9; D.vy = (D.vy - D.oy * .04) * .9; D.ox += D.vx; D.oy += D.vy;
+          var tw = .5 + .5 * Math.sin(tm * .0013 + D.ph), sp = Math.min(1, Math.sqrt(D.vx * D.vx + D.vy * D.vy) / 3);
+          var yy = py + D.oy, fy = Math.min(1, Math.max(0, (yy - 100) / (H * .22))), ft = TR && px > TR.l && px < TR.r && yy > TR.t && yy < TR.b ? .3 : 1;
+          ctx.fillStyle = 'rgba(205,238,252,' + (((.08 + .22 * tw) * D.z) * fy * ft + sp * .45).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(px + D.ox, py + D.oy, (.6 + D.z * .9) * (1 + sp * .8), 0, 6.283); ctx.fill();
+        }
+      } else {
+        for (var d = 0; d < dust.length; d++) { var D = dust[d], al = .05 * (.5 + .5 * Math.sin(tm * .0011 + D.ph)) * D.z; ctx.fillStyle = 'rgba(205,238,252,' + al.toFixed(3) + ')'; ctx.fillRect(D.x * W + sx * 14 * D.z, D.y * H + sy * 10 * D.z - sc * H * .08, 1.3, 1.3); }
+        limb(tm, R);
+      }
       var ce = -9;
       if (!reduce) {
         if (comet.t < 0 && el > comet.next) comet.t = 0;
@@ -138,7 +153,7 @@
         }
       }
       for (var b = 0; b < bok.length; b++) { var B = bok[b]; if (!reduce) { B.t += B.v; if (B.t > 1) B.t -= 1; } if (B.t > R) continue; var qb = pt(arcs[B.a], B.t, tm), gb = ctx.createRadialGradient(qb[0], qb[1], 0, qb[0], qb[1], B.r); gb.addColorStop(0, 'rgba(127,203,235,' + (.02 * Math.sin(B.t * Math.PI)).toFixed(3) + ')'); gb.addColorStop(1, 'rgba(127,203,235,0)'); ctx.fillStyle = gb; ctx.beginPath(); ctx.arc(qb[0], qb[1], B.r, 0, 6.283); ctx.fill(); }
-      if (ce > -1) {
+      if (ce > -1 && K) {
         var h = pt(arcs[Math.min(5, K - 1)], ce, tm), fade = Math.sin(Math.min(1, ce * 6) * 1.5708) * Math.sin(Math.min(1, (1 - ce) * 5) * 1.5708);
         var gh = ctx.createRadialGradient(h[0], h[1], 0, h[0], h[1], 26); gh.addColorStop(0, 'rgba(205,238,252,' + (.34 * fade).toFixed(3) + ')'); gh.addColorStop(1, 'rgba(0,160,215,0)');
         ctx.fillStyle = gh; ctx.beginPath(); ctx.arc(h[0], h[1], 26, 0, 6.283); ctx.fill();

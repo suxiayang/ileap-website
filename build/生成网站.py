@@ -92,7 +92,7 @@ def mega(h):
     if h not in M: return ''
     def mi(k, u, x, d, tag=None): return f'<a class="mi" href="{u}" style="--k:{k}"><i>{tag or f"{k+1:02d}"}</i><span><b>{x}</b><em>{d}</em></span></a>'
     if h == "about.html":
-        ds = [t("立足南科大，扎根湾区产业", "Rooted at SUSTech, grounded in Bay Area industry"), C.SITE["mission"] if L == "zh" else "Innovation leadership for an era of technological change", "、".join(v[1] for v in C.VALUES) if L == "zh" else "The beliefs that shape how we teach",
+        ds = [t("立足南科大，扎根湾区产业", "Rooted at SUSTech, grounded in Bay Area industry"), C.SITE["mission"] if L == "zh" else "Innovation leadership for an era of technological change", "、".join(v[1] for v in C.VALUES) if L == "zh" else "The beliefs that shape how we learn together",
               t("洞察、创新、行动，汇成一次 LEAP", "Insight, innovation, implementation: one LEAP"), t("科研、产业与创新教育的交汇处", "Where research, industry and education meet"),
               t("从国际视野到扎根湾区", "From a global view to roots in the Bay Area")]
         ak = ["host", "mission", "values", "name", "position", "history"]
@@ -281,12 +281,12 @@ def home():
     marquee_people = [p for _, (_, ps) in C.PEOPLE.items() for p in ps]
     mq = "".join(f'<div class="mqp"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{n}</b><span>{tt}</span></div>' for n, full, f, tt in marquee_people)
     body = f'''
-<section class="hero" id="top"><canvas id="leap" aria-hidden="true"></canvas>
+<section class="hero hvid" id="top"><video class="hvd hvh" muted loop playsinline preload="none" poster="assets/video/hero-h.jpg" data-src="assets/video/hero-h.mp4?v=1" aria-hidden="true"></video><video class="hvd hvv" muted loop playsinline preload="none" poster="assets/video/hero-v.jpg" data-src="assets/video/hero-v.mp4?v=1" aria-hidden="true"></video><canvas id="leap" aria-hidden="true"></canvas>
 <div class="wrap hin">
 <div class="eyebrow rv" style="--d:100ms"><i></i><span>{S["name"]}</span><span class="eo">{S["org"]}</span></div>
 <h1 class="rv" style="--d:250ms">{t('<span>面向科技变革时代的</span><span class="gr">企业家创新<br class="mbr">领导力培养</span>', '<span>Innovation leadership</span><span class="gr">for an era of change</span>')}</h1>
 {t("", '<p class="hz rv" style="--d:420ms">For entrepreneurs leading their companies through technological change</p>')}
-<div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>2027</b>{t("年入学 · 申请开启", "entry · Applications open")}<span>{ico("arrow")}</span></a><a class="lnk" href="about.html">{t("认识 iLEAP", "Discover iLEAP")}</a></div></div>
+<div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>2027</b>{t("年入学 · 申请开启", "entry · Applications open")}<span>{ico("arrow")}</span></a></div></div>
 <div class="wrap hfoot"><span><u>I</u>nsight</span><span><u>I</u>nnovation</span><span><u>I</u>mplementation</span><img class="hco" src="assets/img/brand/sustech_eic_white_trim.png" alt="{S["org"]}"><span class="sc">{t("向下探索", "Scroll")}<i></i></span></div></section>
 
 <section class="dark mfs"><video class="mfv" muted loop playsinline preload="none" poster="assets/video/reel.jpg" data-src="assets/video/reel.mp4" aria-hidden="true"></video><div class="wrap"><div class="lab rv">{t("Manifesto · 我们相信", "Manifesto")}</div><h2 class="mfh rv">{C.MANIFESTO_H}</h2><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div></div></section>
@@ -296,11 +296,11 @@ def home():
 
 {sustech_block(x=True)}
 
-<section class="dark lrs"><div class="wrap">{sh(t("Frontier Lab · 前沿 Lab 研学", "Frontier Lab"), t("顶尖科学家与产业专家带领，<br>深入前沿领域", "Led by top scientists and industry experts,<br>into frontier fields"), t("研学方向结合南科大优势学科、湾区产业与学员企业需求设置。", "Directions are set according to SUSTech&rsquo;s research strengths, Bay Area industry and participants&rsquo; needs."), True)}</div>
+<section class="dark lrs"><div class="wrap">{sh(t("Frontier Lab · 前沿 Lab 研学", "Frontier Lab"), t("领军科学家<br class=\"mbr\">与产业专家带领，<br>深入前沿领域", "Led by leading scientists and industry experts,<br>into frontier fields"), t("研学方向结合南科大优势学科、湾区产业与学员企业需求设置。", "Directions are set according to SUSTech&rsquo;s research strengths, Bay Area industry and participants&rsquo; needs."), True)}</div>
 <div class="rail" data-rail><div class="rtrack">{lab_rail}</div></div>
 <div class="wrap rctl"><button class="rb" data-dir="-1" aria-label="{t("上一个", "Previous")}">{ico("arrow")}</button><button class="rb" data-dir="1" aria-label="{t("下一个", "Next")}">{ico("arrow")}</button><a class="lnk" href="lab.html">{t("全部研学方向", "All Lab directions")}</a></div></section>
 
-<section class="light"><div class="wrap">{sh(t("Our Values · 价值观", "Our Values"), t("我们的信念，<br>决定如何培养企业家", "The beliefs that shape<br>how we develop entrepreneurs"))}<div class="vg">{vals}</div></div></section>
+<section class="light"><div class="wrap">{sh(t("Our Values · 价值观", "Our Values"), t("这些信念，<br>塑造我们一起学习的方式", "The beliefs that shape<br>how we learn together"))}<div class="vg">{vals}</div></div></section>
 
 <section class="dark mqs"><div class="wrap">{sh(t("Mentors · 导师与专家网络", "Mentors"), t("与院士科学家、领军企业家<br>和战略学者同行", "Learn alongside academicians,<br>business leaders and strategists"), t("科学家、战略学者与实战企业家深度协同，按研修主题与小组课题动态匹配。", "Scientists, strategists and seasoned entrepreneurs work together, matched to each module and each group's project."), True)}</div>
 <div class="mq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div>
@@ -544,7 +544,7 @@ def lab():
     items = "".join(f'''<a class="lsi{" on" if i == 0 else ""}" data-i="{i}" href="lab-{k}.html"><span class="lsn">{i+1:02d}</span><img class="lsth" src="assets/img/lab/{k}.jpg?v=5" alt="" loading="lazy"><span class="lst"><b>{n}</b><em>{e}</em><small>{d}</small></span>{ico("arrow")}</a>''' for i, (k, n, e, d) in enumerate(C.LABS))
     imgs = "".join(f'<span class="lsp{" on" if i == 0 else ""}" data-i="{i}"><img src="assets/img/lab/{k}.jpg?v=5" alt="{n}" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" {"data-src" if i == 0 else "data-vsrc"}="assets/video/lab-{k}-card.mp4?v=5"></video></span>' for i, (k, n, e, d) in enumerate(C.LABS))
     steps = "".join(f'<li class="rv" style="--d:{i*160}ms"><span class="fn"><i></i>0{i+1}</span><b>{tt}</b><p>{d}</p></li>' for i, (tt, d) in enumerate(C.LAB_STEPS))
-    body = phero(t("Frontier Lab · 前沿 Lab 研学", "Frontier Lab"), t("顶尖科学家与产业专家带领，<br>深入前沿领域", "Led by top scientists and industry experts,<br>into frontier fields"), t("前沿 Lab 是以一个前沿领域为单元的研学模块。科学家与产业专家共同带领，从技术原理一路看到产业链和企业现场，形成对这个领域的理解力与判断力。", "Each Frontier Lab is a study unit built around one frontier field. Scientists and industry experts lead it together, from the underlying technology through the industry chain to the companies themselves, building understanding of the field and judgment about it."), "lab/robot.jpg?v=5", "matrix") + f"""
+    body = phero(t("Frontier Lab · 前沿 Lab 研学", "Frontier Lab"), t("领军科学家与产业专家带领，<br>深入前沿领域", "Led by leading scientists and industry experts,<br>into frontier fields"), t("前沿 Lab 是以一个前沿领域为单元的研学模块。科学家与产业专家共同带领，从技术原理一路看到产业链和企业现场，形成对这个领域的理解力与判断力。", "Each Frontier Lab is a study unit built around one frontier field. Scientists and industry experts lead it together, from the underlying technology through the industry chain to the companies themselves, building understanding of the field and judgment about it."), "lab/robot.jpg?v=5", "matrix") + f"""
 <section class="light wkhow"><div class="wrap">{sh(t("Method · 研学方式", "Method"), t("从科研源头，<br>沿产业链走到商业判断", "From the lab, along the chain,<br>to a business judgment"))}<div class="wkflow"><div class="fline"><i></i></div><ol>{steps}</ol></div></div></section>
 <section class="lsx" id="directions"><div class="wrap">{sh(t("Directions · 研学方向", "Directions"), t("前沿方向", "Frontier directions"), t("研学方向结合南科大优势学科、湾区产业与学员企业需求设置，以正式发布为准。选择一个方向，看它与你的企业有什么关系。", "Directions are set according to SUSTech&rsquo;s research strengths, Bay Area industry and participants&rsquo; needs; the official announcement prevails. Choose one to see what it means for your business."), True)}
 <div class="lsg"><div class="lsl">{items}</div><div class="lsv" aria-hidden="true"><div class="lsf">{imgs}<i class="lxscan"></i></div><span class="hud a"></span><span class="hud b"></span><span class="hud c"></span><span class="hud d"></span><div class="lsc"><b>01</b> / {N:02d}</div></div></div></div></section>"""
