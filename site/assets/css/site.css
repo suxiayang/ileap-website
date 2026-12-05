@@ -3285,3 +3285,186 @@ body.applyp { background:#fff; color:var(--ink); }
 .lsf .lsp video, .lxo > div video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s, transform 1.2s var(--ease); } .lsf .lsp video.on, .lxo > div video.on { opacity:1; }
 .lxo:hover > div video { transform:scale(1.07); }
 .lxo > div i { z-index:2; }
+
+/* Lab 详情页首屏：标签不带横线、不做跳转；场景型标题组在首屏上下居中 */
+.lx2 .lxht .lab::before { display:none; } .lx2 .lxht .lab { padding-left:0; gap:0; }
+@media (min-width:1001px) { .lx2.ix .lxhg { align-content:center; padding-bottom:clamp(8px, 2vh, 24px); } }
+/* 低空航天：标题组居中后，把地球日出整体下移，让副标题和按钮落在黑色太空里 */
+@media (min-width:1001px) { .lx2.ix:has(.lx2n a.on[href="lab-space.html"]) .imv { transform:translateY(19vh); } }
+/* 研修体系下拉：顶上一行体系总览，下面按三个 I 分三栏——洞察、创新、行动（真实课题＋实战工作坊主题库） */
+.links .dd.mg .ddi.mg3 { grid-template-columns:240px 260px auto; gap:4px 8px; }
+.links .dd.mg .mg3 a.mi.mgo { grid-column:1 / -1; margin-bottom:6px; border-bottom:1px solid rgba(127,203,235,.16); border-radius:14px 14px 0 0; }
+.links .dd.mg .mg3 .mgc { width:auto; }
+.links .dd.mg .mg3 .mgc + .mgc { padding-left:8px; border-left:1px solid rgba(127,203,235,.16); }
+.links .dd.mg .mg3 .mgc.mgw { width:auto; }
+.links .dd.mg a.mgs { display:block; margin:10px 0 2px; padding:8px 14px 6px; border-top:1px solid rgba(127,203,235,.12); font-size:14px; font-weight:600; color:#fff; border-radius:0; }
+.links .dd.mg a.mgs small { display:block; margin-top:2px; font-size:12.5px; font-weight:400; color:var(--pale); }
+.links .dd.mg a.mgs:hover { padding-left:14px; color:var(--lt); }
+.links .dd.mg .mg3 .mgt { width:440px; }
+.links .dd.mg .mg3 .mgt a.mt { padding:6px 10px; } .mg3 .mt img { width:44px !important; height:44px !important; }
+.en .links .dd.mg .ddi.mg3 { grid-template-columns:230px 250px auto; } .en .links .dd.mg .mg3 .mgt { width:460px; }
+@media (max-width:1280px) { .links .dd.mg .ddi.mg3 { grid-template-columns:210px 220px auto; } .links .dd.mg .mg3 .mgt { width:400px; } .en .links .dd.mg .ddi.mg3 { grid-template-columns:200px 210px auto; } .en .links .dd.mg .mg3 .mgt { width:410px; } }
+.links .dd.mg a.mi.nt { grid-template-columns:1fr; }
+.links .dd.mg .mg3 .mgt { width:500px; } .en .links .dd.mg .mg3 .mgt { width:500px; }
+.links .dd.mg .ddi.mg3 { grid-template-columns:230px 240px auto; }
+@media (max-width:1280px) { .links .dd.mg .ddi.mg3 { grid-template-columns:200px 210px auto; } .links .dd.mg .mg3 .mgt { width:460px; } .en .links .dd.mg .mg3 .mgt { width:440px; } .en .links .dd.mg .ddi.mg3 { grid-template-columns:190px 200px auto; } }
+/* 导航里的工作坊：细列表，不要卡片框（避开别处同名 .mt 卡片的边框、底色和大内边距） */
+.links .dd.mg a.mt { padding:5px 10px !important; gap:10px; background:transparent; box-shadow:none; backdrop-filter:none; border-radius:10px; }
+.links .dd.mg .mg3 .mgt { width:400px; gap:0 4px; }
+.mg3 .mt img { width:36px !important; height:36px !important; }
+.mg .mt b { font-size:14px; }
+@media (max-width:1280px) { .links .dd.mg .mg3 .mgt { width:380px; } .en .links .dd.mg .mg3 .mgt { width:420px; } }
+/* 院长寄语：一封信——左边是院长最想说的一句话和署名，右边是信的全文 */
+.adn { padding:clamp(90px, 12vh, 140px) 0; }
+.adng { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px, 6vw, 110px); align-items:start; }
+.adnl { position:sticky; top:calc(var(--navh) + 40px); }
+.adn blockquote { position:relative; margin:26px 0 0; font-size:clamp(28px, 2.7vw, 42px); font-weight:600; line-height:1.4; color:var(--brand); text-wrap:balance; }
+.en .adn blockquote { font-family:var(--en); font-size:clamp(26px, 2.4vw, 38px); line-height:1.3; }
+.adnq { position:absolute; left:-.1em; top:-.62em; font-family:Georgia, serif; font-size:2.6em; line-height:1; color:var(--sky); opacity:.35; }
+.adns { display:flex; align-items:center; gap:16px; margin-top:36px; padding-top:24px; border-top:1px solid var(--line); }
+.adns img { width:72px; height:72px; border-radius:50%; object-fit:cover; flex:none; box-shadow:0 0 0 3px #fff, 0 10px 24px -10px rgba(0,70,135,.45); }
+.adns b { display:block; font-size:19px; color:var(--brand); } .adns span { display:block; margin-top:3px; font-size:14px; color:var(--brand); opacity:.85; }
+.adnb p { font-size:17px; line-height:2; color:var(--ink, #0b2545); } .adnb p + p { margin-top:1.1em; }
+.adnb p:first-child { font-size:20px; font-weight:600; color:var(--brand); }
+@media (max-width:900px) { .adng { grid-template-columns:1fr; gap:32px; } .adnl { position:static; } .adnb p { font-size:16px; line-height:1.95; } }
+.adn blockquote { margin-top:34px; }
+.adnq { position:static; display:block; height:.52em; margin:0 0 .08em -.04em; font-size:2.2em; line-height:.9; opacity:.45; }
+
+/* ════════ 导航下拉：与导航栏同一套浅色，不透明；打开时把下面的页面压暗虚化 ════════
+   理念：下拉是导航栏的延伸，不是页面里的又一块卡片——颜色跟着导航走，页面退到后面。 */
+.links .dd.mg .ddi { background:linear-gradient(180deg, #FFFFFF 0%, #F3F8FD 100%); -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 0 0 1px rgba(0,70,135,.10), 0 44px 90px -34px rgba(2,16,40,.6), 0 12px 30px -18px rgba(2,16,40,.35); }
+.links .dd.mg .ddi::before { animation:none; background:radial-gradient(30% 40% at 86% 0%, rgba(0,160,215,.10), transparent 70%); }
+.links .dd.mg .ddi::after { background:radial-gradient(260px circle at var(--gx, 70%) var(--gy, 0%), rgba(0,160,215,.07), transparent 65%); }
+.links .dd.mg em.mgh, .mg .mi i { color:#0072B1; }
+.mg .mi b, .mg .mt b, .links .dd.mg a.mgs, .mg .mp b { color:var(--brand); }
+.links .dd.mg .mi em, .links .dd.mg a.mgs small { color:var(--mid); }
+.mg .mi b::after { color:var(--sky); }
+.mg .mi:hover i { color:var(--brand); }
+.links .dd.mg a.mi:hover, .links .dd.mg a.mi:focus-visible, .links .dd.mg a.mt:hover, .links .dd.mg a.mt:focus-visible { background:rgba(0,160,215,.09); }
+.links .dd.mg a.mgs:hover { color:#0072B1; }
+.links .dd.mg .mg3 a.mi.mgo, .links .dd.mg a.mgs { border-color:rgba(0,70,135,.10); }
+.links .dd.mg .mg3 .mgc + .mgc, .links .dd.mg .mgc.mgw { border-left-color:rgba(0,70,135,.10); }
+.links .dd.mg a.mp { background:#fff; box-shadow:0 0 0 1px rgba(0,70,135,.10), 0 10px 24px -18px rgba(0,70,135,.5); }
+.links .dd.mg a.mp:hover, .links .dd.mg a.mp:focus-visible { background:#fff; box-shadow:0 0 0 1px rgba(0,160,215,.45), 0 16px 30px -18px rgba(0,70,135,.6); }
+.mg .mp i { color:#0072B1; }
+.mg .mt img[src*="nav/wk-"] { filter:drop-shadow(0 6px 8px rgba(0,40,90,.18)); }
+/* 页面压暗：导航之下整屏蒙一层深色并虚化 */
+body::after { content:""; position:fixed; inset:0; z-index:59; pointer-events:none; background:rgba(3,14,32,.42); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; }
+@media (min-width:1001px) { body:has(.links .ni.has:hover)::after, body:has(.links .ni.has:focus-within)::after { opacity:1; visibility:visible; } }
+@media (prefers-reduced-motion: reduce) { body::after { transition:none; } }
+/* 下拉面板第二版：带蓝调的磨砂玻璃——角上两团品牌光、淡点阵、各栏浅白衬底，避免一整块死白 */
+.links .dd.mg .ddi { background:
+    radial-gradient(70% 90% at 100% 0%, rgba(0,160,215,.20), transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgba(0,70,135,.13), transparent 65%),
+    linear-gradient(165deg, rgba(232,242,251,.88) 0%, rgba(220,233,246,.9) 100%);
+  -webkit-backdrop-filter:blur(36px) saturate(1.6); backdrop-filter:blur(36px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(255,255,255,.55), 0 0 0 1.5px rgba(0,70,135,.10), 0 44px 90px -34px rgba(2,16,40,.65), 0 12px 30px -18px rgba(2,16,40,.35); }
+.links .dd.mg .ddi::before { inset:0; left:0; right:0; top:0; bottom:0; background:radial-gradient(rgba(0,70,135,.10) 1px, transparent 1.3px) 0 0 / 16px 16px; -webkit-mask:linear-gradient(160deg, #000, transparent 70%); mask:linear-gradient(160deg, #000, transparent 70%); }
+.links .dd.mg .ddi::after { background:radial-gradient(280px circle at var(--gx, 70%) var(--gy, 0%), rgba(255,255,255,.55), transparent 65%); }
+.links .dd.mg .mg3 .mgc, .links .dd.mg .mgl, .links .dd.mg .mgp { background:rgba(255,255,255,.55); border-radius:16px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.7); padding:6px; }
+.links .dd.mg .mg3 .mgc + .mgc { border-left:0; padding-left:6px; }
+.links .dd.mg .mg3 a.mi.mgo { border-bottom:0; margin-bottom:4px; }
+.links .dd.mg .mgc.mgw { border-left:0; }
+.links .dd.mg .mgp { padding:8px; }
+.links .dd.mg a.mi:hover, .links .dd.mg a.mi:focus-visible, .links .dd.mg a.mt:hover, .links .dd.mg a.mt:focus-visible { background:rgba(255,255,255,.85); box-shadow:0 6px 18px -12px rgba(0,70,135,.45); }
+.links .dd.mg a.mgs { border-top-color:rgba(0,70,135,.08); }
+/* 下拉文字分三层：标题墨蓝（近黑）、说明深蓝、只有栏目名和编号用品牌蓝——在蓝调玻璃上拉开对比和主次 */
+.mg .mi b, .mg .mt b, .links .dd.mg a.mgs, .mg .mp b { color:var(--ink); font-weight:600; }
+.mg .mt b, .mg .mp b { font-weight:500; }
+.links .dd.mg .mi em, .links .dd.mg a.mgs small { color:#24476E; }
+.links .dd.mg em.mgh { color:#0072B1; font-weight:700; letter-spacing:2.5px; }
+.mg .mi i, .mg .mp i { color:#0090CC; }
+.mg .mi:hover b, .mg .mt:hover b, .links .dd.mg a.mgs:hover { color:var(--brand); }
+
+/* ════════ 下拉导航：手绘笔记 ════════
+   理念：研修是一本全年的笔记——洞察、创新、行动用手绘箭头串起来，每个主题一幅随手画的小图，打开下拉时一笔一笔画出来。 */
+.mg svg.ddl { display:block; overflow:visible; fill:none; stroke:var(--ink); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.mg svg.ddl .db { stroke:none; fill:rgba(0,160,215,.18); transform-box:fill-box; transform-origin:center; transition:transform .5s var(--ease); }
+.mg svg.ddl .ac { stroke:#0090CC; }
+.mg svg.ddl .fl { fill:var(--ink); stroke:none; }
+.mg svg.ddl .dsh { stroke-dasharray:2.4 3.6; stroke:#0090CC; }
+.mg svg.ddl [pathLength] { stroke-dasharray:1; stroke-dashoffset:0; }
+@media (min-width:1001px) and (prefers-reduced-motion:no-preference) {
+  .links .ni:hover .mg svg.ddl [pathLength], .links .ni:focus-within .mg svg.ddl [pathLength] { animation:dlDraw .9s cubic-bezier(.6,.05,.3,1) both; animation-delay:calc(var(--k, 0) * 70ms + 160ms); }
+  .links .ni:hover .mg svg.ddl .db, .links .ni:focus-within .mg svg.ddl .db, .links .ni:hover .mg svg.ddl .dsh, .links .ni:focus-within .mg svg.ddl .dsh, .links .ni:hover .mg svg.ddl .fl, .links .ni:focus-within .mg svg.ddl .fl { animation:dlPop .6s var(--ease) both; animation-delay:calc(var(--k, 0) * 70ms + 420ms); }
+}
+@keyframes dlDraw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes dlPop { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:none; } }
+/* 工作坊小图 */
+.links .dd.mg a.mt .ddl { width:34px; height:34px; flex:none; transition:transform .45s var(--ease); }
+.links .dd.mg a.mt:hover .ddl, .links .dd.mg a.mt:focus-visible .ddl { transform:rotate(-7deg) scale(1.08); }
+.links .dd.mg a.mt:hover .ddl .db, .links .dd.mg a.mt:focus-visible .ddl .db { transform:translate(-3px, 2px) scale(1.25); }
+/* 洞察、创新两栏底部的大幅手绘 */
+.links .dd.mg .mg3 .mgc { display:flex; flex-direction:column; }
+.links .dd.mg .mg3 .mgd { margin:auto 0 4px; padding:0 14px; }
+.links .dd.mg .mg3 .mgd .ddl { width:100%; max-width:170px; height:auto; }
+/* 栏目名之间的手绘箭头：洞察 → 创新 → 行动 */
+.links .dd.mg .mg3 .mgc:not(.mgw) em.mgh { position:relative; display:flex; align-items:center; }
+.links .dd.mg .mg3 .mgc:not(.mgw) em.mgh::after { content:""; margin-left:auto; margin-right:-14px; width:44px; height:14px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 14' fill='none' stroke='%230090CC' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9c6-5 12 1 18-2s11-4 20-1'/%3E%3Cpath d='M35 2.5l5.2 3.6-4.6 4.2'/%3E%3C/svg%3E") no-repeat center / contain; }
+/* 标题悬停：手绘下划线一笔划过 */
+.links .dd.mg a.mi b, .links .dd.mg a.mt b { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none' fill='none' stroke='%2300A0D7' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 4c18-3 34 1 52-1s30-1 46 0'/%3E%3C/svg%3E") no-repeat 0 100% / 0% 6px; padding-bottom:3px; transition:background-size .45s var(--ease), color .25s; }
+.links .dd.mg a.mi:hover b, .links .dd.mg a.mi:focus-visible b, .links .dd.mg a.mt:hover b, .links .dd.mg a.mt:focus-visible b { background-size:100% 6px; }
+.links .dd.mg a.mi:hover, .links .dd.mg a.mi:focus-visible, .links .dd.mg a.mt:hover, .links .dd.mg a.mt:focus-visible { box-shadow:none; }
+/* 手绘线条：压过 .dd path 的通用描线样式（墨蓝主线、天蓝点睛） */
+.links .dd.mg svg.ddl path, .links .dd.mg svg.ddl ellipse { fill:none; stroke:var(--ink); stroke-width:1.6; transition:none; }
+.links .dd.mg svg.ddl [pathLength] { stroke-dasharray:1; stroke-dashoffset:0; }
+.links .dd.mg svg.ddl .ac { stroke:#0090CC; }
+.links .dd.mg svg.ddl .dsh { stroke:#0090CC; stroke-dasharray:2.4 3.6; stroke-dashoffset:0; }
+.links .dd.mg .mgd svg.ddl path, .links .dd.mg .mgd svg.ddl ellipse { stroke-width:1.5; }
+/* 下划线只贴着文字；去掉旧的箭头提示，由手绘下划线代替 */
+.links .dd.mg a.mi b, .links .dd.mg a.mt b { width:fit-content; }
+.links .dd.mg .mi b::after { display:none; }
+/* 关于下拉：编号换成手绘小图 */
+.links .dd.mg .mi i:has(svg.ddl) { width:38px; flex:none; display:flex; align-items:flex-start; padding-top:2px; }
+.links .dd.mg .mi i svg.ddl { width:34px; height:34px; transition:transform .45s var(--ease); }
+.links .dd.mg a.mi:hover i svg.ddl, .links .dd.mg a.mi:focus-visible i svg.ddl { transform:rotate(-7deg) scale(1.08); }
+.links .dd.mg a.mi:hover i svg.ddl .db, .links .dd.mg a.mi:focus-visible i svg.ddl .db { transform:translate(-3px, 2px) scale(1.25); }
+/* ════════ 前沿 Lab 下拉：同一本手绘笔记——左边一页手绘说明，右边六张"贴"在本子上的照片 ════════ */
+.links .dd.mg .ddi.mglab { gap:10px; }
+.links .dd.mg a.mgf { background:rgba(255,255,255,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.7); color:var(--ink); padding:18px 18px 12px; }
+.links .dd.mg a.mgf:hover, .links .dd.mg a.mgf:focus-visible { padding-left:18px; filter:none; background:rgba(255,255,255,.8); }
+.links .dd.mg .mgf em { color:#0072B1; font-weight:700; letter-spacing:2.5px; }
+.mg .mgf b { color:var(--ink); width:fit-content; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none' fill='none' stroke='%2300A0D7' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 4c18-3 34 1 52-1s30-1 46 0'/%3E%3C/svg%3E") no-repeat 0 100% / 0% 6px; padding-bottom:3px; transition:background-size .45s var(--ease); }
+.mg .mgf:hover b, .mg .mgf:focus-visible b { background-size:100% 6px; }
+.mg .mgf p { color:#24476E; }
+.mg .mgf span.mgd { margin-top:auto; padding-top:14px; }
+.mg .mgf span.mgd svg.ddl { width:100%; height:auto; }
+/* 六张方向照片：像贴在笔记本上，轻微错落，顶上一截半透明胶带；悬停摆正、浮起 */
+.links .dd.mg .mgp { background:transparent; box-shadow:none; padding:10px 6px 4px; gap:16px 14px; }
+.links .dd.mg a.mp { position:relative; overflow:visible; border-radius:4px; background:#fff; padding:6px 6px 0; box-shadow:0 1px 2px rgba(6,33,63,.12), 0 12px 22px -16px rgba(6,33,63,.55); transform:rotate(var(--r, 0deg)); transition:transform .45s var(--ease), box-shadow .3s; }
+.links .dd.mg a.mp:nth-child(3n+1) { --r:-1.4deg; } .links .dd.mg a.mp:nth-child(3n+2) { --r:.9deg; } .links .dd.mg a.mp:nth-child(3n) { --r:-.6deg; }
+.links .dd.mg a.mp:nth-child(n+4) { --r:1.1deg; } .links .dd.mg a.mp:nth-child(5) { --r:-1deg; }
+.links .dd.mg a.mp::before { content:""; position:absolute; z-index:2; left:50%; top:-7px; width:46px; height:14px; margin-left:-23px; background:rgba(160,212,238,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); transform:rotate(calc(var(--r) * -3)); }
+.links .dd.mg a.mp:hover, .links .dd.mg a.mp:focus-visible { background:#fff; transform:rotate(0) translateY(-4px); box-shadow:0 1px 2px rgba(6,33,63,.12), 0 20px 30px -16px rgba(6,33,63,.6); }
+.mg .mp > div { border-radius:2px; }
+.mg .mp > span { padding:8px 4px 9px; }
+.mg .mp b { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none' fill='none' stroke='%2300A0D7' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 4c18-3 34 1 52-1s30-1 46 0'/%3E%3C/svg%3E") no-repeat 0 100% / 0% 5px; padding-bottom:2px; transition:background-size .45s var(--ease); }
+.mg .mp:hover b, .mg .mp:focus-visible b { background-size:100% 5px; }
+@media (min-width:1001px) and (prefers-reduced-motion:no-preference) {
+  .links .ni:hover .mg a.mp, .links .ni:focus-within .mg a.mp { animation:mpIn .55s var(--ease) both; animation-delay:calc(var(--k, 0) * 60ms + 120ms); }
+}
+@keyframes mpIn { from { opacity:0; transform:rotate(calc(var(--r) * 3)) translateY(10px); } to { opacity:1; transform:rotate(var(--r)); } }
+
+/* ════════ 手机首页头图：地平线起跳 ════════
+   理念：弧线是一道地平线。标题在地平线上方升起，按钮落在地平线下方；光点沿弧线掠过，像一次正在发生的跃迁。
+   版面三段：上——身份与标题；中——光弧与日出光晕；下——按钮与三个 I。 */
+.mbr { display:none; }
+@media (max-width:759px) {
+  .hero { height:100svh; min-height:640px; max-height:none; justify-content:flex-start; }
+  .hero .hin { position:absolute; z-index:3; left:0; right:0; top:calc(env(safe-area-inset-top, 0px) + 96px); bottom:92px; margin:0; padding-bottom:0; display:flex; flex-direction:column; }
+  .mbr { display:inline; }
+  .zh .hero h1 { margin-top:26px; letter-spacing:.02em; }
+  .zh .hero h1 > span:first-child { font-size:min(5.9vw, 26px); font-weight:500; line-height:1.4; color:var(--pale); letter-spacing:.08em; }
+  .zh .hero h1 .gr { margin-top:10px; font-size:min(13.4vw, 62px); line-height:1.16; letter-spacing:.03em; }
+  .en .hero h1 { margin-top:24px; font-size:min(10.6vw, 46px); line-height:1.08; }
+  .hero .hcta { margin-top:auto; gap:20px; }
+  .hero .hfoot { bottom:28px; }
+  /* 日出光晕：跟着 JS 算出的地平线高度走 */
+  .hero::before { background:radial-gradient(70% 16% at 50% var(--ya, 58%), rgba(0,160,215,.42), transparent 72%), radial-gradient(120% 34% at 50% calc(var(--ya, 58%) + 60px), rgba(0,114,177,.38), transparent 70%), radial-gradient(50% 30% at 6% 4%, rgba(0,70,135,.45), transparent 70%); }
+}
+@media (max-width:759px) and (max-height:700px) { .zh .hero h1 .gr { font-size:min(11.6vw, 54px); } .hero .hin { top:calc(env(safe-area-inset-top, 0px) + 82px); } }
+@media (max-width:759px) {
+  .hero .hin { left:20px; right:20px; width:auto; }
+  .ncta { white-space:nowrap; }
+}
+@media (max-width:380px) { .ncta { padding:6px 11px; font-size:12.5px; } }

@@ -73,9 +73,17 @@
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       mob = W < 760; K = Math.round((mob ? 20 : 38) * opt.d); var per = mob ? 9 : 15; arcs = [];
       /* 手机首页：弧线在上、文字在下。按文字块的位置算弧线，弧脚正好落在文字上方，不压字 */
-      var up = mob && opt.top, hin = up && hero.querySelector('.hin'), tt = hin ? (hin.offsetTop - 14) / H : .52, ucy = Math.max(.34, (tt - .035) / .75), ury = Math.max(.2, ucy - .14);
+      /* 手机首页：弧线是标题与按钮之间的一道“地平线”——标题在弧上升起，按钮落在弧下。按 h1 与按钮的实际位置算 */
+      var up = mob && opt.top, h1 = up && hero.querySelector('h1'), cta = up && hero.querySelector('.hcta'), hz = null;
+      if (h1 && cta) {
+        var hr = hero.getBoundingClientRect(), top = h1.getBoundingClientRect().bottom - hr.top, bot = cta.getBoundingClientRect().top - hr.top, gap = Math.max(160, bot - top);
+        var low = top + gap * .74, spread = gap * .5, ry0 = Math.max(60, (bot - 8 - low) / .22), dr = ry0 * .018;
+        hz = { low: low, ry0: ry0, dr: dr, dc: dr - spread / K }; hero.style.setProperty('--ya', Math.round(low - spread * .4) + 'px');
+      }
       for (var k = 0; k < K; k++) {
-        var a = { k: k, z: k / K, rx: W * ((up ? 0.6 : 0.56) + k * 0.0065), ry: H * ((up ? ury : 0.5) + k * 0.0095) * opt.l, cx: W * (mob ? 0.5 : opt.cx), cy: H * ((up ? ucy : 1.02) + k * 0.004), p: [], gx: W * .6, gy: H * .5, ga: 0, gs: 190, vx: 0, vy: 0, va: 0, vs: 0 };
+        var a = hz ? { rx: W * (0.8 + k * 0.012), ry: hz.ry0 + k * hz.dr, cx: W * .5, cy: hz.low + hz.ry0 + k * hz.dc }
+                   : { rx: W * (0.56 + k * 0.0065), ry: H * (0.5 + k * 0.0095) * opt.l, cx: W * (mob ? 0.5 : opt.cx), cy: H * (1.02 + k * 0.004) };
+        a.k = k; a.z = k / K; a.p = []; a.gx = W * .6; a.gy = H * .5; a.ga = 0; a.gs = 190; a.vx = 0; a.vy = 0; a.va = 0; a.vs = 0;
         for (var j = 0; j < per; j++) a.p.push({ t: Math.random(), v: 0.0006 + Math.random() * 0.0016, s: 0.6 + Math.random() * 1.5 });
         arcs.push(a);
       }
@@ -91,7 +99,7 @@
     }
     function limb(tm, R) {
       var A = arcs[0], n = 64, g = ctx.createLinearGradient(A.cx - A.rx, 0, A.cx + A.rx, 0);
-      [[1.2, .05], [5, .012], [16, .005]].forEach(function (L) {
+      (mob ? [[1.4, .12], [6, .03], [22, .014]] : [[1.2, .05], [5, .012], [16, .005]]).forEach(function (L) {
         g = ctx.createLinearGradient(A.cx - A.rx, 0, A.cx + A.rx, 0);
         g.addColorStop(0, 'rgba(0,114,177,0)'); g.addColorStop(.3, 'rgba(0,160,215,' + L[1] + ')'); g.addColorStop(.62, 'rgba(205,238,252,' + (L[1] * 1.7) + ')'); g.addColorStop(.9, 'rgba(0,160,215,' + L[1] + ')'); g.addColorStop(1, 'rgba(0,114,177,0)');
         ctx.beginPath(); for (var s = 0; s <= n * R; s++) { var q = pt(A, s / n, tm); s ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
@@ -126,7 +134,7 @@
           var q2 = pt(A, P.t, tm), lift = Math.sin(P.t * Math.PI), bst = ce > -1 ? Math.exp(-(P.t - ce) * (P.t - ce) / .0022) * near : 0;
           var c = P.t < .55 ? mix(C1, C2, P.t / .55) : mix(C2, C3, (P.t - .55) / .45); if (bst > .02) c = mix(c, C3, Math.min(1, bst));
           ctx.fillStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + Math.min(1, 0.22 + 0.78 * lift * near + bst * .7).toFixed(3) + ')';
-          ctx.beginPath(); ctx.arc(q2[0], q2[1], P.s * (0.6 + lift * 0.8) * (1 + bst * 1.3), 0, 6.283); ctx.fill();
+          ctx.beginPath(); ctx.arc(q2[0], q2[1], P.s * (mob ? 1.3 : 1) * (0.6 + lift * 0.8) * (1 + bst * 1.3), 0, 6.283); ctx.fill();
         }
       }
       for (var b = 0; b < bok.length; b++) { var B = bok[b]; if (!reduce) { B.t += B.v; if (B.t > 1) B.t -= 1; } if (B.t > R) continue; var qb = pt(arcs[B.a], B.t, tm), gb = ctx.createRadialGradient(qb[0], qb[1], 0, qb[0], qb[1], B.r); gb.addColorStop(0, 'rgba(127,203,235,' + (.02 * Math.sin(B.t * Math.PI)).toFixed(3) + ')'); gb.addColorStop(1, 'rgba(127,203,235,0)'); ctx.fillStyle = gb; ctx.beginPath(); ctx.arc(qb[0], qb[1], B.r, 0, 6.283); ctx.fill(); }
@@ -138,7 +146,7 @@
       }
       if (!reduce) requestAnimationFrame(frame);
     }
-    size(); addEventListener('resize', size);
+    size(); addEventListener('resize', size); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
     function mv(e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; tx = mx / r.width - .5; ty = my / r.height - .5; on = true; }
     hero.addEventListener('pointermove', mv);
     hero.addEventListener('pointerdown', function (e) { mv(e); down = true; });

@@ -29,14 +29,14 @@ VALUES = [
 
 III = [("Insight", "洞察", "Seeing", "Spot opportunities", "Understand shifts in technology, markets and industries, and identify innovation opportunities worth exploring for your company."),
        ("Innovation", "创新", "Creating", "Choose the path", "Weigh technology, markets, business value and resources; compare innovation paths and judge risk and timing on solid ground."),
-       ("Implementation", "行动", "Acting", "Plan the action", "Work on real innovation problems in cross-industry groups, turning ideas into a roadmap, resource plan and next steps.")]
+       ("Implementation", "行动", "Acting", "Drive the action", "Work on real innovation problems in cross-industry groups, turning ideas into a roadmap, resource plan and next steps.")]
 
-CROSS = [("Science", "Frontier research", "SUSTech", "Meet front-line scientists in their labs and see how technologies evolve and where they reach commercial tipping points."),
+CROSS = [("Science", "Frontier research", "Labs and scientists", "Meet front-line scientists in their labs and see how technologies evolve and where they reach commercial tipping points."),
          ("Industry", "Industry ecosystem", "Guangdong–Hong Kong–Macao Greater Bay Area", "Rooted in one of the world's leading advanced-manufacturing and supply-chain hubs, close to real applications and partners."),
-         ("Education", "Innovation education", "SUSTech School of Innovation and Entrepreneurship", "Breaking down barriers between science and business, turning technology insight into corporate strategy.")]
+         ("Education", "Innovation education", "Cross-disciplinary courses and mentors", "Breaking down barriers between science and business, turning technology insight into corporate strategy.")]
 
 POSITION = [("Aim", "Innovation decision-making", "For experienced entrepreneurs: spotting opportunities, making strategic judgments and driving innovation."),
-            ("Knowledge source", "From labs and industry", "Led by SUSTech research teams, discussions extend along Greater Bay Area industry chains into labs and factories."),
+            ("Knowledge source", "From labs and industry", "Scientists and industry experts lead together, taking discussions from the classroom into industry chains and company sites."),
             ("Way of learning", "A real project all year", "The curriculum is organized around key innovation decisions; cross-industry groups work on real company problems all year.")]
 
 HISTORY = [("Cohort 1 · A global view", "Into the global innovation ecosystem", "Partnered with HEC Paris, explored Europe's innovation ecosystem, and visited leading companies with mentors such as Song Zhiping.", "gallery/hec签约.jpg"),
@@ -57,7 +57,7 @@ LABS = [("ai", "AI & Data Science", "AI reshaping manufacturing, R&D and operati
         ("bio", "Biomedicine & Health", "Translating frontier technology; the wider health economy", "Linking life-science research platforms, biomanufacturing and smart-health companies to see how precision health, early intervention and age-tech can be commercialized."),
         ("energy", "New Energy & Materials", "Low-carbon transition and breakthroughs in key materials", "Domestic substitution of key materials, capacity cycles and the timing of green investment — avoiding cycle mismatches."),
         ("space", "Low-altitude Economy & Commercial Space", "Low-altitude applications and space-based information", "The pace at which low-altitude scenarios open up, the satellite-internet supply chain and the commercialization of space technology.")]
-LAB_STEPS = [("At the source", "Enter frontier labs where scientists explain the principles, limits and roadmap of each technology."),
+LAB_STEPS = [("At the source", "Scientists explain the principles, limits and roadmap of the field&rsquo;s technologies."),
              ("Along the chain", "Follow the industry chain into pilot plants, tech companies and production lines to see the constraints from prototype to mass production."),
              ("To a business judgment", "Back to the company view: discuss commercial tipping points, timing of investment and entry opportunities.")]
 
@@ -125,11 +125,11 @@ ADMIT = {
             "Leaders steering a company through the cycle and facing pivotal choices on transformation and growth"],
     "steps": ["Apply online", "Eligibility review", "Admission interview", "Admission decision", "Enrollment"],
     "faq": [("How is iLEAP different from an EMBA or other executive programs?", "Traditional business programs focus on teaching the general fundamentals of strategy, marketing and organizational management. iLEAP is built for leaders who already have deep experience running a business. Instead of repeating standard business-school frameworks, it connects you directly to the source of frontier research and to the front line of industrial supply chains. We focus on the critical transformation questions that technological change raises, helping entrepreneurs see how technologies and industries are evolving and build a sharper, steadier system for innovation decisions. And with a real company project running through the whole year, every discussion and every lab visit serves the real calls your company has to make and the work of carrying them through."),
-            ("Will iLEAP teach us how to apply a specific technology?", "No. iLEAP is not technology-application training or a technology-transfer program. It helps entrepreneurs understand technological change, judge opportunities, paths and timing, and drive innovation in their companies."),
+            ("Will iLEAP teach us how to apply a specific technology?", "iLEAP is not about teaching how to use one particular technology. It helps entrepreneurs understand technological change, judge opportunities, paths and the pace of investment, and drive innovation in their companies. Questions about specific technologies can be discussed in the real projects and workshops, in the context of each company."),
             ("How is the schedule organized?", "12 modules across the year, 2 days each, Saturday and Sunday."),
-            ("What is Frontier Lab study?", "Led by top scientists, participants enter frontier labs and follow the industry chain into tech companies, pilot plants and production lines, focusing on real commercialization questions. Directions are set according to SUSTech's strengths and participants' needs."),
+            ("What is Frontier Lab study?", "Each Lab is built around one frontier field and led by scientists and industry experts together, from the underlying technology to tech companies, pilot plants and production lines, building understanding of the field and judgment about it. Directions are set according to SUSTech&rsquo;s strengths, Bay Area industry and participants&rsquo; needs."),
             ("How do real projects work? Is company information kept confidential?", "Each cross-industry group takes a core pain point of one member company as its project, works on it all year and presents at the iLEAP Innovation Showcase. Commercially sensitive information is protected under confidentiality arrangements and released only with the company's authorization."),
-            ("Do I need a technical background?", "No. The program is designed for business decision-makers. The focus is on understanding technology, judging opportunities and driving action; scientists and mentors help everyone understand the technology."),
+            ("Do I need a technical background?", "No technical background is needed, but you do need real experience of running a business and making decisions. iLEAP is designed for the people at the helm of companies, whether or not they come from a technical background. Our focus is how to turn technological change into business judgment and transformation; scientists and industry experts make the technology clear."),
             ("What is the tuition? Is there a certificate?", "Tuition is RMB 198,000 per participant, covering teaching, course materials and site visits; accommodation, meals and travel are at your own expense. On completing the program, you receive a SUSTech certificate of completion. For the application deadline and other details, complete the online application or contact the program team by email, and we will send the prospectus.")],
     "industries": ["Advanced manufacturing", "Electronics & IT", "New energy & materials", "Biomedicine & health", "Consumer & retail", "Construction & real estate", "Finance & investment", "Modern services", "Other"],
     "form": {
@@ -241,7 +241,7 @@ LAB_DETAIL = {
 
 # Program page: the three layers and hands-on workshops
 LAYERS = [("Core curriculum", "From the big picture down to company decisions — a systematic framework for innovation decision-making.", "#core"),
-          ("Frontier Lab", "Led by top scientists: into frontier labs, then along the industry chain to tech companies, pilot plants and production lines, to see where technology turns into business.", "#lab"),
+          ("Frontier Lab", "Led by scientists and industry experts, each Lab takes one frontier field from the underlying technology to tech companies, pilot plants and production lines, building understanding of the field and judgment about it.", "#lab"),
           ("Hands-on co-creation", "A real company project runs all year, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
 WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
              ("wk/scene.png?v=1", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
@@ -251,7 +251,7 @@ WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment 
              ("wk/transfer.png?v=1", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
              ("wk/global.png?v=1", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
 WORKSHOP_NOTE = "The workshop library keeps growing. The workshops offered in each cohort are set by participants’ needs and partner resources, subject to the actual schedule."
-LAYER_SHORT = ["From the big picture down to company decisions", "Into frontier labs and along the industry chain", "A year of real-project co-creation and workshops"]
+LAYER_SHORT = ["From the big picture down to company decisions", "Understanding and judgment of frontier fields, led by scientists and industry experts", "A year of real-project co-creation and workshops"]
 
 # Workshop detail pages (same order as WORKSHOPS)
 WORKSHOP_KEYS = ["ai", "scene"]
@@ -469,3 +469,12 @@ WORKSHOP_DETAIL["marketing"]["story"].update(p1='Case walkthrough outline', p2='
 WORKSHOP_DETAIL["strategy"]["story"].update(p1='Case walkthrough outline', p2='Scenario sheet', p3='Group discussion notes', case=['What are the key variables in this decision?', 'Who plays each party?', 'In which scenario is the plan most fragile?', 'Which signals would call for a change?'], sheet_note='Sample materials for illustration; not a real company.')
 WORKSHOP_DETAIL["transfer"]["story"].update(p1='Case walkthrough outline', p2='Partnership sheet', p3='Group discussion notes', case=['What stage is this result at in the lab?', 'What steps remain from sample to product?', 'What does each side put in?', 'How are IP and returns agreed?'], sheet_note='Sample materials for illustration; not a real company.')
 WORKSHOP_DETAIL["global"]["story"].update(p1='Case walkthrough outline', p2='Market-selection sheet', p3='Group discussion notes', case=['Why this market?', 'What was the entry mode?', 'How long did compliance and certification take?', 'How was the local team built?'], sheet_note='Sample materials for illustration; not a real company.')
+
+# Dean's message: translated from the Chinese original (04_招生宣传/参考资料/01_刘科院士寄语（招生材料用）.docx)
+DEAN = {"name": "Liu Ke", "title": "Foreign Fellow, Australian Academy of Technology and Engineering<br>Dean, School of Innovation and Entrepreneurship, SUSTech", "photo": "people_cut/dean.jpg",
+        "quote": "For entrepreneurs, AI is not a new tool. It is a restructuring of industry.",
+        "body": ["AI runs on computing power, and computing power runs on energy.",
+                 "Energy, computing power and data constrain one another, and they also make one another possible. AI is helping energy systems become more efficient, while clean energy gives the AI industry a sustainable source of power.",
+                 "AI&rsquo;s first large market may well be drug discovery, and people expect it to shine in the life sciences and far beyond.",
+                 "For entrepreneurs, AI is not a new tool but a restructuring of industry. In our third cohort, we have restructured the way we learn as well: in class, you build a framework for innovation decisions in an era of technological change, with scholars and entrepreneurs; in the Lab, you go deep into frontier fields with scientists and industry experts; and with your company&rsquo;s real questions, you work alongside entrepreneurs from other industries to take them apart, weigh the paths and make the call.",
+                 "The iLEAP Business Leaders Program is hosted by the SUSTech School of Innovation and Entrepreneurship and brings together scientists, business leaders and industry experts, with real company projects and hands-on practice running through the year. We look forward to walking alongside you."]}
