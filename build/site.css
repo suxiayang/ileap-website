@@ -3512,3 +3512,16 @@ section.dark.lrs > * { position:relative; }
   .hero .hin::before { content:""; flex:1 1 0; }
   .hero .hin .hsp { display:block; flex:2 1 0; }
 }
+
+/* ════════ 社群页：往期现场视频 ════════
+   理念：照片定格瞬间，视频留下“在一起”的动态——画面干净，字放在画面下方。 */
+.cmv { padding:clamp(64px, 9vw, 120px) 0; background:linear-gradient(180deg, #051A3A, #031228); }
+.cmvf { margin:clamp(28px, 4vw, 48px) 0 0; }
+.cmvv { position:relative; aspect-ratio:16 / 9; border-radius:clamp(14px, 1.6vw, 22px); overflow:hidden; background:#031228 url(../video/community-reel.jpg) center / cover; box-shadow:0 0 0 1px rgba(127,203,235,.16), 0 40px 80px -40px rgba(0,0,0,.8); }
+.cmvv video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.cmvf figcaption { display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:16px; font-size:14px; color:var(--pale); letter-spacing:.04em; }
+.cmvf figcaption span::before { content:""; display:inline-block; width:6px; height:6px; margin-right:10px; border-radius:50%; background:var(--sky); vertical-align:middle; }
+
+/* 校园轮播圆点：视觉仍是细线，点按区域加高到 27px */
+.sxdots button { height:27px; background:linear-gradient(var(--line), var(--line)) center / 100% 3px no-repeat; border-radius:0; }
+.sxdots button::after { inset:12px 0; border-radius:3px; }

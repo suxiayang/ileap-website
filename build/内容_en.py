@@ -88,7 +88,7 @@ PEOPLE = {
         ("Du Xiangwan", "", "杜祥琬.png", "Former Vice President, Chinese Academy of Engineering"),
         ("Otto C. C. Lin", "", "林垂宙.png", "Former President, ITRI; Member, Royal Swedish Academy of Engineering Sciences"),
         ("Ling Wen", "", "凌文.png", "Academician, Chinese Academy of Engineering; Former Chairman, China Shenhua"),
-        ("Liu Ke", "", "刘科.png", "Dean, School of Innovation and Entrepreneurship, SUSTech"),
+        ("Liu Ke", "", "刘科.png", "Foreign Fellow, Australian Academy of Technology and Engineering · Dean, School of Innovation and Entrepreneurship, SUSTech"),
         ("Peng Shou", "", "彭寿.png", "Academician, Chinese Academy of Engineering; Chief Engineer, CNBM"),
         ("Qian Xuhong", "", "钱旭红.jpeg", "Academician, Chinese Academy of Engineering; Former President, East China Normal University"),
         ("Shu Yinbiao", "", "舒印彪.jpeg", "Academician, Chinese Academy of Engineering; Former Chairman, State Grid"),
