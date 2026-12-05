@@ -13,7 +13,7 @@ SITE = {
 }
 
 NAV = [("about.html", "About"), ("program.html", "Program"), ("lab.html", "Frontier Lab"),
-       ("faculty.html", "Mentors"), ("community.html", "Community"), ("admissions.html", "Cohort 3 Admissions")]
+       ("faculty.html", "Mentors"), ("community.html", "Community"), ("admissions.html", "2027 Entry")]
 
 MANIFESTO_H = "An old map won’t lead you to a new world."
 MANIFESTO = ["As technology cycles and industry landscapes are rewritten ever faster, past experience no longer carries forward on its own, and piecemeal fixes can no longer break the deadlock. What decides whether a company makes it through the cycle is not which hot technology it chases, but the strategic vision, sense of direction and organizational resolve of the person at the helm at the moments that matter.",
@@ -59,14 +59,14 @@ LABS = [("ai", "AI & Data Science", "AI reshaping manufacturing, R&D and operati
         ("space", "Low-altitude Economy & Commercial Space", "Low-altitude applications and space-based information", "The pace at which low-altitude scenarios open up, the satellite-internet supply chain and the commercialization of space technology.")]
 LAB_STEPS = [("At the source", "Enter frontier labs where scientists explain the principles, limits and roadmap of each technology."),
              ("Along the chain", "Follow the industry chain into pilot plants, tech companies and production lines to see the constraints from prototype to mass production."),
-             ("To a business call", "Back to the company view: discuss commercial tipping points, timing of investment and entry opportunities.")]
+             ("To a business judgment", "Back to the company view: discuss commercial tipping points, timing of investment and entry opportunities.")]
 
 TOPICS = [("New sectors", "Core business slowing; choosing where to play next", "grow"), ("New products", "Turning frontier technology and new materials into high-value products", "grow"),
           ("New businesses", "Using existing strengths to enter new fields and promising applications", "grow"), ("Manufacturing", "New technology reshaping processes, line efficiency and supply-chain position", "core"),
           ("Innovation capability", "Building technology judgment, resource networks and agile innovation mechanisms", "core")]
 
 FORMATS = [("gallery/课堂_对话访谈.jpg", "Classroom", "Scientists and entrepreneurs together", "Scholars read technology trends and the macro landscape; entrepreneurs review real innovation decisions."),
-           ("gallery/实验室_走进实验室.jpg", "On site", "Inside a tech company", "Face to face with front-line engineers — how far is a technology from industry?"),
+           ("gallery/实验室_走进实验室.jpg", "Industry site", "Inside a tech company", "Face to face with front-line engineers — how far is a technology from industry?"),
            ("gallery/产业参访_工厂产线.jpg", "Industry site", "Production lines and factory floors", "Unpack the journey from prototype to mass production with executives, and the opportunities and constraints of the chain."),
            ("scene/AI前线案例工作坊.jpg", "Workshop", "AI Deployment Workshop", "Deployment teams take real projects apart, helping entrepreneurs judge AI priorities, organizational fit and payback."),
            ("gallery/课堂_小组共创工作坊.jpg", "Group", "Cross-industry co-creation", "Entrepreneurs from different industries form groups and work on one real problem through discussion, challenge and defense.")]
@@ -120,17 +120,17 @@ GALLERY = [("合影_全体合影.jpg", "Alumni group photo", "cohort"), ("毕业
 GALLERY_TAGS = [("all", "All"), ("cohort", "Cohorts"), ("class", "Classroom"), ("field", "Field study"), ("global", "Global"), ("life", "Community life")]
 
 ADMIT = {
-    "facts": [("Starts", "April 2027"), ("Format", "12 modules across the year"), ("Schedule", "2 days each, usually on weekends"), ("Location", "SUSTech, Shenzhen"), ("Tuition", "RMB 198,000"), ("Certificate", "Certificate of completion")],
-    "who": ["Founders, chairs, CEOs and key decision-makers", "Looking to explore new growth through technological innovation", "Facing key decisions on new products, new businesses or industrial upgrading",
-            "Seeking stronger innovation decision-making and leadership amid technological change", "Willing to engage with scientists and fellow entrepreneurs over time"],
-    "steps": [("Apply", "Submit the online application"), ("Review", "Eligibility review"), ("Conversation", "A conversation about your innovation needs"), ("Admission", "Formal offer"), ("Enrollment", "Join a cross-industry group")],
+    "facts": [("Starts", "April 2027"), ("Duration", "1 year"), ("Location", "SUSTech and industry sites"), ("Tuition", "RMB 198,000 per person"), ("Certificate", "<span>Complete the program and receive</span> <span>a SUSTech certificate of completion</span>")],
+    "who": ["Founders, chairs, CEOs and others at the helm", "Next-generation successors who are taking over, or about to take over, the business", "Senior executives leading new-business growth or R&D and innovation",
+            "Leaders steering a company through the cycle and facing pivotal choices on transformation and growth"],
+    "steps": ["Apply online", "Eligibility review", "Admission interview", "Admission decision", "Enrollment"],
     "faq": [("How is iLEAP different from an EMBA or other executive programs?", "Traditional business programs focus on teaching the general fundamentals of strategy, marketing and organizational management. iLEAP is built for leaders who already have deep experience running a business. Instead of repeating standard business-school frameworks, it connects you directly to the source of frontier research and to the front line of industrial supply chains. We focus on the critical transformation questions that technological change raises, helping entrepreneurs see how technologies and industries are evolving and build a sharper, steadier system for innovation decisions. And with a real company project running through the whole year, every discussion and every lab visit serves the real calls your company has to make and the work of carrying them through."),
             ("Will iLEAP teach us how to apply a specific technology?", "No. iLEAP is not technology-application training or a technology-transfer program. It helps entrepreneurs understand technological change, judge opportunities, paths and timing, and drive innovation in their companies."),
-            ("How is the schedule organized?", "12 modules across the year, 2 days each, usually on weekends."),
+            ("How is the schedule organized?", "12 modules across the year, 2 days each, Saturday and Sunday."),
             ("What is Frontier Lab study?", "Led by top scientists, participants enter frontier labs and follow the industry chain into tech companies, pilot plants and production lines, focusing on real commercialization questions. Directions are set according to SUSTech's strengths and participants' needs."),
             ("How do real projects work? Is company information kept confidential?", "Each cross-industry group takes a core pain point of one member company as its project, works on it all year and presents at the iLEAP Innovation Showcase. Commercially sensitive information is protected under confidentiality arrangements and released only with the company's authorization."),
             ("Do I need a technical background?", "No. The program is designed for business decision-makers. The focus is on understanding technology, judging opportunities and driving action; scientists and mentors help everyone understand the technology."),
-            ("What is the tuition? Is there a certificate?", "Tuition is RMB 198,000 per participant, covering teaching and course materials; accommodation, meals and travel are not included. Participants who complete the program and meet the completion requirements receive the iLEAP Business Leaders Program certificate of completion from the School of Innovation and Entrepreneurship, SUSTech. For the application deadline and other details, complete the online application or contact the program team by email, and we will send the Cohort 3 prospectus.")],
+            ("What is the tuition? Is there a certificate?", "Tuition is RMB 198,000 per participant, covering teaching, course materials and site visits; accommodation, meals and travel are at your own expense. On completing the program, you receive a SUSTech certificate of completion. For the application deadline and other details, complete the online application or contact the program team by email, and we will send the prospectus.")],
     "industries": ["Advanced manufacturing", "Electronics & IT", "New energy & materials", "Biomedicine & health", "Consumer & retail", "Construction & real estate", "Finance & investment", "Modern services", "Other"],
     "form": {
         "role": ["Founder / Chair", "CEO / President / General Manager", "Co-founder / Partner", "Senior executive", "Next-generation successor", "Other"],
@@ -247,7 +247,7 @@ WORKSHOPS = [("scene/AI前线案例工作坊.jpg", "AI Deployment Workshop", "Fr
              ("scene/场景方法论工作坊.jpg", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
              ("scene/产品创新工作坊.jpg", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
              ("gallery/课堂_学员听课.jpg", "AI Marketing & Growth Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
-             ("gallery/课堂_小组研讨教室.jpg", "AI Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, capacity cycles and competition, and discuss the timing, pacing and fallback options for major investments."),
+             ("gallery/课堂_小组研讨教室.jpg", "AI Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, organization and competition during AI transformation, and discuss the timing, pacing and fallback options for major investments."),
              ("gallery/课堂_科技成果转化授课.jpg", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
              ("gallery/stationf参访.jpg", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
 WORKSHOP_NOTE = "The workshop library keeps growing. The workshops offered in each cohort are set by participants’ needs and partner resources, subject to the actual schedule."
@@ -301,7 +301,7 @@ WORKSHOP_DETAIL.update({
        ("Go-to-market", "Groups discuss target customers, channel mix and brand story, and shape go-to-market recommendations.")],
   ask=["How are our target customers finding information and deciding what to buy?", "With new channels and AI tools, how should our marketing investment change?", "After upgrading our technology and products, how should we retell our brand story?"]),
  "strategy": dict(
-  lead="AI transformation touches technology, organisation and the business, and once a major investment is made, it is hard to undo. The AI Strategy Simulation Workshop puts shifts in technology routes, capacity cycles and competitors on the same table through scenario simulation, so entrepreneurs can play out key decisions before they make the real call.",
+  lead="AI transformation touches technology, organization and the business, and once a major investment is made, it is hard to undo. The AI Strategy Simulation Workshop puts shifts in technology routes, capacity cycles and competitors on the same table through scenario simulation, so entrepreneurs can play out key decisions before they make the real call.",
   partner=None,
   why=[("Heavy-asset decisions are hard to reverse", "Once a production line, acquisition or new business is underway, correcting course is very costly."),
        ("More variables than ever", "Technology routes, policy, demand and competition are all shifting at once, so any single forecast is less and less reliable."),

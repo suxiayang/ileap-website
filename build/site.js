@@ -376,3 +376,15 @@
     el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--gx', (e.clientX - r.left) + 'px'); el.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
   });
 })();
+
+/* ── 通用切换：容器 [data-sw] 里，带 data-hit 的元素被悬停/聚焦/点按时，同一 data-i 的元素都加上 .on ── */
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-sw]'), function (box) {
+    var all = [].slice.call(box.querySelectorAll('[data-i]'));
+    function on(i) { all.forEach(function (x) { x.classList.toggle('on', x.dataset.i === i); }); }
+    all.forEach(function (x) {
+      var h = x.hasAttribute('data-hit') ? x : x.querySelector('[data-hit]'); if (!h) return;
+      ['mouseenter', 'focus', 'click'].forEach(function (ev) { h.addEventListener(ev, function () { on(x.dataset.i); }); });
+    });
+  });
+})();

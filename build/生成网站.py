@@ -107,15 +107,15 @@ def header(cur, dark):
 <a href="index.html" class="logo" aria-label="{t("iLEAP 首页", "iLEAP home")}"><img class="lw" src="assets/img/brand/ileap_h_white_trim.png" alt="{S["name"]}"><img class="lc" src="assets/img/brand/ileap_h_color_trim.png" alt=""></a>
 <nav class="links" aria-label="{t("主导航", "Main navigation")}">{links}</nav>
 <a class="lang" href="{other(cur)}" hreflang="{t("en", "zh-CN")}" lang="{t("en", "zh-CN")}" aria-label="{t("Switch to English", "切换到中文")}"><b{" class=on" if L == "zh" else ""}>中</b><i></i><b{" class=on" if L == "en" else ""}>EN</b></a>
-<a class="ncta" href="admissions.html">{t("第三期招生", "Apply 2027")} {ico("arrow")}</a>
+<a class="ncta" href="admissions.html">{t("2027 年入学", "Apply 2027")} {ico("arrow")}</a>
 <button class="burger" aria-label="{t("打开菜单", "Open menu")}" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div>
 <div class="drawer" id="drawer"><div class="wrap">{drawer}
 <a href="{other(cur)}" class="dlk dlang" style="--i:{len(C.NAV)}">{t("English", "中文")}<span>{ico("arrow")}</span></a><a class="btn lg dcta" href="apply.html">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a><p class="dmeta">{S["org"]}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></header>'''
 
 def footer():
-    cols = [(t("项目", "Program"), C.NAV[:3]), (t("社群与导师", "People"), C.NAV[3:5]), (t("加入", "Join"), [("admissions.html", t("第三期招生", "Cohort 3 admissions")), ("apply.html", t("在线申请", "Apply online")), ("admissions.html#faq", t("常见问题", "FAQ"))])]
+    cols = [(t("项目", "Program"), C.NAV[:3]), (t("社群与导师", "People"), C.NAV[3:5]), (t("加入", "Join"), [("admissions.html", t("2027 年入学", "2027 entry")), ("apply.html", t("在线申请", "Apply online")), ("admissions.html#faq", t("常见问题", "FAQ"))])]
     return f'''<footer class="ft"><div class="wrap">
-<div class="fcta"><div><span class="lab">{t("2027 · 第三期招生启动", "2027 · Cohort 3 now open")}</span><h2 class="fbig">{t("洞察 · 创新 · <span>行动</span>", "Insight · Innovation · <span>Implementation</span>")}</h2></div>
+<div class="fcta"><div><span class="lab">{t("2027 年入学 · 申请开启", "2027 entry · Applications open")}</span><h2 class="fbig">{t("洞察 · 创新 · <span>行动</span>", "Insight&nbsp;· Innovation&nbsp;· <span>Implementation</span>")}</h2></div>
 <a class="btn lg" href="apply.html">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a></div>
 <div class="fgrid"><div class="fbrand">{alogo("h", "white", "flogo", S["name"], True)}<p>{S["mission"]}</p>
 <div class="fqr"><figure><img src="assets/img/brand/qr_follow.png?v=2" alt="{t("南方科技大学创新创业学院公众号二维码", "SUSTech School of Innovation and Entrepreneurship WeChat QR code")}" loading="lazy"><figcaption>{t("关注我们", "Follow us on WeChat")}</figcaption></figure><figure><img src="assets/img/brand/qr_consult.png" alt="{t("招生咨询微信二维码", "Admissions enquiry WeChat QR code")}" loading="lazy"><figcaption>{t("微信咨询", "Enquire on WeChat")}</figcaption></figure></div></div>
@@ -257,7 +257,7 @@ def home():
 <div class="eyebrow rv" style="--d:100ms"><i></i><span>{S["name"]}</span><span class="eo">{S["org"]}</span></div>
 <h1 class="rv" style="--d:250ms">{t('<span>面向科技变革时代的</span><span class="gr">企业家创新领导力培养</span>', '<span>Innovation leadership</span><span class="gr">for an era of change</span>')}</h1>
 {t("", '<p class="hz rv" style="--d:420ms">For entrepreneurs leading their companies through technological change</p>')}
-<div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>2027</b>{t("第三期招生启动", "Cohort 3 now open")}<span>{ico("arrow")}</span></a><a class="lnk" href="about.html">{t("认识 iLEAP", "Discover iLEAP")}</a></div></div>
+<div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>2027</b>{t("年入学 · 申请开启", "entry · Applications open")}<span>{ico("arrow")}</span></a><a class="lnk" href="about.html">{t("认识 iLEAP", "Discover iLEAP")}</a></div></div>
 <div class="wrap hfoot"><span><u>I</u>nsight</span><span><u>I</u>nnovation</span><span><u>I</u>mplementation</span><img class="hco" src="assets/img/brand/sustech_eic_white_trim.png" alt="{S["org"]}"><span class="sc">{t("向下探索", "Scroll")}<i></i></span></div></section>
 
 <section class="dark mfs"><video class="mfv" muted loop playsinline preload="none" poster="assets/video/reel.jpg" data-src="assets/video/reel.mp4" aria-hidden="true"></video><div class="wrap"><div class="lab rv">{t("Manifesto · 我们相信", "Manifesto")}</div><h2 class="mfh rv">{C.MANIFESTO_H}</h2><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div></div></section>
@@ -281,47 +281,57 @@ def home():
 <div class="hcom">{"".join(f'<figure class="rv h{i}" style="--d:{i*70}ms"><img src="assets/img/gallery/{f}" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for i, (f, c, t) in enumerate(C.GALLERY[:5]))}</div>
 <a class="lnk dk" href="community.html">{t("走进 iLEAP 社群", "Explore the community")}</a></div></section>
 
-<section class="hadm"><div class="wrap">{sh(t("Admissions · 第三期招生", "Admissions · Cohort 3"), t("2027，第三期招生启动", "Cohort 3 opens in 2027"), t("湾区前沿科研领衔 · 跨界导师专业支持 · 企业家持续共创", "Led by Bay Area frontier research · Supported by cross-sector mentors · Built on peer co-creation"), True)}
+<section class="hadm"><div class="wrap">{sh(t("Admissions · 2027 年入学", "Admissions · 2027 entry"), t("2027 年入学，申请开启", "Applications open for 2027 entry"), t("湾区前沿科研领衔 · 跨界导师专业支持 · 企业家持续共创", "Led by Bay Area frontier research · Supported by cross-sector mentors · Built on peer co-creation"), True)}
 <div class="hadg">{"".join(f'<div class="rv" style="--d:{i*90}ms"><em>{k}</em><b>{v}</b></div>' for i, (k, v) in enumerate(C.ADMIT["facts"]))}</div>
 <div class="hadc rv"><a class="btn lg" href="apply.html">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="admissions.html">{t("了解招生详情", "Admissions details")}</a></div></div></section>'''
     page("index.html", "", S["goal"], body, dark=True, cls="home")
 
 # ════════════════ 关于 ════════════════
 def about():
-    def split(txt):
-        out, i = [], 0
-        for ch in re.findall(r"<br>|&rsquo;|[A-Za-z’']+|.", txt):
-            if ch == "<br>": out.append("<br>"); continue
-            out.append(f'<span class="ch" style="--i:{i}">{"&nbsp;" if ch == " " else ch}</span>'); i += 1
-        return "".join(out)
+    # 顶部：左下是一圈圈“旧地图”的等高线，一道弧线从中跃出，伸向右上的“新大陆”
+    def contour(k):
+        r = 60 + k * 50; pts = []
+        for a in range(0, 360, 5):
+            rr = r * (1 + .13 * math.sin(math.radians(3 * a + k * 40)) + .07 * math.sin(math.radians(5 * a + k * 70)) + .04 * math.sin(math.radians(9 * a + k * 25)))
+            pts.append(f"{1010 + rr * math.cos(math.radians(a)):.0f},{700 + rr * .62 * math.sin(math.radians(a)):.0f}")
+        return f'<path d="M{" L".join(pts)}Z" style="--k:{k}"/>'
+    hero_svg = f'''<svg class="a2hs" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="a2g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FCBEB" stop-opacity="0"/><stop offset=".18" stop-color="#7FCBEB"/><stop offset=".7" stop-color="#00A0D7"/><stop offset="1" stop-color="#E3F4FB"/></linearGradient></defs>
+<g class="a2ct">{"".join(contour(k) for k in range(8))}</g>
+<path id="a2arc" class="a2ar" d="M1010,700 C1200,700 1340,520 1480,60" stroke="url(#a2g)"/><circle class="a2dot" r="5"><animateMotion dur="9s" begin="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.62;1" calcMode="spline" keySplines=".4 0 .6 1;0 0 1 1"><mpath href="#a2arc"/></animateMotion></circle>
+<circle class="a2o" cx="1010" cy="700" r="6"/></svg>'''
     hero_h = t("旧地图，<br>到不了<em>新大陆</em>。", "An old map<br>won&rsquo;t lead you<br>to a <em>new world</em>.")
-    # 让 <em> 内的字符也逐字出现：先拆 em 再拼回
-    import re as _re
-    parts = _re.split(r"(<em>.*?</em>)", hero_h)
-    hero = "".join(f'<em>{split(p[4:-5])}</em>' if p.startswith("<em>") else split(p) for p in parts)
-    vals = "".join(f'''<article class="vp{" on" if i == 0 else ""}" tabindex="0"><span class="vn">{n}</span><div class="vgl">{glyph(k, "#fff")}</div><div class="vtx"><h3>{zh}</h3>{t(f"<em>{en}</em>", "")}<p>{d}</p></div><b class="vv">{zh}</b></article>''' for i, (n, zh, en, k, d) in enumerate(C.VALUES))
-    hist = "".join(f'''<div class="tl rv" style="--d:{i*160}ms"><span class="tn">0{i+1}</span><i class="tdot"></i><div class="tli"><img src="assets/img/{img}" alt="{tt}" loading="lazy"></div><em>{p}</em><h3>{tt}</h3><p>{d}</p><div class="tck">{"".join(f'<i{" class=n" if k == i else ""}>{x}</i>' for k, x in enumerate(C.HIST_CHIPS[:i+1]))}</div></div>''' for i, (p, tt, d, img) in enumerate(C.HISTORY))
-    tiles = "".join(f'<div class="mt rv" style="--d:{i*120}ms"><em>{a}</em><b{b2}>{v}</b></div>' for i, (a, v, b2) in enumerate([(t("培养目标", "Goal"), S["goal"], "")]))
-    body = f'''<section class="abh"><div class="abbg" aria-hidden="true"><img src="assets/img/brand/campus_wide.jpg" alt=""></div><canvas class="field" data-v="bridge" aria-hidden="true"></canvas><div class="abgrid" aria-hidden="true"><i class="cx"></i><i class="cy"></i><span class="co a">22.60°N · 113.99°E</span><span class="co b">SHENZHEN · SUSTECH</span><span class="co c">iLEAP / 2027</span></div>
-<div class="wrap abhw"><div class="lab rv">{t("About · 关于 iLEAP", "About")}</div><h1 class="abt1">{hero}</h1><p class="rv" style="--d:900ms">{S["goal"]}</p></div><a class="abscroll" href="#mission" aria-label="{t("向下", "Scroll")}"><i></i></a></section>
+    # 价值观：四个大字标题，指到哪个，右边换成它的图形和解释
+    vals = "".join(f'''<div class="a2vi{" on" if i == 0 else ""}" data-i="{i}"><button class="a2vw" data-hit><i>{n}</i><b>{zh}</b></button><div class="a2vd">{glyph(k, "#7FCBEB")}{t(f"<em>{en}</em>", "")}<p>{d}</p></div></div>''' for i, (n, zh, en, k, d) in enumerate(C.VALUES))
+    # 命名：三根立柱就是三个 I，一道弧线越过它们，落在 iLEAP 上
+    pillars = "".join(f'''<div class="n3r" style="--k:{k}" tabindex="0"><span class="n3I" aria-hidden="true"></span><span class="n3w" aria-label="{en}">{en[1:]}</span><div class="n3t"><b>{pw}</b><small>{sub}</small><p>{d}</p></div></div>''' for k, (en, zh, pw, sub, d) in enumerate(C.III))
+    # 定位：三个圆的交叠处就是 iLEAP
+    ven = [(260, 168, "#00A0D7"), (170, 318, "#004687"), (350, 318, "#0072B1")]
+    vlab = [(260, 96), (104, 356), (416, 356)]
+    venn = f'''<svg class="a2pv" viewBox="0 0 520 490" role="img" aria-label="{t("科研、产业与创新教育的交汇处是 iLEAP", "iLEAP sits where research, industry and education meet")}">{"".join(f'<g class="a2pc{" on" if i == 0 else ""}" data-i="{i}" data-hit><circle cx="{x}" cy="{y}" r="152" fill="{c}"/><circle class="a2pr" cx="{x}" cy="{y}" r="152"/></g>' for i, (x, y, c) in enumerate(ven))}
+{"".join(f'<text class="a2pt{" on" if i == 0 else ""}" data-i="{i}" x="{vlab[i][0]}" y="{vlab[i][1]}" text-anchor="middle">{zh}</text>' for i, (en, zh, sub, d) in enumerate(C.CROSS))}
+<circle class="a2pk" cx="260" cy="270" r="46"/><text class="a2pn" x="260" y="277" text-anchor="middle">iLEAP</text></svg>'''
+    plist = "".join(f'<div class="a2pi{" on" if i == 0 else ""}" data-i="{i}" data-hit tabindex="0"><em>{en}</em><b>{zh}<small>{sub}</small></b><p>{d}</p></div>' for i, (en, zh, sub, d) in enumerate(C.CROSS))
+    pos3 = "".join(f'<div class="rv" style="--d:{i*100}ms"><em>{k}</em><b>{h}</b><p>{d}</p></div>' for i, (k, h, d) in enumerate(C.POSITION))
+    # 历程：三期，每一期多接入一层资源
+    hrows = "".join(f'''<button class="a2hi{" on" if i == 2 else ""}" data-i="{i}" data-hit><span class="a2hn" aria-hidden="true">0{i+1}</span><em>{p}</em><h3>{tt}</h3><img class="a2him" src="assets/img/{img}" alt="" loading="lazy"><p>{d}</p><span class="a2hk">{"".join(f'<i{" class=n" if k == i else ""}>{x}</i>' for k, x in enumerate(C.HIST_CHIPS[:i+1]))}</span></button>''' for i, (p, tt, d, img) in enumerate(C.HISTORY))
+    himgs = "".join(f'<img class="{"on" if i == 2 else ""}" data-i="{i}" src="assets/img/{img}" alt="{tt}" loading="lazy">' for i, (p, tt, d, img) in enumerate(C.HISTORY))
+    body = f'''<section class="a2hero">{hero_svg}<div class="wrap a2hw"><div class="lab rv">{t("About · 关于 iLEAP", "About")}</div><h1 class="abt1 rv" style="--d:150ms">{hero_h}</h1><p class="rv" style="--d:400ms">{S["goal"]}</p></div></section>
 ''' + subnav([("mission", t("使命", "Mission")), ("values", t("价值观", "Values")), ("name", t("命名", "Our name")), ("position", t("定位", "Positioning")), ("history", t("历程", "Milestones")), ("host", t("立足南科大", "SUSTech"))]) + f'''
-<section class="dark mfs abmf" id="mission"><div class="wrap"><div class="lab rv">{t("Manifesto · 我们相信", "Manifesto")}</div><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div>
-<div class="msn"><div class="lab rv">{t("Mission · 使命", "Mission")}</div><h2 class="msh rv">{t("培养科技变革时代的<br>企业家创新领导力", "Developing innovation leadership<br>for an era of technological change")}</h2><div class="mts">{tiles}</div></div></div></section>
+<section class="light a2m" id="mission"><div class="wrap a2mg"><div class="a2ml"><div class="lab rv">{t("Mission · 使命", "Mission")}</div><h2 class="rv" style="--d:100ms">{t("培养科技变革时代的<br><span>企业家创新领导力</span>", "Developing innovation leadership<br><span>for an era of technological change</span>")}</h2></div>
+<div class="mf a2mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MANIFESTO)}</div></div></section>
 
-<section class="light abv" id="values"><div class="wrap">{sh(t("Our Values · 价值观", "Our Values"), t("我们的信念", "What we believe"))}<div class="vacc">{vals}</div></div></section>
+<section class="dark a2v" id="values"><div class="wrap"><div class="lab rv">{t("Our Values · 价值观", "Our Values")}</div><div class="a2vg" data-sw>{vals}</div></div></section>
 
-<section class="dark nm abnm" id="name"><div class="wrap"><div class="ng2">{sh(t("The Name · 命名", "The Name"), t("三个 I，一次跃迁", "Three I&rsquo;s, one leap"))}
-<p class="rv nmp">{t("iLEAP 的标志由“弧形”与字母组成。弧形象征飞跃的运动轨迹，也是一座桥梁——连接前沿科学与企业创新，连接现在与更远的未来。", "The iLEAP mark combines an arc with the letters. The arc traces the path of a leap — and forms a bridge between frontier science and business innovation, between today and a longer future.")}</p></div>
-<div class="eq rv">{"".join(f'<div class="eqi" style="--d:{k*200}ms"><b><u>I</u>{en[1:]}</b>{t(f"<span>{zh}</span>", "")}</div><i class="op">{"+" if k < 2 else "="}</i>' for k, (en, zh, a, b, c) in enumerate(C.III))}<div class="eqr">{alogo("v", "white")}</div></div></div></section>
+<section class="paper a2n" id="name"><div class="wrap">{sh(t("The Name · 命名", "The Name"), t("三个 I，一次跃迁", "Three I&rsquo;s, one leap"), t("iLEAP 的标志由“弧形”与字母组成。弧形象征飞跃的运动轨迹，也是一座桥梁——连接前沿科学与企业创新，连接现在与更远的未来。", "The iLEAP mark combines an arc with the letters. The arc traces the path of a leap — and forms a bridge between frontier science and business innovation, between today and a longer future."), True)}
+<div class="n3 rv"><div class="n3s"><i class="n3dot" aria-hidden="true"></i>{pillars}</div><div class="a2nr"><i aria-hidden="true">=</i>{alogo("v", "color")}<p>{t("三个 I 叠在一起，就是 iLEAP 的 <b>i</b><br><b>LEAP</b> 是由此完成的一次创新跃迁", "Three I&rsquo;s stand together as the <b>i</b> in iLEAP<br><b>LEAP</b> is the leap they make")}</p></div></div></div></section>
 
-<section class="light" id="position"><div class="wrap">{sh(t("Where We Stand · 定位", "Where We Stand"), t("在科研、产业与<span class=\"nb1\">创新教育的交汇处</span>", "Where research, industry<br>and innovation education meet"), t("不同于传统管理课程，也不同于科技应用培训——iLEAP 以前沿科研与产业一线为知识来源，以创新决策能力为培养指向。", "Neither a traditional management course nor technology-application training: iLEAP draws on frontier research and industry, and aims at innovation decision-making."), True)}
-<div class="xg"><div class="orbit rv" aria-hidden="true"><div class="o o1"><span>Science</span></div><div class="o o2"><span>Industry</span></div><div class="o o3"><span>Education</span></div><div class="core">iLEAP</div></div>
-<div class="xl">{"".join(f'<div class="rv" style="--d:{i*120}ms"><em>{en}</em><b>{zh}<small>{sub}</small></b><p>{d}</p></div>' for i, (en, zh, sub, d) in enumerate(C.CROSS))}</div></div>
-<div class="pos3">{"".join(f'<div class="rv" style="--d:{i*100}ms"><em>{k}</em><b>{h}</b><p>{d}</p></div>' for i, (k, h, d) in enumerate(C.POSITION))}</div></div></section>
+<section class="light a2p" id="position"><div class="wrap">{sh(t("Where We Stand · 定位", "Where We Stand"), t("在科研、产业与<br>创新教育的交汇处", "Where research, industry<br>and innovation education meet"), t("不同于传统管理课程，也不同于科技应用培训——iLEAP 以前沿科研与产业一线为知识来源，以创新决策能力为培养指向。", "Neither a traditional management course nor technology-application training: iLEAP draws on frontier research and industry, and aims at innovation decision-making."), True)}
+<div class="a2pg rv" data-sw>{venn}<div class="a2pl">{plist}</div></div><div class="a2p3">{pos3}</div></div></section>
 
-<section class="abtl" id="history"><div class="wrap">{sh(t("Milestones · 发展历程", "Milestones"), t("从国际视野到扎根湾区，<br>每一期多接入一层创新资源", "From a global view to Bay Area roots:<br>each cohort adds a layer"))}<div class="tline"><div class="tbar"><i></i></div>{hist}</div></div></section>
+<section class="dark a2h" id="history"><div class="wrap">{sh(t("Milestones · 发展历程", "Milestones"), t("从国际视野到扎根湾区，<br>每一期多接入一层创新资源", "From a global view to Bay Area roots:<br>each cohort adds a layer"))}
+<div class="a2hg rv" data-sw><div class="a2hf">{himgs}</div><div class="a2hl">{hrows}</div></div></div></section>
 
-{sustech_block("host")}'''
+{sustech_block("host", x=True)}'''
     page("about.html", t("关于 iLEAP", "About"), t("iLEAP 企业家培养计划的使命、价值观、命名与发展历程。", "The mission, values, name and milestones of the iLEAP Business Leaders Program."), body)
 
 TICON = ["M12 3a9 9 0 1 0 9 9M12 7.5a4.5 4.5 0 1 0 4.5 4.5M12 12l7-7M16 4.5h3.5V8",        # 判断新赛道：靶心
@@ -390,7 +400,7 @@ def program():
       ("core", "light", t("核心课程", "Insight"), f'''<div class="wrap pin g3c"><div class="pl">{chapc(0)}{pfig(0)}<p class="note">{t("具体主题与师资以正式课程安排为准。", "Topics and faculty are subject to the official course schedule.")}</p></div>
 <div class="mlist rv" role="tablist" aria-label="{t("课程模块", "Modules")}">{mlist}</div><div class="mdets rv">{mdets}</div></div>'''),
       ("lab", "paper", t("Lab 研学", "Innovation"), f'''<div class="wrap pin g2"><div class="pl">{chapc(1)}<ol class="vsteps">{steps}</ol></div>
-<div class="pr"><span class="tlab rv">{t("六个前沿方向", "Six frontier directions")}</span><div class="lnav lg6">{labs6}</div><a class="lnk dk" href="lab.html">{t("了解前沿 Lab 研学", "More about Frontier Lab")}</a></div></div>'''),
+<div class="pr"><span class="tlab rv">{t("前沿方向", "Frontier directions")}</span><div class="lnav lg6">{labs6}</div><a class="lnk dk" href="lab.html">{t("了解前沿 Lab 研学", "More about Frontier Lab")}</a></div></div>'''),
       ("project", "light lpsec", t("真实课题", "Implementation"), f"""<div class="wrap pin lqw"><div class="lq" data-lq style="--px:9%">
 <svg class="lqa" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lqg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FCBEB"/><stop offset=".55" stop-color="#00A0D7"/><stop offset="1" stop-color="#004687"/></linearGradient><linearGradient id="lqf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A0D7" stop-opacity=".12"/><stop offset="1" stop-color="#00A0D7" stop-opacity="0"/></linearGradient></defs>
 <path d="M0,520 C220,520 400,430 520,90 L520,600 L0,600Z" fill="url(#lqf)"/><path class="lqb" d="M0,520 C220,520 400,430 520,90"/></svg>
@@ -439,7 +449,7 @@ def workshop_detail(i, k):
     others = "".join(f'<a href="workshop-{C.WORKSHOP_KEYS[j]}.html" class="wko rv" style="--d:{(j%3)*80}ms"><div><img src="assets/img/{f2}" alt="" loading="lazy"><i>W{j+1:02d}</i></div><span><b>{n2}</b>{ico("arrow")}</span></a>' for j, (f2, n2, d2) in enumerate(C.WORKSHOPS) if j != i)
     body = f"""<section class="wkh"><canvas class="field" data-v="{WKV.get(k, "network")}" aria-hidden="true"></canvas><div class="wrap wkhg">
 <div class="wkht"><div class="lab rv"><a class="crumb" href="program.html#workshops">{t("实战工作坊", "Workshops")}</a> · {code} / W{N:02d}</div><h1 class="rv" style="--d:100ms">{n}</h1><p class="rv" style="--d:200ms">{D["lead"]}</p>
-<ul class="wkchips rv" style="--d:300ms">{chips}</ul><div class="wkcta rv" style="--d:400ms"><a class="btn lg" href="#how">{t("工作坊怎样进行", "How it works")} {ico("arrow")}</a><a class="lnk" href="admissions.html">{t("第三期招生", "Apply for Cohort 3")}</a></div></div>
+<ul class="wkchips rv" style="--d:300ms">{chips}</ul><div class="wkcta rv" style="--d:400ms"><a class="btn lg" href="#how">{t("工作坊怎样进行", "How it works")} {ico("arrow")}</a><a class="lnk" href="admissions.html">{t("2027 年入学", "Apply for 2027 entry")}</a></div></div>
 <div class="wkvis rv" style="--d:200ms" data-tilt><div class="wkframe"><img src="assets/img/{f}" alt="{n}"><i class="scan"></i><i class="grid"></i></div><span class="hud a"></span><span class="hud b"></span><span class="hud c"></span><span class="hud d"></span>
 <div class="wkcode"><b>{code}</b>{t(f"<span>{alt_name}</span>", "")}</div><div class="wkping"><i></i>{t("实战工作坊", "Hands-on workshop")}</div></div></div></section>
 {partner}<section class="wkwhy"><div class="wrap wkwg"><div>{sh(t("Why · 为什么需要", "Why it matters"), t("为什么要有<br>这个工作坊", "Why this<br>workshop"))}</div><ol class="wkwl">{why}</ol></div></section>
@@ -503,16 +513,31 @@ GRP_DESC = {"sci": ("来自国内外工程院、科学院与顶尖高校，帮�
 RING = {"biz": 0, "pol": 1, "sci": 2}
 
 def network_block():
-    orb = []
-    for key, (gname, ps) in C.PEOPLE.items():
-        r = RING[key]; n = len(ps)
-        btns = "".join(f'<button class="po" style="--a:{(360 / n) * j + r * 17:.1f}deg" data-name="{esc(full or nm)}" data-title="{esc(tt)}" data-group="{gname}" data-img="assets/img/people_cut/{cut(f)}" aria-label="{esc(full or nm)}"><span class="av"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{nm}</b></span></button>' for j, (nm, full, f, tt) in enumerate(ps))
-        orb.append(f'<div class="ring r{r}" data-g="{key}">{btns}</div>')
+    # 一条从原点不断向外展开的螺旋线：没有内圈外圈，只有先后；线的尽头还在延伸
+    allp = sorted(((j + .5) / len(ps), key, row) for key, (gname, ps) in C.PEOPLE.items() for j, row in enumerate(ps))
+    R0, G = 6.5, 12.6
+    rad = lambda th: R0 + G * th / (2 * math.pi)
+    xy = lambda th: (50 + rad(th) * math.cos(th - math.pi / 2), 50 + rad(th) * math.sin(th - math.pi / 2))
+    def walk(sp):
+        th, out = 0.9, []
+        for _ in allp:
+            out.append(th); th += sp / rad(th)
+        return out
+    lo, hi = 6.0, 20.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if rad(walk(mid)[-1]) > 44.5: hi = mid
+        else: lo = mid
+    ths = walk(lo); end = ths[-1]
+    path = lambda t0, t1: "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in (xy(t0 + (t1 - t0) * k / 240) for k in range(241)))
+    gn = {key: gname for key, (gname, ps) in C.PEOPLE.items()}
+    btns = "".join(f'<button class="po sp" data-g="{key}" style="left:{xy(th)[0]:.2f}%;top:{xy(th)[1]:.2f}%;--i:{i}" data-name="{esc(full or nm)}" data-title="{esc(tt)}" data-group="{gn[key]}" data-img="assets/img/people_cut/{cut(f)}" aria-label="{esc(full or nm)}"><span class="av"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{nm}</b></span></button>' for i, (th, (_, key, (nm, full, f, tt))) in enumerate(zip(ths, allp)))
+    orb = [f'<div class="nspin"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="sl" pathLength="1" d="{path(-R0 * 2 * math.pi / G, end)}"/><path class="st" d="{path(end, end + 1.5)}"/><circle class="so" cx="50" cy="50" r=".9"/></svg>{btns}</div>']
     legend = "".join(f'<a href="#g-{key}" class="lgd" data-g="{key}"><i class="c{RING[key]}"></i><span><b>{gname}</b><em>{t(GRP_DESC[key][0], GRP_DESC[key][1])}</em></span></a>' for key, (gname, ps) in C.PEOPLE.items())
     bands = "".join(f'<div class="pgb" id="g-{key}"><div class="pgh rv"><i>0{k+1}</i><h3>{gname}</h3><p>{t(GRP_DESC[key][0], GRP_DESC[key][1])}</p></div><div class="pgrid">{person_cards(key)}</div></div>' for k, (key, (gname, ps)) in enumerate(C.PEOPLE.items()))
     gtabs = "".join(f'<a class="tab" href="#g-{key}">{gname}</a>' for key, (gname, ps) in C.PEOPLE.items())
     return f"""<section class="orbsec" id="network"><div class="wrap orbg"><div class="orbt">{sh(t("Network · 专家网络", "Network"), t("一张持续生长的<br>专家网络", "A network<br>that keeps growing"))}<div class="lgds">{legend}</div></div>
-<div class="norb rv" role="group" aria-label="{t("专家网络轨道图，点击头像查看", "Mentor network: select a portrait for details")}"><div class="ncore"><img src="assets/img/brand/ileap_h_white_trim.png" alt=""><span>{t("专家网络", "Mentor network")}</span></div>{"".join(orb)}</div></div></section>
+<div class="norb nsp rv" role="group" aria-label="{t("专家网络轨道图，点击头像查看", "Mentor network: select a portrait for details")}">{"".join(orb)}</div></div></section>
 <section class="light" id="people"><div class="wrap"><div class="ftool rv"><div class="tabs">{gtabs}</div><label class="srch">{ico("search")}<input type="search" id="psearch" placeholder="{t("搜索姓名或机构", "Search mentors")}" aria-label="{t("搜索导师", "Search mentors")}"></label></div>
 {bands}<p class="empty" hidden>{t("没有找到匹配的导师。", "No matching mentors found.")}</p>
 <p class="note">{t("以上为历届项目及学院活动汇聚的部分专家资源，按姓氏拼音排序；第三期嘉宾将结合研修主题陆续邀请。", "A selection of experts from past cohorts and School events, listed alphabetically by surname. Cohort 3 speakers will be announced by module.")}</p></div></section>"""
@@ -553,25 +578,68 @@ def community():
 <dialog class="lightbox" id="lb"><button class="mclose" aria-label="{t("关闭", "Close")}">{ico("close")}</button><button class="lbn prev" aria-label="{t("上一张", "Previous")}">{ico("arrow")}</button><figure><img alt=""><figcaption></figcaption></figure><button class="lbn next" aria-label="{t("下一张", "Next")}">{ico("arrow")}</button></dialog>"""
     page("community.html", t("社群", "Community"), t("iLEAP 企业家社群与往期影像。", "The iLEAP community and moments from past cohorts."), body)
 
-# ════════════════ 第三期招生 ════════════════
+# ════════════════ 2027 年入学（招生页） ════════════════
 def admissions():
     A = C.ADMIT
-    facts = "".join(f'<div class="rv" style="--d:{i*90}ms"><em>{k}</em><b>{v}</b></div>' for i, (k, v) in enumerate(A["facts"]))
-    who = "".join(f'<li class="rv" style="--d:{i*80}ms">{ico("check")}{w}</li>' for i, w in enumerate(A["who"]))
-    steps = "".join(f'<li class="rv" style="--d:{i*120}ms"><span class="fn"><i></i>0{i+1}</span><b>{tt}</b><p>{d}</p></li>' for i, (tt, d) in enumerate(A["steps"]))
+    F = dict(zip(["start", "span", "place", "fee", "cert"], A["facts"]))
+    FI = {"start": "M5 6h14v14H5zM5 10h14M9 3v5M15 3v5", "span": "M12 3a9 9 0 1 0 9 9M12 7v5l3.5 2M17 3.5h4V7", "time": "M4 7h16v13H4zM4 11h16M8 15h3M8 4v4M16 4v4",
+          "place": ICONS["pin"], "fee": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 7.5 12 12l3.5-4.5M12 12v5.5M8.5 12.5h7M8.5 15h7", "cert": "M6 3h12v12H6zM9 7h6M9 10.5h6M9 15v6l3-2 3 2v-6"}
+    fic = lambda k: f'<svg class="adi" viewBox="0 0 24 24" aria-hidden="true"><path d="{FI[k]}"/></svg>'
+    # 顶部事实条
+    notes = {"span": t("共 12 次，每次周末 2 天", "12 modules, 2 days each on weekends"),
+             "fee": t("含教学、资料与参访，食宿交通自理", "Teaching, materials and site visits included; accommodation, meals and travel at your own expense")}
+    big = t('2027<i>年</i>4<i>月</i>', 'April 2027')
+    kval = {}
+    kcell = lambda k, i, cls="": f'<div class="adkc {cls} rv" style="--d:{380 + i*70}ms"><dt>{F[k][0]}</dt><dd>{kval.get(k, F[k][1])}{f"<small>{notes[k]}</small>" if k in notes else ""}</dd></div>'
+    kp = (f'<div class="adk"><div class="adk0 rv" style="--d:300ms"><em>{F["start"][0]}</em><b>{big}</b></div><dl class="adkg">'
+          + "".join(kcell(k, i) for i, k in enumerate(["span", "place", "fee", "cert"])) + '</dl></div>')
+    # 概览：三个 I
+    iii = "".join(f'<div class="rv" style="--d:{k*120}ms"><span><u>I</u>{en[1:]}</span><b>{pw}</b><p>{sub}</p></div>' for k, (en, zh, pw, sub, d) in enumerate(C.III))
+    who = "".join(f'<li class="rv" style="--d:{i*80}ms"><i>0{i+1}</i><div>{w}</div></li>' for i, w in enumerate(A["who"]))
+    # 研修体系：四块内容，逐一点开
+    chips = lambda xs: '<span class="adch">' + "".join(f"<i>{x}</i>" for x in xs) + "</span>"
+    L = C.LAYERS
+    prog = [(L[0][0], "Insight", L[0][1], "gallery/课堂_对话访谈.jpg", t("课程模块", "Modules"), [m[0] for m in C.MODULES], "program.html#core"),
+            (L[1][0], "Innovation", L[1][1], "gallery/实验室_走进实验室.jpg", t("研学方向", "Directions"), [x[1] for x in C.LABS], "lab.html"),
+            (t("真实课题共创", "Real-project co-creation"), "Implementation", t("带着企业真问题来，跨行业小组全年共创，在企业创新成果路演会上发布。", "Bring a real business question; a cross-industry group works on it all year and presents it at the iLEAP innovation showcase."), "gallery/课堂_小组共创工作坊.jpg", t("课题方向", "Project themes"), [x[0] for x in C.TOPICS], "program.html#project"),
+            (t("实战工作坊", "Workshops"), "Implementation", t("围绕企业创新中的具体问题，由一线团队带着真实案例展开；每期开设的主题以实际安排为准。", "Practitioners bring real cases on specific innovation questions. Topics offered in each cohort are subject to actual arrangements."), "scene/AI前线案例工作坊.jpg", t("主题库", "Topic pool"), [x[1] for x in C.WORKSHOPS], "program.html#workshops")]
+    pits = "".join(f'''<div class="adpi{" on" if i == 0 else ""}" data-i="{i}"><button class="adpb" data-hit><i>0{i+1}</i><b>{n}</b><span>{en}</span></button><div class="adpd"><div><figure><img src="assets/img/{img}" alt="{n}" loading="lazy"></figure><p>{d}</p><em>{cl}</em>{chips(cs)}<a class="lnk" href="{h}">{t("了解详情", "Learn more")}</a></div></div></div>''' for i, (n, en, d, img, cl, cs, h) in enumerate(prog))
+    # 导师
+    ppl = [p for _, (_, ps) in C.PEOPLE.items() for p in ps]
+    mq = "".join(f'<div class="mqp"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{n}</b><span>{tt}</span></div>' for n, full, f, tt in ppl)
+    roles = "".join(f'<li class="rv" style="--d:{i*70}ms"><b>{a}</b><span>{b}</span></li>' for i, (a, b, _) in enumerate(C.FACULTY_ROLES))
+    # 研修安排、学费与证书
+    fee_note = notes["fee"]
+    cell = lambda k, cls="", extra="", pre="": f'<div class="adf {cls} rv">{fic(k)}<em>{F[k][0]}</em>{pre}<b>{F[k][1]}</b>{extra}</div>'
+    facts = cell("start") + cell("span", "", f'<p>{notes["span"]}</p>') + cell("place") + cell("fee", "big", f"<p>{fee_note}</p>") + cell("cert", "big")
+    steps = "".join(f'<li class="rv" style="--d:{i*110}ms"><i>0{i+1}</i><b>{tt}</b></li>' for i, tt in enumerate(A["steps"]))
     faq = "".join(f'<details class="faq rv"><summary>{q}<span>{ico("plus")}</span></summary><p>{a}</p></details>' for q, a in A["faq"])
-    body = f'''<section class="adhero"><canvas class="field" data-v="launch" aria-hidden="true"></canvas><div class="wrap">
-<div class="lab rv">Admissions · 2027</div><h1 class="rv" style="--d:120ms">{t("第三期，<br><span class=gr>招生启动</span>", "Cohort 3<br><span class=gr>is now open</span>")}</h1>
-<p class="rv" style="--d:240ms">{t("湾区前沿科研领衔 · 跨界导师专业支持 · 企业家持续共创", "Led by Bay Area frontier research · Supported by cross-sector mentors · Built on peer co-creation")}</p>
-<div class="hcta rv" style="--d:360ms"><a class="btn lg" href="apply.html">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="#faq">{t("常见问题", "FAQ")}</a></div>
-<div class="kp">{facts}</div></div></section>''' + subnav([("who", t("招生对象", "Who should apply")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ")), ("apply", t("在线申请", "Apply"))]) + f'''
-<section class="light" id="who"><div class="wrap ad2"><div>{sh(t("Who · 招生对象", "Who"), t("我们在找<br>这样的企业家", "Who we are<br>looking for"))}</div><ul class="chk">{who}</ul></div></section>
-<section class="paper" id="process"><div class="wrap">{sh(t("Process · 申请流程", "Process"), t("从申请到入学", "From application to enrollment"))}<div class="wkflow f5"><div class="fline"><i></i></div><ol>{steps}</ol></div></div></section>
-<section class="light" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<p class="note">{t("具体安排以学校正式公布的信息为准。", "Arrangements are subject to official announcements by the University.")}</p></div></div></section>
-<section class="dark" id="apply"><div class="wrap apc"><div>{sh(t("Apply · 在线申请", "Apply"), t("提交申请，<br>开启第三期之旅", "Apply now<br>for Cohort 3"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与您联系，发送招生简章并安排创新需求交流。", "The online application takes about 3 minutes. After you apply, the program team will contact you, send the prospectus and arrange a conversation about your innovation needs."))}
+    body = f'''<section class="adh"><div class="wrap adhw"><div><div class="lab rv">Admissions · 2027</div><h1 class="rv" style="--d:120ms">{t("2027 年入学，<br><span class=gr>申请开启</span>", "2027 entry.<br><span class=gr>Applications open</span>")}</h1>
+<p class="rv" style="--d:240ms">{S["theme"]}</p>
+<div class="hcta rv" style="--d:340ms"><a class="btn lg" href="apply.html">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="#overview">{t("一页看懂这一期", "The program at a glance")}</a></div>
+</div>{kp}</div></section>''' + subnav([("overview", t("项目概览", "Overview")), ("who", t("招生对象", "Who should apply")), ("program", t("研修体系", "Program")), ("mentors", t("导师", "Mentors")), ("facts", t("安排与费用", "Schedule & fee")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ"))]) + f'''
+<section class="light ado" id="overview"><div class="wrap"><div class="lab rv">{t("Overview · 项目概览", "Overview")}</div><h2 class="adgoal rv" style="--d:100ms">{t("<span>在科技与市场变革中，</span><br class=dbr><span>洞察创新机会、</span><span>作出战略判断，</span><span>并推动企业创新行动</span>", "Spot innovation opportunities, make strategic judgments and drive innovation in your company, amid technological and market change")}</h2>
+<div class="ado3">{iii}</div>
+<p class="adnot rv">{t("iLEAP 不是科技应用培训，也不是技术转移项目。它面向企业决策者，由科学家、产业专家与跨行业企业家共同参与，培养科技变革时代的创新决策能力。", "iLEAP is neither technology-application training nor a technology-transfer scheme. It is for business decision-makers, and brings scientists, industry experts and entrepreneurs from different sectors together to build innovation decision-making for an era of technological change.")}</p></div></section>
+
+<section class="paper adw" id="who"><div class="wrap adwg"><div>{sh(t("Who · 招生对象", "Who"), t("如果你是<br>这样的企业家", "If this sounds<br>like you"))}<figure class="adwf rv"><img src="assets/img/gallery/合影_课堂合影.jpg" alt="{t("往期学员", "Past participants")}" loading="lazy"><figcaption>{t("往期学员在课堂", "Past participants in class")}</figcaption></figure></div><ol class="adwl">{who}</ol></div></section>
+
+<section class="dark adp" id="program"><div class="wrap adpg" data-sw><div class="adph"><div class="lab rv">{t("Program · 研修体系", "Program")}</div><h2 class="rv" style="--d:100ms">{t("课程、研学与课题，<br>围绕创新决策展开", "Courses, Lab visits and projects,<br>built around innovation decisions")}</h2></div>
+<div class="adpl rv">{pits}</div></div></section>
+
+<section class="light adm" id="mentors"><div class="wrap adwg"><div>{sh(t("Mentors · 导师与专家", "Mentors"), t("科学家、企业家与<br>战略学者同行", "Alongside scientists,<br>entrepreneurs and strategists"))}<p class="rv admp">{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk dk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div><ul class="admr">{roles}</ul></div>
+<div class="mq admq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div></section>
+
+<section class="paper adfs" id="facts"><div class="wrap">{sh(t("Schedule & Fee · 研修安排与费用", "Schedule & Fee"), t('研修安排、<br class="mbr">学费与结业证书', "Schedule, fee and certificate"))}<div class="adfg">{facts}</div></div></section>
+
+<section class="light ads" id="process"><div class="wrap">{sh(t("Process · 申请流程", "Process"), t("从申请到入学", "From application to enrollment"))}<ol class="adst">{steps}</ol></div></section>
+
+<section class="paper" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<p class="note">{t("具体安排以学校正式公布的信息为准。", "Arrangements are subject to official announcements by the University.")}</p></div></div></section>
+
+<section class="dark" id="apply"><div class="wrap apc"><div>{sh(t("Apply · 在线申请", "Apply"), t("提交申请，<br>2027 年入学", "Apply now<br>for 2027 entry"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与您联系，发送招生简章并安排入学面试。", "The online application takes about 3 minutes. After you apply, the program team will contact you, send the prospectus and arrange an admission interview."))}
 <a class="btn lg rv" href="apply.html">{t("填写申请表", "Start your application")} {ico("arrow")}</a></div>
 <div class="qrb rv"><figure><img src="assets/img/brand/qr_consult.png" alt="{t("招生咨询微信二维码", "Admissions enquiry WeChat QR code")}" loading="lazy"><figcaption>{t("微信咨询", "Enquire on WeChat")}</figcaption></figure><p>{t("咨询邮箱", "Enquiries")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></section>'''
-    page("admissions.html", t("第三期招生", "Cohort 3 Admissions"), t("iLEAP 企业家培养计划第三期招生：2027 年 4 月开学，全年 12 次集中研修。在线报名与常见问题。", "iLEAP Business Leaders Program Cohort 3: starting April 2027, 12 modules across the year. Apply online and read the FAQ."), body)
+    page("admissions.html", t("2027 年入学", "2027 Entry"), t("iLEAP 企业家培养计划 2027 年入学申请：2027 年 4 月开学，全年 12 次集中研修。在线报名与常见问题。", "iLEAP Business Leaders Program Cohort 3: starting April 2027, 12 modules across the year. Apply online and read the FAQ."), body, cls="adx")
 
 # ════════════════ 在线申请表（独立的白底页面，只做填表一件事） ════════════════
 def apply_page():
@@ -611,7 +679,7 @@ def apply_page():
 <nav><a class="apback" href="admissions.html">{ico("arrow")}{t("返回招生页", "Back to admissions")}</a><a class="lang" href="{other("apply.html")}" hreflang="{t("en", "zh-CN")}" lang="{t("en", "zh-CN")}" aria-label="{t("Switch to English", "切换到中文")}"><b{" class=on" if L == "zh" else ""}>中</b><i></i><b{" class=on" if L == "en" else ""}>EN</b></a></nav></header>
 <div class="apwrap">
 <div class="aphd"><p class="apk">{t("iLEAP 企业家培养计划 · 第三期", "iLEAP Business Leaders Program · Cohort 3")}</p><h1>{t("在线申请表", "Application form")}</h1>
-<p>{t("填写约需 3 分钟，带 * 的为必填项。提交后，项目团队将与您联系，发送招生简章并安排创新需求交流。", "This takes about 3 minutes. Fields marked * are required. After you apply, the program team will contact you, send the prospectus and arrange a conversation about your innovation needs.")}</p></div>
+<p>{t("填写约需 3 分钟，带 * 的为必填项。提交后，项目团队将与您联系，发送招生简章并安排入学面试。", "This takes about 3 minutes. Fields marked * are required. After you apply, the program team will contact you, send the prospectus and arrange an admission interview.")}</p></div>
 <form class="apform" id="applyForm" novalidate>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 {s1}
@@ -620,9 +688,9 @@ def apply_page():
 {s4}
 <div class="apsub"><label class="agree"><input type="checkbox" name="agree" required><span>{t("我同意项目团队使用以上信息与我联系，信息仅用于本次招生。", "I agree that the program team may use this information to contact me. It will be used for this admissions round only.")}</span></label>
 <button class="btn lg" type="submit">{t("提交申请", "Submit application")} {ico("arrow")}</button><p class="fmsg" role="status" aria-live="polite"></p></div></form>
-<div class="apdone" id="applyDone" hidden tabindex="-1"><i>{ico("check")}</i><h1>{t("申请已提交", "Application received")}</h1><p>{t("感谢您的申请。项目团队将尽快与您联系，发送第三期招生简章，并安排创新需求交流。", "Thank you for applying. The program team will be in touch soon, send you the Cohort 3 prospectus and arrange a conversation about your innovation needs.")}</p><a class="btn lg" href="admissions.html">{t("返回招生页", "Back to admissions")}</a></div>
+<div class="apdone" id="applyDone" hidden tabindex="-1"><i>{ico("check")}</i><h1>{t("申请已提交", "Application received")}</h1><p>{t("感谢您的申请。项目团队将尽快与您联系，发送招生简章，并安排入学面试。", "Thank you for applying. The program team will be in touch soon, send you the Cohort 3 prospectus and arrange an admission interview.")}</p><a class="btn lg" href="admissions.html">{t("返回招生页", "Back to admissions")}</a></div>
 <p class="apft">{t("咨询邮箱", "Enquiries")}　<a href="mailto:{S["email"]}">{S["email"]}</a></p></div>'''
-    page("apply.html", t("第三期在线申请", "Apply for Cohort 3"), t("iLEAP 企业家培养计划第三期在线申请表。", "Online application form for iLEAP Business Leaders Program Cohort 3."), body, dark=False, cls="applyp", bare=True)
+    page("apply.html", t("2027 年入学在线申请", "Apply for 2027 entry"), t("iLEAP 企业家培养计划第三期在线申请表。", "Online application form for iLEAP Business Leaders Program Cohort 3."), body, dark=False, cls="applyp", bare=True)
 
 def notfound():
     body = f'''<section class="nf"><canvas class="field" aria-hidden="true"></canvas><div class="wrap">{alogo("v", "white", "nflogo", S["name"], True)}<div class="lab">404</div><h1>{t("这一页还在飞跃途中", "This page is still mid-leap")}</h1><p>{t("您访问的页面不存在或已移动。", "The page you are looking for does not exist or has moved.")}</p><a class="btn lg" href="index.html">{t("返回首页", "Back to home")}</a></div></section>'''

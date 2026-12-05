@@ -377,6 +377,18 @@
   });
 })();
 
+/* ── 通用切换：容器 [data-sw] 里，带 data-hit 的元素被悬停/聚焦/点按时，同一 data-i 的元素都加上 .on ── */
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-sw]'), function (box) {
+    var all = [].slice.call(box.querySelectorAll('[data-i]'));
+    function on(i) { all.forEach(function (x) { x.classList.toggle('on', x.dataset.i === i); }); }
+    all.forEach(function (x) {
+      var h = x.hasAttribute('data-hit') ? x : x.querySelector('[data-hit]'); if (!h) return;
+      ['mouseenter', 'focus', 'click'].forEach(function (ev) { h.addEventListener(ev, function () { on(x.dataset.i); }); });
+    });
+  });
+})();
+
 /* ── 子页头图动效：同一“弧形”语言下的六种变体（2026-12-02） ──
    bridge 关于 · layers 研修体系 · matrix 前沿Lab · network 导师 · ripple 社群 · launch 招生 */
 (function () {
