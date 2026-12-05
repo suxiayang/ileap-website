@@ -79,7 +79,7 @@ def mega(h):
         tags = [t("总览", "ALL"), "I·1", "I·2", "I·3", "+"]
         ds = [t("以真实课题为主线，三层研修贯穿全年", "One real project, three layers, one year")] + list(C.LAYER_SHORT) + [t("把方法带进真实场景", "Methods, applied to real situations")]
         left = f'<div class="mgc"><em class="mgh">{g1}</em>' + "".join(mi(k, u, x, ds[k], tags[k]) for k, (u, x) in enumerate(l1)) + '</div>'
-        right = f'<div class="mgc mgw"><em class="mgh">{g2}</em><div class="mgt">' + "".join(f'<a class="mt" href="{u}" style="--k:{k+2}"><img src="assets/img/nav/wk-{C.WORKSHOP_KEYS[k]}.jpg" alt="" loading="lazy"><b>{x}</b></a>' for k, (u, x) in enumerate(l2)) + '</div></div>'
+        right = f'<div class="mgc mgw"><em class="mgh">{g2}</em><div class="mgt">' + "".join(f'<a class="mt" href="{u}" style="--k:{k+2}"><img src="assets/img/nav/wk-{C.WORKSHOP_KEYS[k]}.png?v=5" alt="" loading="lazy"><b>{x}</b></a>' for k, (u, x) in enumerate(l2)) + '</div></div>'
         return f'<div class="dd mg"><div class="ddi mg2">{left}{right}</div></div>'
     if h == "lab.html":
         ls = M[h][0][1]
@@ -447,17 +447,54 @@ def workshop_detail(i, k):
     pt = D["partner"]
     partner = f'<section class="wkpart"><div class="wrap"><div class="wkpc rv"><em>{pt[0]}</em><b>{pt[1]}</b><p>{pt[2]}</p></div></div></section>' if pt else ""
     others = "".join(f'<a href="workshop-{C.WORKSHOP_KEYS[j]}.html" class="wko rv" style="--d:{(j%3)*80}ms"><div><img src="assets/img/{f2}" alt="" loading="lazy"><i>W{j+1:02d}</i></div><span><b>{n2}</b>{ico("arrow")}</span></a>' for j, (f2, n2, d2) in enumerate(C.WORKSHOPS) if j != i)
-    body = f"""<section class="wkh"><canvas class="field" data-v="{WKV.get(k, "network")}" aria-hidden="true"></canvas><div class="wrap wkhg">
-<div class="wkht"><div class="lab rv"><a class="crumb" href="program.html#workshops">{t("实战工作坊", "Workshops")}</a> · {code} / W{N:02d}</div><h1 class="rv" style="--d:100ms">{n}</h1><p class="rv" style="--d:200ms">{D["lead"]}</p>
-<ul class="wkchips rv" style="--d:300ms">{chips}</ul><div class="wkcta rv" style="--d:400ms"><a class="btn lg" href="#how">{t("工作坊怎样进行", "How it works")} {ico("arrow")}</a><a class="lnk" href="admissions.html">{t("2027 年入学", "Apply for 2027 entry")}</a></div></div>
-<div class="wkvis rv" style="--d:200ms" data-tilt><div class="wkframe"><img src="assets/img/{f}" alt="{n}"><i class="scan"></i><i class="grid"></i></div><span class="hud a"></span><span class="hud b"></span><span class="hud c"></span><span class="hud d"></span>
-<div class="wkcode"><b>{code}</b>{t(f"<span>{alt_name}</span>", "")}</div><div class="wkping"><i></i>{t("实战工作坊", "Hands-on workshop")}</div></div></div></section>
-{partner}<section class="wkwhy"><div class="wrap wkwg"><div>{sh(t("Why · 为什么需要", "Why it matters"), t("为什么要有<br>这个工作坊", "Why this<br>workshop"))}</div><ol class="wkwl">{why}</ol></div></section>
-<section class="light wkhow" id="how"><div class="wrap">{sh(t("How · 工作坊方式", "How it works"), t("工作坊怎样进行", "How the workshop runs"))}<div class="wkflow"><div class="fline"><i></i></div><ol>{how}</ol></div></div></section>
-<section class="wkq"><div class="wrap wkqg"><div>{sh(t("Take home · 带着问题来", "Take home"), t("工作坊结束时，<br>你可以更有依据地回答", "By the end, you can answer<br>these with more confidence"))}<p class="note">{C.WORKSHOP_NOTE}</p></div>
-<div class="console rv" data-type><div class="cbar"><i></i><i></i><i></i><span>iLEAP · {code} · {alt_name if L == "zh" else C.WORKSHOPS[i][1]}</span></div><ol>{ask}</ol></div></div></section>
-<section class="paper"><div class="wrap">{sh(t("More · 更多工作坊", "More"), t("其他实战工作坊", "Other workshops"))}<div class="wkog">{others}</div></div></section>"""
-    page(f"workshop-{k}.html", n, f"{n}｜{d}" if L == "zh" else f"{n} | {d}", body)
+    ARW = '<svg class="wba" viewBox="0 0 84 26" aria-hidden="true"><path pathLength="1" d="M3 15 C 22 3, 44 24, 76 11"/><path pathLength="1" d="M64 3 L78 11 L66 21"/></svg>'
+    if L == "zh" and n.endswith("工作坊"): h1 = f'{n[:-3]}<span class="hl">工作坊</span>'
+    elif L != "zh" and " " in n: h1 = f'{n.rsplit(" ", 1)[0]} <span class="hl">{n.rsplit(" ", 1)[1]}</span>'
+    else: h1 = f'<span class="hl">{n}</span>'
+    why = "".join(f'<li class="rv" style="--d:{j*120}ms"><span class="wn">0{j+1}</span><div><b><span class="hl">{a}</span></b><p>{b}</p></div></li>' for j, (a, b) in enumerate(D["why"]))
+    # 每个工作坊的“怎样进行”各有一种图式，和它的白模讲同一件事：
+    # ai 把一块装进去｜scene 三个场景取景框｜product 从粗到精｜marketing 漏斗｜strategy 分岔再收拢｜transfer 两岸一桥｜global 一条航线
+    LBL = {"scene": "SCENE", "product": "STAGE", "global": "PORT"}.get(k, "STEP")
+    TAG = {"transfer": [t("科研团队", "Research team"), t("合作方式", "Partnership"), t("企业", "Company")]}.get(k, ["", "", ""])
+    how = "".join(f'<li class="rv" style="--d:{j*180}ms"{(f" data-tag={chr(34)}{TAG[j]}{chr(34)}") if TAG[j] else ""}><i class="dot" aria-hidden="true"></i><em>{LBL} 0{j+1}</em><b>{a}</b><p>{b}</p></li>' for j, (a, b) in enumerate(D["how"]))
+    DECO = {"strategy": '<svg class="wfd" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path class="alt" pathLength="1" d="M200 45 C 340 45, 360 10, 600 10 S 860 45, 1000 45"/><path class="alt" pathLength="1" d="M200 45 C 340 45, 360 80, 600 80 S 860 45, 1000 45"/><path pathLength="1" d="M200 45 L1000 45"/></svg><div class="wfn" aria-hidden="true"><i></i><i class="tri"></i><i class="on"></i></div>',
+            "global": '<svg class="wfd" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M200 95 Q 600 70 1000 15"/></svg><div class="wfn" aria-hidden="true"><i></i><i></i><i class="on"></i></div>'}.get(k, "")
+    how = f'</ol><div class="wfx wfx-{k} rv">{DECO}</div><ol class="wbfl wf-{k}">{how}'
+    how = how  # 前面的空 <ol> 由下方替换去掉
+    ask = "".join(f'<li class="rv" style="--d:{j*140}ms"><em>Q{j+1}</em><span>{q}</span></li>' for j, q in enumerate(D["ask"]))
+    partner = f'<section class="wbpt"><div class="wrap"><div class="wbpc rv"><em>{pt[0]}</em><b>{pt[1]}</b><p>{pt[2]}</p></div></div></section>' if pt else ""
+    whysec = f'<section class="wbw"><div class="wrap wkwg"><div>{sh(t("Why · 为什么需要", "Why it matters"), t("为什么要有<br>这个工作坊", "Why this<br>workshop"))}</div><ol class="wbwl">{why}</ol></div></section>'
+    howsec = f"""<section class="wbf" id="how"><div class="wrap">{sh(t("How · 工作坊方式", "How it works"), t("工作坊怎样进行", "How the workshop runs"))}{how[5:]}</ol></div></section>"""
+    close = ""; lead = D["lead"]
+    sheet = ""; hcls = ""; crumb2 = ""; kick = ""; dda = ""
+    ST = D.get("story")
+    if ST:
+        hcls = " big"
+        DA = '<svg class="dd dd-a" viewBox="0 0 160 110" aria-hidden="true"><path pathLength="1" d="M8 20 C 40 4, 86 6, 110 40 C 122 58, 118 76, 132 92"/><path pathLength="1" d="M110 88 L134 95 L139 70"/></svg><svg class="dd dd-s" viewBox="0 0 60 34" aria-hidden="true"><path pathLength="1" d="M10 30 L2 14"/><path pathLength="1" d="M28 22 L28 2"/><path pathLength="1" d="M46 30 L56 14"/></svg>'
+        dda = DA
+        DB = '<svg class="dd dd-b" viewBox="0 0 60 70" aria-hidden="true"><path pathLength="1" d="M30 4 C 10 18, 50 30, 28 46 C 22 52, 28 58, 30 64"/><path pathLength="1" d="M17 53 L30 66 L44 55"/></svg>'
+        DC = '<svg class="dd dd-c" viewBox="0 0 60 60" aria-hidden="true"><path pathLength="1" d="M30 6 C 12 6, 4 20, 6 34 C 8 50, 24 56, 38 52 C 52 48, 58 34, 52 20 C 48 10, 36 4, 24 8"/></svg>'
+        DR = '<svg class="dd dd-r" viewBox="0 0 100 60" aria-hidden="true"><path pathLength="1" d="M4 44 C 24 10, 60 8, 88 26"/><path pathLength="1" d="M70 15 L90 27 L74 43"/></svg>'
+        DU = '<svg class="dd dd-u" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 80 4, 160 20, 240 10 S 360 6, 396 14"/></svg>'
+        kick = f'<p class="wbk rv" style="--d:60ms"><span>{ST["hook"][0]}</span>{" " if L != "zh" else ""}<span>{ST["hook"][1]}</span></p>'
+        pains = "".join(f'<li class="rv" style="--d:{j*220}ms"><span>{q}</span></li>' for j, q in enumerate(ST["pains"]))
+        whysec = f'<section class="wbs"><div class="wrap"><h2 class="rv">{ST["pain_h"]}</h2><ol class="wbsl">{pains}</ol><p class="wbst rv" style="--d:300ms">{DB}{ST["turn"][0]}<br><span class="hl">{ST["turn"][1]}</span></p></div></section>'
+        CIR = '<svg viewBox="0 0 120 56" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 30 C 10 12, 44 4, 70 6 C 98 8, 114 18, 108 32 C 102 48, 60 54, 34 48 C 14 44, 8 34, 20 22"/></svg>'
+        rows = "".join("<tr>" + f"<th>{r[0]}</th>" + "".join(f"<td>{x}</td>" for x in r[1:4]) + f'<td class="v{" on" if j == 0 else ""}"><b>{r[4]}</b>{CIR if j == 0 else ""}</td></tr>' for j, r in enumerate(ST["sheet_rows"]))
+        sheet = f'<section class="wsh"><div class="wrap wshg"><div class="wsht">{sh(ST["sheet_lab"], ST["sheet_h"])}<p class="rv" style="--d:150ms">{ST["sheet_p"]}</p></div><div class="wshp rv" style="--d:200ms"><table><thead><tr>{"".join(f"<th>{c}</th>" for c in ST["sheet_cols"])}</tr></thead><tbody>{rows}</tbody></table><p class="wshn">{ST["sheet_note"]}</p></div></div></section>'
+        lead = ST["lead"]
+        steps = "".join(f'<li class="rv" style="--d:{j*150}ms"><em>{j+1}{DC}</em><div><b>{a}</b><p>{b}</p></div></li>' for j, (a, b) in enumerate(D["how"]))
+        howsec = f'<section class="wsh" id="how"><div class="wrap">{sh(ST["how_lab"], ST["how_h"])}<div class="wshg"><ol class="wsts">{steps}</ol><div class="wshp rv" style="--d:200ms">{DR}<table><thead><tr>{"".join(f"<th>{c}</th>" for c in ST["sheet_cols"])}</tr></thead><tbody>{rows}</tbody></table><p class="wshn">{ST["sheet_note"]}</p></div></div></div></section>'
+        close = f'<section class="wbc"><div class="wrap"><p class="wbk rv">{ST["hook"][0]}{ST["hook"][1]}</p><h2 class="rv" style="--d:120ms"><span>{ST["close_h"]}{DU}</span></h2><a class="btn lg rv" style="--d:240ms" href="admissions.html">{t("2027 年入学", "Apply for 2027 entry")} {ico("arrow")}</a></div></section>'
+    body = f"""<section class="wbh{hcls}"><div class="wrap wbhg">
+<div class="wbht"><div class="lab rv">{t("实战工作坊", "Workshops")} · {code} / W{N:02d}</div>{kick}<h1 class="rv" style="--d:160ms">{h1}</h1><p class="rv" style="--d:260ms">{lead}</p>
+<div class="wkcta rv" style="--d:320ms"><a class="btn" href="admissions.html">{t("2027 年入学", "Apply for 2027 entry")} {ico("arrow")}</a><a class="lnk" href="#how">{t("工作坊怎样进行", "How it works")}</a></div></div>
+<div class="wbv rv" style="--d:200ms"><span class="wbno" aria-hidden="true">{code}</span><figure class="wbp"><img src="assets/img/{f}" alt="{n}"></figure>{dda}</div></div></section>
+{partner}{whysec}
+{howsec}
+<section class="wbq"><div class="wrap">{sh(t("Take home · 带着问题来", "Take home"), t("工作坊结束时，<br>你可以更有依据地回答", "By the end, you can answer<br>these with more confidence"))}<ol class="wbql">{ask}</ol><p class="wbnote">{C.WORKSHOP_NOTE}</p></div></section>{close}
+<section class="paper wbm"><div class="wrap">{sh(t("More · 更多工作坊", "More"), t("其他实战工作坊", "Other workshops"))}<div class="wkog">{others}</div></div></section>"""
+    page(f"workshop-{k}.html", n, f"{n}｜{d}" if L == "zh" else f"{n} | {d}", body, dark=False, cls=f"wkx wk-{k}")
 
 def workshops():
     for i, k in enumerate(C.WORKSHOP_KEYS): workshop_detail(i, k)
@@ -517,6 +554,10 @@ def lab_detail(i, k, n, e, d):
 <section class="wkq"><div class="wrap wkqg"><div>{sh(t("Take home · 带着问题来", "Take home"), t("研学结束时，<br>你可以更有依据地回答", "By the end, you can answer<br>these with more confidence"))}<p class="note">{t("研学方向、领衔科学家与参访安排结合学员企业需求设置，以正式发布为准。", "Directions, lead scientists and site visits are set according to participants&rsquo; needs; the official announcement prevails.")}</p></div>
 <div class="console rv" data-type><div class="cbar"><i></i><i></i><i></i><span>iLEAP · LAB {i+1:02d} · {LABWORD[k]}</span></div><ol>{ask}</ol></div></div></section>
 <section class="paper lxmore"><div class="wrap">{sh(t("More Labs · 其他前沿方向", "More Labs"), t("其他前沿方向", "Other frontier directions"))}<div class="lxog">{others}</div></div></section>"""
+    for _a, _b in (('class="light lxwhy"', 'class="dark lxwhy"'), ('class="lxtech"', 'class="dark lxtech"'), ('class="light lxfit"', 'class="dark lxfit"'), ('class="paper lxmore"', 'class="dark lxmore"')):
+        body = body.replace(_a, _b)
+    _fx = "full" if k in ("chip", "ai", "space") else "obj"
+    body = body.replace('id="lx-fit">', f'id="lx-fit"><div class="fxv {_fx}" aria-hidden="true"><video muted loop playsinline preload="none" data-src="assets/video/lab-{k}-glow.mp4"></video></div>', 1)
     if k in ():  # 有整屏级实拍的方向：首屏影像随滚动放大到整屏
         layer = f'<div class="cinel" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/video/lab-{k}-cine.jpg" data-src="assets/video/lab-{k}-cine.mp4"></video></div>'
         assert body.count('<section class="lxh lx2">') == 1 and body.count('</nav></section>') == 1

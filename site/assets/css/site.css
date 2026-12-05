@@ -2848,18 +2848,6 @@ body.applyp { background:#fff; color:var(--ink); }
 .en.labx .lx2 .lxht h1 { font-size:clamp(34px, min(4.2vw, 7.4vh), 62px); letter-spacing:0; }
 .en.labx .lx2 .lxht h1 { font-size:clamp(30px, min(3.5vw, 6vh), 50px); line-height:1.18; } @media (min-width:1001px) and (max-height:720px) { .labx .lx2 .lxht h1 { font-size:clamp(34px, min(4.2vw, 7.2vh), 60px); } }
 
-/* ════════ Lab 详情页 · 区块之间：流星划过夜色 ════════
-   理念：夜色不是背景板。往下滚的时候，一颗流星从深色区块里斜着落向边界，落地的一刻光沿边界铺开，下一个区块由此展开。
-   流星的位置由滚动决定——是读的人自己把它“划”过去的。每个边界只有这一颗，不做满天星。 */
-.labx .mtx { position:relative; overflow:hidden; }
-.mtr { position:absolute; left:0; width:100%; height:0; z-index:1; pointer-events:none; } .mtr.out { bottom:0; } .mtr.in { top:0; }
-.mtb { position:absolute; right:100%; top:-1px; width:clamp(160px, 22vw, 340px); height:2px; border-radius:2px; opacity:0; transform-origin:100% 50%; will-change:transform, opacity;
-  background:linear-gradient(90deg, rgba(127,203,235,0) 0%, rgba(127,203,235,.55) 62%, #fff 100%); filter:drop-shadow(0 0 6px rgba(0,160,215,.9)); }
-.mtb::after { content:""; position:absolute; right:-3px; top:-3px; width:8px; height:8px; border-radius:50%; background:#fff; box-shadow:0 0 18px 6px rgba(127,203,235,.85), 0 0 60px 18px rgba(0,160,215,.45); }
-.mtu { position:absolute; width:200vw; margin-left:-100vw; height:3px; opacity:0; transform:scaleX(0); will-change:transform, opacity;
-  background:linear-gradient(90deg, rgba(0,160,215,0) 0%, rgba(0,160,215,.8) 30%, #fff 50%, rgba(0,160,215,.8) 70%, rgba(0,160,215,0) 100%); box-shadow:0 0 28px 4px rgba(0,160,215,.7); }
-.mtr.out .mtu { bottom:0; } .mtr.in .mtu { top:0; }
-
 /* ════════ Lab 详情页 · 首屏开场：一扇窗打开成整个现场 ════════
    理念：未来感来自真实的现场，而不是图形。首屏右侧的窗里是实拍的产线；往下滚，这扇窗向四周打开直到铺满整屏，
    文字全部退场——这一屏只有现场，没有一个字压在画面上。再往下滚，页面才继续。手机上保持普通的窗口，不做放大。 */
@@ -2922,3 +2910,336 @@ body.applyp { background:#fff; color:var(--ink); }
 /* 物体型影像的出场：外层不做淡入（外层一透明，滤色就失效，黑底会闪出来），改成影像自己从无到有慢慢亮起 */
 .gxv video { animation:gxin 1.8s ease backwards; } @keyframes gxin { from { opacity:0; } }
 @media (prefers-reduced-motion: reduce) { .gxv video { animation:none; } }
+
+/* ════════ Lab 详情页 · 一夜到底 ════════
+   理念：首屏把人带进夜色里的前沿现场，往下读不该被拉回白天。整页是同一片夜：区块之间不换底色、不画分界，
+   只有远处的光在左右交替，像沿着一条路往深处走；内容靠字和细线立起来，不靠白色卡片。 */
+.labx main > section, .labx .lxin, .labx .wkq, .labx .lxtech { background:var(--night); color:#fff; }
+.labx main > section:not(.lx2) { position:relative; }
+.labx main > section:not(.lx2)::before { content:""; position:absolute; inset:-18% 0; pointer-events:none; background:radial-gradient(38% 46% at 88% 50%, rgba(0,114,177,.2), transparent 72%); }
+.labx main > section:not(.lx2):nth-of-type(odd)::before { background:radial-gradient(38% 46% at 10% 50%, rgba(0,114,177,.17), transparent 72%); }
+.labx main > section:not(.lx2) > .wrap { position:relative; z-index:1; }
+.labx main > section h2 { color:#fff; } .labx main > section .lead { color:var(--pale); }
+.labx .sxr { border-top-color:rgba(127,203,235,.22); } .labx .sxr i { color:var(--lt); } .labx .sxr h3 { color:#fff; } .labx .sxr p { color:var(--pale); }
+.labx .txc { background:linear-gradient(180deg, rgba(127,203,235,.09), rgba(127,203,235,.03)); box-shadow:inset 0 0 0 1px rgba(127,203,235,.2); }
+.labx .txc.on { box-shadow:inset 0 0 0 1px rgba(127,203,235,.42), 0 0 90px -30px rgba(0,160,215,.6); }
+.labx .lxt { color:#fff; background:rgba(127,203,235,.06); box-shadow:inset 0 0 0 1px rgba(127,203,235,.16); } .labx .lxt span { color:var(--lt); }
+.labx .lxt:hover { background:rgba(127,203,235,.12); box-shadow:inset 0 0 0 1px rgba(127,203,235,.3); }
+.labx .lxt.on { background:var(--g1); box-shadow:0 0 70px -24px rgba(0,160,215,.8); }
+.labx .lxqs { background:radial-gradient(70% 90% at 100% 0%, rgba(0,160,215,.4), transparent 60%), linear-gradient(150deg, rgba(12,66,128,.75), rgba(5,25,55,.6)); box-shadow:inset 0 0 0 1px rgba(127,203,235,.22); }
+.labx .lxo { color:#fff; } .labx .lxo span { color:var(--pale); } .labx .lxo > div { box-shadow:0 0 0 1px rgba(127,203,235,.2); }
+.labx .lx2.gx { background:radial-gradient(42% 50% at 72% 44%, rgba(0,114,177,.22), transparent 72%), linear-gradient(180deg, #01050D 0%, var(--night) 70%); }
+.labx .lx2.ix { background:linear-gradient(180deg, #01050D 0%, var(--night) 70%); }
+.labx .lxin { background:var(--night); }
+
+/* ════════ Lab 详情页 · 与你的企业：把问题带进现场 ════════
+   理念：Lab 研学不是参观，是带着自己企业的问题进场。所以这一屏不做“选项卡＋答案卡片”，
+   而是让现场的影像重新亮起来，你选一个行业，那个行业会带进来的问题就以整屏的大字站在现场里。
+   行业选项退到底部，和上面“三个信号”用同一种细线语言。手机上仍是点哪项、问题就在哪项下面展开。 */
+.fxv { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.fxv video { position:absolute; mix-blend-mode:screen; opacity:0; transition:opacity 1.8s var(--ease); }
+.fxv video.on { opacity:.62; }
+.fxv.full video { inset:0; width:100%; height:100%; object-fit:cover; }
+.fxv.obj video { right:1%; top:50%; height:92%; width:auto; transform:translateY(-50%); -webkit-mask-image:radial-gradient(closest-side, #000 55%, transparent 100%); mask-image:radial-gradient(closest-side, #000 55%, transparent 100%); }
+.fxv.obj video.on { opacity:.8; }
+.fxv::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, var(--night) 0%, rgba(2,10,28,0) 24%, rgba(2,10,28,0) 76%, var(--night) 100%), linear-gradient(90deg, rgba(2,10,28,.88) 0%, rgba(2,10,28,.6) 46%, rgba(2,10,28,.12) 100%); }
+@media (max-width:760px) { .fxv { display:none; } }
+@media (min-width:761px) {
+  .labx .lxfit { min-height:100vh; display:flex; align-items:center; overflow:hidden; padding:clamp(84px, 12vh, 130px) 0 clamp(60px, 9vh, 100px); }
+  .labx .lxfit > .wrap { flex:none; }
+  .labx .lxfit .sh { margin-bottom:clamp(30px, 6vh, 64px); } .labx .lxfit .sh h2 { font-size:clamp(20px, 1.7vw, 26px); line-height:1.5; font-weight:500; }
+  .labx .lxfit .sh.row { display:block; } .labx .lxfit .sh .lead { font-size:17px; margin:10px 0 0; max-width:none; text-align:left; }
+  .labx .lxsel { display:flex; flex-direction:column; gap:clamp(36px, 7vh, 84px); }
+  .labx .lxqs { order:1; background:none; box-shadow:none; padding:0; border-radius:0; overflow:visible; align-items:flex-start; min-height:clamp(220px, 34vh, 340px); }
+  .labx .lxqm { display:none; }
+  .labx .lxq em { font-size:17px; letter-spacing:2px; margin-bottom:clamp(16px, 2.6vh, 26px); }
+  .labx .lxq p { font-size:clamp(36px, 4.5vw, 70px); line-height:1.26; font-weight:600; max-width:15.5em; text-wrap:balance; text-shadow:0 0 50px rgba(2,10,28,.9); }
+  .en.labx .lxq p { font-size:clamp(28px, 3.3vw, 52px); max-width:22em; }
+  .labx .lxq:not([hidden]) { animation:fxq .9s var(--ease); }
+  .labx .lxtabs { order:2; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:clamp(16px, 2.4vw, 40px); }
+  .labx .lxt, .labx .lxt:hover, .labx .lxt.on { position:relative; flex-direction:column; align-items:flex-start; gap:10px; padding:20px 0 0; border-radius:0; background:none; box-shadow:none; transform:none; border-top:1px solid rgba(127,203,235,.24); font-size:18px; line-height:1.45; }
+  .labx .lxt { color:var(--pale); transition:color .4s; } .labx .lxt:hover, .labx .lxt.on { color:#fff; }
+  .labx .lxt::before { content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--sky); box-shadow:0 0 18px rgba(0,160,215,.9); transform:scaleX(0); transform-origin:left center; transition:transform .7s var(--ease); }
+  .labx .lxt.on::before { transform:scaleX(1); }
+  .labx .lxt span { font-size:15px; color:var(--lt); }
+}
+@keyframes fxq { from { opacity:0; filter:blur(14px); transform:translateY(18px); } to { opacity:1; filter:none; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .labx .lxq:not([hidden]) { animation:none; } }
+
+/* ════════ 工作坊详情页 · 白天的工作台 ════════
+   理念：Lab 是夜里远望前沿，工作坊是白天伏案动手。所以这里不要夜色和影像，而是一张亮着灯的工作台：
+   点阵纸铺底，现场照片像钉在桌上的样张，重点用马克笔划出来，三个步骤是一张连着手绘箭头的工作单，
+   最后要回答的问题是摊在桌面上的三张卡片。整页只用纸白和品牌蓝，文字都是深色。 */
+.wkx { --dots:radial-gradient(rgba(0,70,135,.17) 1px, transparent 1.5px) 0 0 / 28px 28px; }
+.hl { background:linear-gradient(transparent 62%, rgba(0,160,215,.34) 62%, rgba(0,160,215,.34) 93%, transparent 93%) no-repeat 0 0 / 0% 100%; transition:background-size 1.1s var(--ease) .45s; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.rv.in .hl, .no-js .hl { background-size:100% 100%; }
+.wbh { position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:center; padding:calc(var(--navh) + 36px) 0 56px; overflow:hidden; background:var(--dots), linear-gradient(180deg, #fff 0%, var(--paper) 100%); }
+.wbhg { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px, 5.5vw, 96px); align-items:center; }
+.wbht .lab { color:var(--mid); } .wbht .crumb { color:inherit; border-bottom:1px solid currentColor; }
+.wbht h1 { font-size:clamp(40px, 5vw, 78px); line-height:1.16; font-weight:700; color:var(--brand); margin:22px 0 26px; letter-spacing:.5px; }
+.en .wbht h1 { font-size:clamp(34px, 4vw, 62px); letter-spacing:0; }
+.wbht p { font-size:clamp(17px, 1.35vw, 19px); line-height:1.85; color:var(--ink); max-width:600px; }
+.wkx .wkcta { margin-top:36px; } .wkx .wkcta .lnk { color:var(--brand); }
+.wbv { position:relative; }
+.wbno { position:absolute; right:-6px; top:-.62em; font-family:var(--en); font-size:clamp(120px, 15vw, 230px); font-weight:200; line-height:1; letter-spacing:-4px; color:transparent; -webkit-text-stroke:1.2px rgba(0,70,135,.3); pointer-events:none; }
+.wbp { position:relative; margin:0; transform:rotate(1.6deg); transition:transform .7s var(--ease); }
+.wbp:hover { transform:rotate(0) translateY(-6px); }
+.wbp img { display:block; width:100%; height:auto; border-radius:4px; box-shadow:0 0 0 10px #fff, 0 0 0 11px var(--line), 0 50px 80px -34px rgba(0,50,110,.5); }
+.wbp::before { content:""; position:absolute; left:50%; top:-26px; z-index:1; width:120px; height:34px; margin-left:-60px; transform:rotate(-3deg); background:rgba(0,160,215,.3); box-shadow:0 1px 0 rgba(255,255,255,.6) inset; }
+.wbpt { background:#fff; padding:56px 0 0; }
+.wbpc { display:grid; grid-template-columns:auto 1fr; column-gap:32px; align-items:baseline; padding:30px 36px; border-left:4px solid var(--sky); background:var(--paper); border-radius:0 18px 18px 0; }
+.wbpc em { grid-row:1 / span 2; font-style:normal; font-size:15px; font-weight:600; letter-spacing:1.5px; color:var(--mid); } .wbpc b { font-size:24px; color:var(--brand); } .wbpc p { font-size:17px; color:var(--ink); margin-top:6px; }
+.wbw { background:#fff; } .wbw .wkwg .sh { position:sticky; top:140px; margin:0; }
+.wbwl { list-style:none; }
+.wbwl li { display:grid; grid-template-columns:110px 1fr; gap:24px; align-items:start; padding:38px 0; border-bottom:1px solid var(--line); }
+.wbwl li:first-child { padding-top:0; } .wbwl li:last-child { border-bottom:0; }
+.wbwl .wn { font-family:var(--en); font-size:68px; font-weight:200; line-height:.9; color:var(--sky); letter-spacing:-2px; }
+.wbwl b { display:block; font-size:clamp(22px, 2vw, 28px); line-height:1.5; color:var(--brand); margin-bottom:10px; } .wbwl p { font-size:17px; line-height:1.85; color:var(--ink); }
+.wbf { background:var(--dots), var(--paper); }
+.wbfl { list-style:none; display:grid; grid-template-columns:repeat(3, 1fr); background:#fff; border-radius:22px; box-shadow:0 0 0 1px var(--line), 0 50px 90px -50px rgba(0,50,110,.45); }
+.wbfl li { position:relative; padding:44px 40px 52px; transition:background .4s; } .wbfl li + li { border-left:1px dashed #9CC4DC; }
+.wbfl li:first-child { border-radius:22px 0 0 22px; } .wbfl li:last-child { border-radius:0 22px 22px 0; } .wbfl li:hover { background:var(--paper); }
+.wbfl em { display:block; font-family:var(--en); font-style:normal; font-size:15px; font-weight:600; letter-spacing:2.5px; color:var(--sky); }
+.wbfl b { display:block; font-size:clamp(22px, 2vw, 28px); color:var(--brand); margin:22px 0 12px; line-height:1.4; } .wbfl p { font-size:17px; line-height:1.85; color:var(--ink); }
+.wba { position:absolute; right:-42px; top:34px; z-index:2; width:84px; height:26px; overflow:visible; }
+.wba path { fill:none; stroke:var(--sky); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .9s var(--ease) .7s; }
+.wba path + path { transition-delay:1.4s; transition-duration:.4s; } .rv.in .wba path, .no-js .wba path { stroke-dashoffset:0; }
+.wbq { background:linear-gradient(180deg, #EAF4FB 0%, #D9ECF8 100%); overflow:hidden; }
+.wbql { list-style:none; display:grid; grid-template-columns:repeat(3, 1fr); gap:clamp(20px, 2.6vw, 40px); padding:10px 6px 0; }
+.wbql li { position:relative; display:flex; flex-direction:column; min-height:clamp(240px, 34vh, 320px); padding:44px 34px 40px; background:#fff; border-radius:4px; box-shadow:0 34px 50px -30px rgba(0,50,110,.55); }
+.js .wbql li.rv.in { transform:rotate(-2deg); } .js .wbql li.rv.in:nth-child(2) { transform:rotate(1.4deg) translateY(14px); } .js .wbql li.rv.in:nth-child(3) { transform:rotate(-.8deg); }
+.js .wbql li.rv.in:hover { transform:rotate(0) translateY(-10px); box-shadow:0 50px 70px -34px rgba(0,50,110,.6); transition-delay:0s; }
+.wbql li::before { content:""; position:absolute; left:50%; top:-8px; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:var(--g1); box-shadow:0 6px 10px -3px rgba(0,50,110,.6); }
+.wbql em { font-family:var(--en); font-style:normal; font-size:52px; font-weight:200; line-height:1; color:var(--sky); letter-spacing:-1px; }
+.wbql span { margin-top:auto; padding-top:26px; font-size:clamp(20px, 1.75vw, 25px); line-height:1.55; font-weight:600; color:var(--brand); }
+.wbnote { margin-top:clamp(44px, 7vh, 72px); font-size:15px; color:var(--ink); }
+@media (max-width:1000px) {
+  .wbhg { grid-template-columns:1fr; gap:56px; } .wbh { min-height:0; padding-bottom:72px; } .wbno { font-size:120px; }
+  .wbfl { grid-template-columns:1fr; } .wbfl li + li { border-left:0; border-top:1px dashed #9CC4DC; } .wbfl li, .wbfl li:first-child, .wbfl li:last-child { border-radius:0; padding:30px 26px 34px; }
+  .wba { right:auto; left:26px; top:auto; bottom:-14px; width:60px; transform:rotate(90deg); transform-origin:left center; display:none; }
+  .wbql { grid-template-columns:1fr; gap:26px; } .wbql li { min-height:0; padding:36px 26px 30px; } .wbql span { padding-top:16px; font-size:20px; }
+  .js .wbql li.rv.in, .js .wbql li.rv.in:nth-child(2), .js .wbql li.rv.in:nth-child(3) { transform:rotate(-.8deg); } .js .wbql li.rv.in:nth-child(2) { transform:rotate(.8deg); }
+  .wbwl li { grid-template-columns:64px 1fr; gap:14px; padding:26px 0; } .wbwl .wn { font-size:44px; } .wbw .wkwg .sh { position:static; margin-bottom:36px; }
+  .wbpc { grid-template-columns:1fr; padding:24px 22px; } .wbpc em { grid-row:auto; margin-bottom:6px; }
+  .wbp { transform:rotate(1deg); } .wbp img { box-shadow:0 0 0 7px #fff, 0 0 0 8px var(--line), 0 30px 50px -26px rgba(0,50,110,.5); }
+}
+@media (prefers-reduced-motion: reduce) { .hl { background-size:100% 100%; transition:none; } .wba path { stroke-dashoffset:0; transition:none; } }
+
+/* 工作坊首屏主视觉：白模直接立在纸面上
+   理念：和 Lab 成一对——Lab 是黑夜里自己发光的物体，工作坊是白天桌上的一件白色模型，只有一处品牌蓝，那一处就是这个工作坊讨论的事。
+   图片没有边框和底色，和纸面融在一起。 */
+.wbp, .wbp:hover { transform:none; } .wbp::before { display:none; }
+.wbp img { border-radius:0; box-shadow:none; mix-blend-mode:multiply; width:118%; max-width:none; margin:-4% -9% -2%; -webkit-mask-image:radial-gradient(closest-side, #000 74%, transparent 100%); mask-image:radial-gradient(closest-side, #000 74%, transparent 100%); }
+.wbp figcaption { margin-top:6px; text-align:right; font-size:13px; letter-spacing:1px; color:var(--mid); }
+.wbno { top:-.2em; right:0; -webkit-text-stroke-color:rgba(0,70,135,.22); }
+.js .wbv.rv.in .wbp img { animation:wbfloat 7s ease-in-out infinite; }
+@keyframes wbfloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+.wkx .wko > div { background:#fff; } .wkx .wko img { object-fit:contain; }
+@media (max-width:1000px) { .wbp img { width:108%; margin:-2% -4% 0; box-shadow:none; } }
+@media (prefers-reduced-motion: reduce) { .js .wbv.rv.in .wbp img { animation:none; } }
+
+/* 工作坊主视觉的底：高级灰。白模放在白纸上没有明暗差，像过曝；放在一层浅灰上，白才是白。
+   首屏整屏用这层灰，模型带一块柔和的落影；卡片里同样是灰底。导航下拉是深色面板，那里的缩略图用深蓝底。 */
+.wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #F5F5F7 0%, #E9EAEE 100%); }
+.wbp img { mix-blend-mode:normal; -webkit-mask-image:radial-gradient(closest-side, #000 62%, transparent 100%); mask-image:radial-gradient(closest-side, #000 62%, transparent 100%); }
+.wbno { -webkit-text-stroke-color:rgba(0,70,135,.26); }
+.wkx .wko > div { background:#E9EAEE; } .wkx .wko img { object-fit:cover; }
+.wk > div img[src*="img/wk/"] { object-fit:cover; }
+
+/* 导航里的工作坊缩略图：不要底色块。白模直接放在深色面板上，白色在深色里自然成立。 */
+.mg .mt img[src*="nav/wk-"] { border-radius:0; object-fit:contain; background:none; width:52px; height:52px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+
+
+/* 七个工作坊各有一层底色
+   理念：七件白模是同一套，只靠底色区分——像同一系列产品的七种配色。色彩都压得很浅，白模和品牌蓝仍是主角。
+   图片是透明底，底色写在样式里：详情页首屏整屏用它，卡片和研修体系页的图片位也用同一色。 */
+.wk-ai .wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #EEF2F8 0%, #DCE5F2 100%); } img[src*="img/wk/ai."] { background:linear-gradient(160deg, #EEF2F8, #DCE5F2); }
+.wk-scene .wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #F6F1E9 0%, #EADFCF 100%); } img[src*="img/wk/scene."] { background:linear-gradient(160deg, #F6F1E9, #EADFCF); }
+.wk-product .wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #EDF4F0 0%, #D9E8E0 100%); } img[src*="img/wk/product."] { background:linear-gradient(160deg, #EDF4F0, #D9E8E0); }
+.wk-marketing .wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #F8EFEC 0%, #F0DDD7 100%); } img[src*="img/wk/marketing."] { background:linear-gradient(160deg, #F8EFEC, #F0DDD7); }
+.wk-strategy .wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #F1EFF8 0%, #E0DCF0 100%); } img[src*="img/wk/strategy."] { background:linear-gradient(160deg, #F1EFF8, #E0DCF0); }
+.wk-transfer .wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #ECF4F6 0%, #D6E7EC 100%); } img[src*="img/wk/transfer."] { background:linear-gradient(160deg, #ECF4F6, #D6E7EC); }
+.wk-global .wbh { background:radial-gradient(rgba(0,40,90,.1) 1px, transparent 1.5px) 0 0 / 28px 28px, linear-gradient(180deg, #F7F3E4 0%, #EDE4C6 100%); } img[src*="img/wk/global."] { background:linear-gradient(160deg, #F7F3E4, #EDE4C6); }
+.wbp img, .wbp img[src] { background:none; -webkit-mask-image:none; mask-image:none; }
+.wkx .wko img, .wk > div img[src*="img/wk/"], .wkf img[src*="img/wk/"] { object-fit:contain; }
+
+
+/* ════════ 工作坊“怎样进行”：七种图式 ════════
+   理念：每个工作坊的三步，用它自己的白模讲的那件事来排。
+   AI 落地——把一块装进现有流程；场景——三个取景框；产品——从粗到精；营销——漏斗；
+   战略推演——先分岔、再收拢成一个决策；校企合作——两岸一桥；出海——一条航线三个港口。
+   蓝色只出现一次，落在那个工作坊最后要做出的判断上。手机上统一回到上下排列。 */
+.wfx { position:relative; } .wbfl .dot { display:none; }
+@media (min-width:1001px) {
+  .wkx .wbfl { background:none; box-shadow:none; border-radius:0; gap:22px; }
+  .wkx .wbfl li, .wkx .wbfl li:first-child, .wkx .wbfl li:last-child { background:#fff; border-radius:20px; border:0; box-shadow:0 0 0 1px var(--line), 0 30px 60px -40px rgba(0,50,110,.4); }
+  .wkx .wbfl li:hover { background:#fff; }
+  .wkx .wbfl li.blue, .wf-ai li:last-child, .wf-product li:last-child, .wf-marketing li:last-child, .wf-transfer li:nth-child(2), .wf-global li:last-child, .wf-strategy li:last-child, .wf-scene li:last-child .dot { background:linear-gradient(135deg, var(--brand), #0A6DB8) !important; }
+  .wf-ai li:last-child :is(b, p, em), .wf-product li:last-child :is(b, p, em), .wf-marketing li:last-child :is(b, p, em), .wf-transfer li:nth-child(2) :is(b, p, em), .wf-global li:last-child :is(b, p, em), .wf-strategy li:last-child :is(b, p, em) { color:#fff; }
+
+  /* AI 落地：三块拼在一起，最后一块从上方落进去 */
+  .wf-ai { gap:10px !important; } .wf-ai li { border-radius:14px !important; }
+  .wf-ai li:not(:last-child)::after { content:""; position:absolute; right:-21px; top:50%; width:32px; height:32px; margin-top:-16px; border-radius:50%; background:#fff; box-shadow:0 0 0 1px var(--line); z-index:2; }
+  .js .wf-ai li:last-child.rv { transform:translateY(-70px) rotate(-4deg); }
+  .js .wf-ai li:last-child.rv.in { transform:none; transition:transform .9s cubic-bezier(.3,1.5,.5,1) .6s, opacity .5s .4s; }
+
+  /* 场景：三个取景框，每个框里那只蓝盒子在不同位置 */
+  .wf-scene li { background:rgba(255,255,255,.55) !important; box-shadow:none !important; border-radius:0 !important; padding-top:96px; }
+  .wf-scene li::before, .wf-scene li::after { content:""; position:absolute; width:34px; height:34px; border:2.5px solid var(--brand); }
+  .wf-scene li::before { left:0; top:0; border-right:0; border-bottom:0; } .wf-scene li::after { right:0; bottom:0; border-left:0; border-top:0; }
+  .wf-scene .dot { display:block; position:absolute; top:34px; width:30px; height:30px; border-radius:7px; background:var(--sky); box-shadow:0 10px 16px -8px rgba(0,60,130,.6); }
+  .wf-scene li:nth-child(1) .dot { left:40px; } .wf-scene li:nth-child(2) .dot { left:calc(50% - 15px); } .wf-scene li:nth-child(3) .dot { right:40px; }
+
+  /* 产品：草稿（虚线）→ 原型（实线）→ 成品（实心） */
+  .wf-product li { padding-top:118px; }
+  .wf-product li:nth-child(1) { background:transparent !important; box-shadow:none !important; outline:2px dashed #7FB0D0; outline-offset:-2px; }
+  .wf-product li:nth-child(2) { box-shadow:0 0 0 2px var(--brand) !important; }
+  .wf-product .dot { display:block; position:absolute; left:40px; top:40px; width:54px; height:54px; }
+  .wf-product li:nth-child(1) .dot { border:2px dashed var(--brand); border-radius:38% 62% 55% 45% / 48% 40% 60% 52%; }
+  .wf-product li:nth-child(2) .dot { border:2.5px solid var(--brand); border-radius:16px; }
+  .wf-product li:nth-child(3) .dot { background:#fff; border-radius:50%; box-shadow:0 0 0 6px rgba(255,255,255,.25); }
+
+  /* 营销：漏斗，自上而下收窄 */
+  .wf-marketing { grid-template-columns:1fr !important; gap:6px !important; clip-path:polygon(0 0, 100% 0, 78% 100%, 22% 100%); }
+  .wf-marketing li { border-radius:0 !important; box-shadow:none !important; text-align:center; padding:34px 26% 36px !important; }
+  .wf-marketing li:nth-child(1) { padding-inline:16% !important; } .wf-marketing li:nth-child(2) { background:#E6F2FA !important; padding-inline:21% !important; }
+  .wf-marketing b { margin:10px 0 8px; }
+
+  /* 战略推演：一条路分成三条，再收拢成一个决策 */
+  .wfx-strategy, .wfx-global { margin-bottom:6px; } .wfd { display:block; width:100%; height:90px; overflow:visible; } .wfx-global .wfd { height:110px; }
+  .wfd path { fill:none; stroke:var(--brand); stroke-width:2.5; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.6s var(--ease) .3s; }
+  .wfd path.alt { stroke:var(--sky); stroke-width:2; } .rv.in .wfd path, .no-js .wfd path { stroke-dashoffset:0; }
+  .wfn i { position:absolute; top:45px; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:#fff; box-shadow:0 0 0 2.5px var(--brand); }
+  .wfn i:nth-child(1) { left:16.67%; } .wfn i:nth-child(2) { left:50%; } .wfn i:nth-child(3) { left:83.33%; } .wfn i.on { background:var(--brand); box-shadow:0 0 0 6px rgba(0,70,135,.18); }
+  .wfx-strategy .wfn i.tri { box-shadow:0 0 0 2.5px var(--brand), 0 -35px 0 -2px #fff, 0 -35px 0 0 var(--sky), 0 35px 0 -2px #fff, 0 35px 0 0 var(--sky); }
+  .wf-strategy li:nth-child(2) { box-shadow:0 0 0 1px var(--line), 10px 10px 0 -1px #fff, 10px 10px 0 0 var(--line), 20px 20px 0 -1px #fff, 20px 20px 0 0 var(--line) !important; }
+
+  /* 校企合作：两岸一桥 */
+  .wf-transfer { gap:0 !important; align-items:end; } .wf-transfer li { padding-top:84px; }
+  .wf-transfer li:nth-child(odd) { min-height:360px; }
+  .wf-transfer li:nth-child(2) { align-self:start; margin:46px -18px 0; z-index:2; border-radius:120px 120px 20px 20px / 70px 70px 20px 20px !important; text-align:center; box-shadow:0 34px 50px -30px rgba(0,50,110,.7) !important; }
+  .wf-transfer li::before { content:attr(data-tag); position:absolute; left:40px; top:34px; padding:5px 14px; border-radius:99px; font-size:15px; font-weight:600; letter-spacing:1px; color:var(--brand); box-shadow:inset 0 0 0 1.5px var(--brand); }
+  .wf-transfer li:nth-child(2)::before { left:50%; transform:translateX(-50%); color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7); white-space:nowrap; }
+
+  /* 出海：一条航线，三个港口 */
+  .wfx-global .wfd path { stroke-dasharray:.012 .012; stroke-dashoffset:0; opacity:0; transition:opacity 1s .3s; } .wfx-global.rv.in .wfd path, .no-js .wfx-global .wfd path { opacity:1; }
+  .wfx-global .wfn i:nth-child(1) { top:95px; } .wfx-global .wfn i:nth-child(2) { top:63px; } .wfx-global .wfn i:nth-child(3) { top:15px; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:5px; }
+  .wf-global { align-items:start; } .wf-global li:nth-child(1) { margin-top:0; } .wf-global li:nth-child(2) { margin-top:-30px; } .wf-global li:nth-child(3) { margin-top:-76px; }
+}
+@media (max-width:1000px) { .wfx { display:none; } }
+@media (prefers-reduced-motion: reduce) { .js .wf-ai li:last-child.rv { transform:none; } .wfd path { stroke-dashoffset:0; transition:none; } }
+@media (min-width:1001px) { .wfx-strategy .wfd path { stroke-dasharray:none; stroke-dashoffset:0; opacity:0; transition:opacity 1s var(--ease) .3s; } .wfx-strategy .wfd path.alt { transition-delay:.9s; } .wfx-strategy.rv.in .wfd path, .no-js .wfx-strategy .wfd path { opacity:1; } }
+
+/* ════════ 工作坊新叙事（样稿：AI 落地实战）════════
+   理念：不先介绍工作坊，先说出企业家自己的问题。
+   首屏是他心里那句问话；第二屏是他说过的三句话，让他认出自己；然后给他看课堂上真正要填的那张表；最后才是三步和带走的问题。 */
+.wbh.big h1 { font-size:clamp(54px, 7.4vw, 124px); line-height:1.08; letter-spacing:-.01em; }
+.wbh.big .wbhg { grid-template-columns:1.05fr .95fr; }
+.wbh.big .wbp img { width:150%; margin:-10% -30% -8% -20%; }
+.wbs { background:var(--night); color:#fff; padding:clamp(90px, 11vw, 170px) 0; }
+.wbs h2 { font-size:clamp(20px, 1.7vw, 26px); font-weight:500; line-height:1.6; color:var(--sky); margin-bottom:clamp(40px, 5vw, 76px); }
+.wbsl { list-style:none; display:grid; gap:clamp(26px, 3.2vw, 50px); }
+.wbsl li { position:relative; padding-left:clamp(44px, 5vw, 84px); font-size:clamp(28px, 3.5vw, 58px); font-weight:600; line-height:1.4; max-width:20em; }
+.wbsl li::before { content:"“"; position:absolute; left:0; top:-.18em; font-size:1.9em; line-height:1; color:var(--sky); font-family:Georgia, serif; }
+.wbsl li:nth-child(2) { margin-left:8%; } .wbsl li:nth-child(3) { margin-left:16%; }
+.wbst { margin-top:clamp(60px, 8vw, 130px); padding-top:clamp(36px, 4vw, 60px); border-top:1px solid rgba(127,203,235,.3); font-size:clamp(24px, 2.6vw, 42px); font-weight:500; line-height:1.6; }
+.wbs .hl { background-image:linear-gradient(transparent 62%, rgba(0,160,215,.55) 62%); color:#fff; }
+.wsh { background:var(--dots), #fff; } .wshg { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(40px, 5vw, 90px); align-items:center; }
+.wsht .sh { margin-bottom:26px; } .wsht p { font-size:18px; line-height:1.95; color:var(--ink); }
+.wshp { position:relative; background:#fff; padding:clamp(26px, 3vw, 46px) clamp(22px, 2.6vw, 40px) 26px; border-radius:6px; transform:rotate(-1.4deg); box-shadow:0 0 0 1px var(--line), 0 60px 90px -50px rgba(0,50,110,.55), 0 2px 0 #fff, 6px 8px 0 -1px #fff, 6px 8px 0 0 var(--line); }
+.wshp::before { content:""; position:absolute; left:50%; top:-16px; width:120px; height:32px; margin-left:-60px; border-radius:6px; background:linear-gradient(180deg, #C9D3DF, #9FB0C4); box-shadow:0 6px 10px -4px rgba(0,30,70,.45); }
+.wshp table { width:100%; border-collapse:collapse; font-size:17px; } .wshp th, .wshp td { padding:17px 10px; text-align:left; border-bottom:1px dashed #9CC4DC; white-space:nowrap; }
+.wshp thead th { font-size:15px; font-weight:600; letter-spacing:1px; color:var(--mid); border-bottom:2px solid var(--brand); } .wshp tbody th { font-weight:700; color:var(--brand); font-size:19px; }
+.wshp td.v { position:relative; } .wshp td.v b { font-weight:600; color:var(--ink); } .wshp td.v.on b { color:var(--mid); font-weight:800; }
+.wshp td.v svg { position:absolute; left:-10px; top:6px; width:calc(100% + 4px); max-width:110px; height:calc(100% - 12px); overflow:visible; }
+.wshp td.v path { fill:none; stroke:var(--sky); stroke-width:3; vector-effect:non-scaling-stroke; stroke-linecap:round; opacity:0; transition:opacity .6s 1s; } .rv.in td.v path, .no-js td.v path { opacity:1; }
+.wshn { margin-top:16px; font-size:14px; color:var(--ink); }
+@media (max-width:1000px) { .wbh.big .wbhg, .wshg { grid-template-columns:1fr; } .wbh.big .wbp img { width:118%; margin:-4% -9% -2%; } .wbsl li:nth-child(n) { margin-left:0; } .wshp { transform:none; overflow-x:auto; } }
+.wbsl li { max-width:none; text-wrap:balance; font-size:clamp(28px, 3.2vw, 52px); } .wbsl li:nth-child(2) { margin-left:6%; } .wbsl li:nth-child(3) { margin-left:12%; }
+.wbh.big h1 { font-size:clamp(44px, 5.5vw, 92px); line-height:1.16; } .en .wbh.big h1 { font-size:clamp(38px, 4.2vw, 68px); }
+/* 工作坊名字：问句上方的一块实心蓝牌，先让人知道这是哪个工作坊，再读那句问话 */
+.wbh.big h1 .wbnm { display:table; margin-bottom:clamp(20px, 2.2vw, 34px); padding:.42em .9em .46em; border-radius:12px; background:linear-gradient(135deg, var(--brand), #0A6DB8); color:#fff; font-size:clamp(22px, 2.1vw, 34px); font-weight:700; line-height:1.3; letter-spacing:.04em; box-shadow:0 18px 30px -18px rgba(0,60,130,.7); }
+/* 首屏的层级：先是企业家的一句话（引语，和下一屏三句引语同一种写法），再是工作坊的名字（大标题）。
+   问句是引子，名字是回答——“这个问题，就在这个工作坊里谈”。 */
+.wbh.big h1 { font-size:clamp(44px, 5vw, 86px); line-height:1.16; } .en .wbh.big h1 { font-size:clamp(40px, 4.4vw, 72px); }
+.wbk { position:relative; margin:clamp(8px, 1vw, 16px) 0 clamp(22px, 2.4vw, 38px); padding-left:1.5em; font-size:clamp(22px, 2.05vw, 32px); font-weight:500; line-height:1.5; color:var(--mid); }
+.wbk::before { content:"“"; position:absolute; left:0; top:-.12em; font-family:Georgia, serif; font-size:2.3em; line-height:1; color:var(--sky); }
+.wbh.big .wbht > p:not(.wbk) { margin-top:clamp(22px, 2.4vw, 36px); }
+.wbh .wbht p.wbk { max-width:none; margin:clamp(14px, 1.6vw, 26px) 0 clamp(14px, 1.5vw, 24px); padding-left:1.35em; font-size:clamp(24px, 2.5vw, 40px); font-weight:500; line-height:1.45; color:var(--mid); }
+.wbh .lab::before { display:none; } .wbh .lab { padding-left:0; gap:0; }
+.wkx .wkcta .btn .i { transform:none; }
+
+/* 新叙事的后半：承接 → 谁来讲 → 三步落在一张表上 → 收尾
+   承接是一句定位：这里培养的是判断，不是工具的用法。谁来讲只画像，不点名。三步和表并在一屏，因为三步做的就是填这张表。收尾回到首屏那句话。 */
+.wbb { background:#fff; padding:clamp(90px, 11vw, 170px) 0; }
+.wbbh { font-size:clamp(30px, 3.9vw, 64px); font-weight:700; line-height:1.4; color:var(--brand); max-width:22em; text-wrap:balance; }
+.wbbp { margin-top:clamp(28px, 3vw, 48px); font-size:clamp(18px, 1.5vw, 22px); line-height:1.9; color:var(--ink); max-width:34em; }
+.wbo { background:var(--dots), var(--paper); } .wbog { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(40px, 6vw, 110px); align-items:center; }
+.wbo .sh { margin-bottom:28px; } .wbol { font-size:clamp(20px, 1.7vw, 26px); font-weight:600; color:var(--brand); }
+.wboL { list-style:none; display:grid; gap:18px; }
+.wboL li { display:grid; grid-template-columns:76px 1fr; gap:26px; align-items:center; padding:28px 34px; background:#fff; border-radius:20px; box-shadow:0 0 0 1px var(--line), 0 30px 60px -44px rgba(0,50,110,.45); }
+.wboL li:nth-child(2) { margin-left:5%; } .wboL li:nth-child(3) { margin-left:10%; }
+.wboL svg { width:76px; height:76px; padding:18px; border-radius:50%; background:linear-gradient(135deg, var(--brand), #0A6DB8); fill:none; stroke:#fff; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.wboL b { display:block; font-size:clamp(20px, 1.7vw, 25px); color:var(--brand); margin-bottom:6px; } .wboL p { font-size:17px; line-height:1.8; color:var(--ink); }
+.wsh .wshg { grid-template-columns:.78fr 1.22fr; margin-top:8px; }
+.wsts { list-style:none; display:grid; gap:0; } .wsts li { display:grid; grid-template-columns:54px 1fr; gap:16px; padding:22px 0; border-bottom:1px dashed #9CC4DC; }
+.wsts li:last-child { border-bottom:0; } .wsts em { font-family:var(--en); font-style:normal; font-size:30px; font-weight:300; color:var(--sky); line-height:1.2; }
+.wsts b { display:block; font-size:clamp(20px, 1.7vw, 24px); color:var(--brand); margin-bottom:6px; } .wsts p { font-size:17px; line-height:1.8; color:var(--ink); }
+.wsts li:last-child b { display:inline; background:linear-gradient(transparent 62%, rgba(0,160,215,.4) 62%); } .wsts li:last-child p { margin-top:6px; }
+.wbc { padding:clamp(90px, 10vw, 150px) 0; text-align:center; } .wk-ai .wbc { background:linear-gradient(180deg, #EEF2F8, #DCE5F2); }
+.wbc .wbk { display:inline-block; font-size:clamp(20px, 1.9vw, 28px); font-weight:500; color:var(--mid); padding-left:1.35em; margin:0 0 18px; position:relative; }
+.wbc h2 { font-size:clamp(40px, 5.4vw, 88px); line-height:1.2; color:var(--brand); margin-bottom:clamp(30px, 3.4vw, 52px); } .wbc .btn .i { transform:none; }
+@media (max-width:1000px) { .wbog, .wsh .wshg { grid-template-columns:1fr; } .wboL li:nth-child(n) { margin-left:0; grid-template-columns:56px 1fr; gap:16px; padding:22px; } .wboL svg { width:56px; height:56px; padding:13px; } }
+.wk-scene .wbc { background:linear-gradient(180deg, #F6F1E9, #EADFCF); } .wk-product .wbc { background:linear-gradient(180deg, #EDF4F0, #D9E8E0); } .wk-marketing .wbc { background:linear-gradient(180deg, #F8EFEC, #F0DDD7); }
+.wk-strategy .wbc { background:linear-gradient(180deg, #F1EFF8, #E0DCF0); } .wk-transfer .wbc { background:linear-gradient(180deg, #ECF4F6, #D6E7EC); } .wk-global .wbc { background:linear-gradient(180deg, #F7F3E4, #EDE4C6); }
+.wshp th, .wshp td { white-space:normal; } .wshp tbody th, .wshp td.v { white-space:nowrap; } .wshp table { font-size:16.5px; }
+.wbh .wbht p.wbk { text-wrap:balance; } .wbh.big h1 { text-wrap:balance; } .wk-transfer .wbh.big h1 { font-size:clamp(38px, 4.5vw, 78px); }
+.wbk > span { display:inline-block; } .wbh .wbht p.wbk { text-wrap:wrap; }
+@media (max-width:1000px) { .wshp { overflow-x:auto; -webkit-overflow-scrolling:touch; } .wshp table { min-width:620px; } .wshp th, .wshp td { white-space:nowrap; } }
+
+/* 三句处境：不再用整屏深蓝。工作坊页是白天的工作台，中间插一块夜色会把页面切成两截。
+   改成白纸上的三句话——像会后记在纸上的原话，逐行向右错开；转折句用马克笔划线。 */
+.wbs { background:#fff; color:var(--ink); padding:clamp(80px, 9vw, 140px) 0; }
+.wbs h2 { color:var(--mid); font-size:clamp(17px, 1.3vw, 20px); font-weight:600; letter-spacing:1px; margin-bottom:clamp(34px, 4vw, 60px); } .wbs h2 br { display:none; }
+.wbsl { gap:clamp(20px, 2.4vw, 38px); } .wbsl li { color:var(--brand); font-size:clamp(26px, 2.9vw, 46px); font-weight:700; }
+.wbst { margin-top:clamp(50px, 6vw, 96px); padding-top:clamp(30px, 3.4vw, 50px); border-top:1px dashed #9CC4DC; color:var(--ink); font-size:clamp(22px, 2.1vw, 32px); }
+.wbs .hl { color:var(--brand); background-image:linear-gradient(transparent 62%, rgba(0,160,215,.4) 62%); }
+
+/* 三句处境 · 便签版：三张贴在纸面上的便签，像会后随手记下的原话。便签用该工作坊自己的底色，每张略微歪一点、高低错开。 */
+.wk-ai { --wa:#EEF2F8; --wb:#D5E0F0; } .wk-scene { --wa:#F6F1E9; --wb:#E8DAC6; } .wk-product { --wa:#EDF4F0; --wb:#D3E5DB; } .wk-marketing { --wa:#F8EFEC; --wb:#EFD8D1; }
+.wk-strategy { --wa:#F1EFF8; --wb:#DBD6EE; } .wk-transfer { --wa:#ECF4F6; --wb:#D0E4EA; } .wk-global { --wa:#F7F3E4; --wb:#EBDFBA; }
+@media (min-width:1001px) {
+  .wbs { background:var(--dots), #fff; }
+  .wbsl { grid-template-columns:repeat(3, 1fr); gap:clamp(22px, 2.6vw, 44px); align-items:start; padding:10px 6px 0; }
+  .wbsl li, .wbsl li:nth-child(n) { margin:0; max-width:none; padding:clamp(54px, 4.6vw, 76px) clamp(26px, 2.4vw, 40px) clamp(34px, 3vw, 50px); min-height:clamp(250px, 21vw, 330px); background:linear-gradient(165deg, var(--wa), var(--wb)); border-radius:3px 3px 3px 28px / 3px 3px 3px 22px; box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 34px 44px -30px rgba(0,40,90,.5), 0 2px 5px rgba(0,40,90,.08); font-size:clamp(22px, 2.1vw, 33px); line-height:1.5; text-wrap:wrap; transform:rotate(-2.2deg); transition:transform .5s var(--ease), box-shadow .5s; }
+  .wbsl li:nth-child(2) { transform:rotate(1.4deg); margin-top:34px; } .wbsl li:nth-child(3) { transform:rotate(-.8deg); margin-top:8px; }
+  .wbsl li:hover { transform:rotate(0) translateY(-6px); box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 50px 56px -34px rgba(0,40,90,.55), 0 2px 5px rgba(0,40,90,.08); }
+  .wbsl li::before { left:clamp(22px, 2.2vw, 36px); top:clamp(14px, 1.4vw, 22px); font-size:clamp(50px, 4.4vw, 72px); color:var(--mid); }
+  .wbsl li::after { content:""; position:absolute; left:50%; top:-13px; width:92px; height:26px; margin-left:-46px; background:rgba(255,255,255,.72); box-shadow:0 2px 5px rgba(0,40,90,.14); transform:rotate(-3deg); }
+  .wbsl li:nth-child(2)::after { transform:rotate(4deg); }
+  .wbst { border-top:0; padding-top:0; margin-top:clamp(56px, 6vw, 96px); text-align:center; }
+}
+.js .wbsl li.rv { opacity:0; } .js .wbsl li.rv.in { opacity:1; }
+/* 处境与“三步＋表”之间收紧：两块底色相同，中间不需要两份留白 */
+.wkx .wbs { padding-bottom:clamp(36px, 3.6vw, 56px); } .wkx .wbs + .wsh { padding-top:clamp(44px, 4.4vw, 70px); }
+.wkx .wbs { padding-top:clamp(56px, 5.6vw, 88px); }
+
+/* ════════ 工作坊页 · 手绘线条 ════════
+   理念：这是一张工作台，页面上的线条像讨论时随手用笔画上去的——箭头指向模型、圈出步骤、从三步引到那张表、在最后一句下面划一道。
+   线条在滚动到时一笔画出，画完后有很轻的“手抖”，像定格动画里的手绘线。 */
+.dd { position:absolute; overflow:visible; pointer-events:none; }
+.dd path { fill:none; stroke:var(--sky); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .9s var(--ease) .7s; }
+.dd path + path { transition-duration:.35s; transition-delay:1.5s; } .dd-s path:nth-child(n) { transition-duration:.3s; transition-delay:1.9s; } .dd-s path:nth-child(2) { transition-delay:2.05s; } .dd-s path:nth-child(3) { transition-delay:2.2s; }
+.rv.in .dd path, .no-js .dd path { stroke-dashoffset:0; }
+.rv.in .dd { animation:ddw .5s steps(1) 2.4s infinite; } @keyframes ddw { 0%, 100% { transform:rotate(0) translate(0, 0); } 33% { transform:rotate(.9deg) translate(.6px, -.8px); } 66% { transform:rotate(-.7deg) translate(-.6px, .5px); } }
+.dd-a { left:-4%; top:-2%; width:clamp(96px, 10vw, 150px); } .dd-s { right:17%; top:6%; width:clamp(40px, 4vw, 58px); } .dd-s path { stroke:var(--brand); }
+.dd-b { position:static; display:block; width:46px; margin:0 auto 14px; } .wbst { position:relative; }
+.wsts em { position:relative; width:54px; height:54px; display:grid; place-items:center; font-family:var(--en); font-size:24px; font-weight:600; color:var(--brand); } .dd-c { inset:0; width:100%; height:100%; } .dd-c path { stroke-width:2.4; transition-delay:.3s; }
+.wsts li { grid-template-columns:54px 1fr; gap:20px; align-items:start; border-bottom:0; padding:16px 0; }
+.dd-r { left:clamp(-104px, -7vw, -64px); top:38%; width:clamp(60px, 6.4vw, 96px); } .dd-r path { stroke:var(--brand); }
+.wbc h2 > span { position:relative; display:inline-block; } .dd-u { left:-2%; bottom:-.22em; width:104%; height:.3em; } .dd-u path { stroke-width:5; transition-delay:.6s; }
+/* 怎样进行：和上下两块一样是“纸面上的东西”——表略微歪着夹在板上，步骤的编号是手画的圈 */
+@media (min-width:1001px) { .js .wshp.rv.in { transform:rotate(-1.3deg); } .js .wbsl li.rv.in { transform:rotate(-2deg); } .js .wbsl li:nth-child(2).rv.in { transform:rotate(1.4deg); } .js .wbsl li:nth-child(3).rv.in { transform:rotate(-.8deg); } .js .wbsl li.rv.in:hover { transform:rotate(0) translateY(-6px); } }
+.wsh .sh .lab::before { display:none; } .wsh .sh .lab { padding-left:0; }
+@media (max-width:1000px) { .dd-a, .dd-s, .dd-r { display:none; } }
+@media (prefers-reduced-motion: reduce) { .dd path { stroke-dashoffset:0; transition:none; } .rv.in .dd { animation:none; } }

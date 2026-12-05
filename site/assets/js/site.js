@@ -389,42 +389,6 @@
   });
 })();
 
-/* ── Lab 详情页：流星划过夜色 ──
-   每个深色区块里有一颗流星，位置跟着滚动走：往下滚，它从右上斜着落向区块的边界，落到边界的一刻，一道光沿边界向两边铺开，下一个区块就此展开；
-   从浅色区块滚进深色区块时反过来，光先在边界亮起，流星从那里飞进夜色。 */
-(function () {
-  if (!document.body.classList.contains('labx')) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var secs = [].slice.call(document.querySelectorAll('main > section')).concat([].slice.call(document.querySelectorAll('footer.ft')));
-  var isDark = function (s) { return /\b(lx2|dark|lxin|wkq|ft)\b/.test(s.className); };
-  var items = [];
-  function add(sec, kind) {
-    var m = document.createElement('div'); m.className = 'mtr ' + kind; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<span class="mtb"></span><span class="mtu"></span>';
-    sec.classList.add('mtx'); sec.appendChild(m); items.push({ sec: sec, kind: kind, b: m.firstChild, u: m.lastChild });
-  }
-  secs.forEach(function (s, i) {
-    if (!isDark(s)) return;
-    if (i > 0 && !isDark(secs[i - 1])) add(s, 'in');
-    if (i < secs.length - 1) add(s, 'out');
-  });
-  var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, tick = false;
-  function draw() {
-    tick = false; var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    items.forEach(function (it) {
-      var r = it.sec.getBoundingClientRect(), out = it.kind === 'out';
-      var seam = out ? r.bottom : r.top, p = (vh - seam) / (vh * (out ? .62 : .8));
-      if (p <= 0 || p > 1.8) { it.b.style.opacity = 0; it.u.style.opacity = 0; return; }
-      var ix = vw * (out ? .3 : .68), dx = -vw * .44, dy = Math.min(vh * .6, r.height * .8), q = cl(p), x, y, f, fo;
-      if (out) { x = ix - dx * (1 - q); y = -dy * (1 - q); it.b.style.opacity = p >= 1 ? 0 : cl(q / .18); f = cl((p - .92) / .3); fo = p < 1.22 ? cl((p - .92) / .08) : cl(1 - (p - 1.22) / .5); }
-      else { x = ix + dx * q; y = dy * q; it.b.style.opacity = cl(q / .1) * cl((1 - q) / .3); f = cl(p / .3); fo = cl(p / .06) * cl(1 - (p - .3) / .5); }
-      it.b.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + Math.atan2(dy, dx).toFixed(4) + 'rad)';
-      it.u.style.left = ix + 'px'; it.u.style.opacity = fo; it.u.style.transform = 'scaleX(' + (f * (2 - f)).toFixed(3) + ')';
-    });
-  }
-  function req() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
-  window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); draw();
-})();
-
 /* ── Lab 详情页：首屏影像随滚动放大到整屏 ──
    影像其实一直铺满整屏，只是被裁成右侧一扇窗；往下滚，窗向四周打开，文字退场，最后只剩现场。 */
 (function () {

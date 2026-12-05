@@ -243,13 +243,13 @@ LAB_DETAIL = {
 LAYERS = [("Core curriculum", "From the big picture down to company decisions — a systematic framework for innovation decision-making.", "#core"),
           ("Frontier Lab", "Led by top scientists: into frontier labs, then along the industry chain to tech companies, pilot plants and production lines, to see where technology turns into business.", "#lab"),
           ("Hands-on co-creation", "A real company project runs all year, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
-WORKSHOPS = [("scene/AI前线案例工作坊.jpg", "AI Deployment Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
-             ("scene/场景方法论工作坊.jpg", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
-             ("scene/产品创新工作坊.jpg", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
-             ("gallery/课堂_学员听课.jpg", "AI Marketing & Growth Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
-             ("gallery/课堂_小组研讨教室.jpg", "AI Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, organization and competition during AI transformation, and discuss the timing, pacing and fallback options for major investments."),
-             ("gallery/课堂_科技成果转化授课.jpg", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
-             ("gallery/stationf参访.jpg", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
+WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
+             ("wk/scene.png?v=1", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
+             ("wk/product.png?v=1", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
+             ("wk/marketing.png?v=1", "AI Marketing & Growth Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
+             ("wk/strategy.png?v=1", "AI Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, organization and competition during AI transformation, and discuss the timing, pacing and fallback options for major investments."),
+             ("wk/transfer.png?v=1", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
+             ("wk/global.png?v=1", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
 WORKSHOP_NOTE = "The workshop library keeps growing. The workshops offered in each cohort are set by participants’ needs and partner resources, subject to the actual schedule."
 LAYER_SHORT = ["From the big picture down to company decisions", "Into frontier labs and along the industry chain", "A year of real-project co-creation and workshops"]
 
@@ -405,3 +405,58 @@ LAB_DETAIL["space"].update(
         ("Satellite internet", "Extending coverage to oceans, remote areas and the sky."),
         ("Remote sensing and spatial data", "Turning changes on the ground into decisions for agriculture, energy and city management."),
         ("Low-altitude infrastructure", "Vertiports, communications, navigation and traffic management are the precondition for scale.")])
+
+WORKSHOP_DETAIL["ai"]["story"] = dict(
+  hook=("Every demo looks great.", "Why does so little go live?"),
+  pain_h="This may<br>sound familiar",
+  pains=["We have run several pilots. None has entered a real workflow.", "Every vendor demo looks great. We cannot tell whose advice to take.", "Everyone says we should invest. No one can say how much, or when it pays back."],
+  turn=("The gap is rarely the model.", "It is data, process and people."),
+  sheet_lab="In class", sheet_h="Put your own operations<br>on the table, one by one",
+  sheet_p="After a deployment team walks through a real project, you fill in this sheet for your own company: which step is worth doing, whether the data is there, whether the organization can follow. Your group then discusses which one comes first.",
+  sheet_cols=["Business step", "Value", "Data", "Organization", "Group view"],
+  sheet_rows=[("Customer service Q&A", "High", "Good", "Easy", "Start here"), ("Quality inspection", "High", "Fair", "Medium", "Second"), ("Production scheduling", "High", "Weak", "Hard", "Fix data first"), ("R&D knowledge base", "Medium", "Good", "Easy", "In parallel")],
+  sheet_note="Sample content for illustration; not a real company.")
+WORKSHOP_DETAIL["ai"]["story"].update(
+  lead="Deployment teams bring real projects and take them apart with you.",
+  bridge=("What you need is not one more tool.", "It is the judgment of what to do first, how much to invest, and who drives it."),
+  bridge_p="This workshop does not teach how to use AI. It helps business leaders make better-grounded decisions about their own AI investment.",
+  who_lab="Who", who_h="People who put AI<br>into real operations", who_line="Not trend speakers. Delivery people.",
+  who=[("On site, long term", "They have taken AI projects from pilot to production inside companies, and know why projects move or stall."),
+       ("Bringing projects they built", "They talk about work they did themselves: the business problem, the technical design, the data preparation and the rollout."),
+       ("At the same table as you", "After the walkthrough they join the groups and comment on each leader's own operations.")],
+  how_lab="How it works", how_h="Three steps, landing on one sheet",
+  close_h="Bring this question with you.")
+
+def _st(k, **kw):
+    d = dict(pain_h="This may<br>sound familiar", how_lab="How it works", close_h="Bring this question with you.", sheet_note="Sample content for illustration; not a real company.", sheet_lab="", sheet_h="", sheet_p="")
+    d.update(kw); WORKSHOP_DETAIL[k]["story"] = d
+_st("scene", hook=("The technology is advanced.", "Why doesn't it sell?"),
+  pains=["Our specs beat the competition, yet customers say they have no use for it.", "The new product is built, but we cannot say who uses it, or when.", "Old use cases are crowded. Where the new ones are, everyone on the team says something different."],
+  turn=("Technology needs a use scenario", "before it becomes a business."), lead="Led by Wu Sheng's Scene Lab: start from users and business needs, and map your own innovation scenarios.",
+  how_h="Three steps, landing on one scenario sheet", sheet_cols=["Scenario", "Who", "When", "Gap in today's options", "Group view"],
+  sheet_rows=[("Home cleaning", "Young families", "After work", "Too many steps", "Design first"), ("Store inspection", "Chain store managers", "Before opening", "Manual records", "Second"), ("Camping", "Weekend travellers", "Away from power", "Short battery life", "Watch"), ("Elder care", "Adult children working away", "When not at home", "Late alerts", "In parallel")])
+_st("product", hook=("The technology leads.", "Why can't the product command its price?"),
+  pains=["Our specs are top of the industry, yet the price will not go up.", "R&D says the technology is ready. Sales says it is not what customers want.", "We launch several products a year. None becomes the mainstay."],
+  turn=("Technology is not a product.", "A product needs someone willing to pay."), lead="Product definition, refinement and launch pace: putting frontier technology back into user needs.",
+  how_h="Three steps, landing on one product-definition sheet", sheet_cols=["Product idea", "Target user", "Core value", "New technology", "Group view"],
+  sheet_rows=[("Lightweight casing", "Outdoor equipment makers", "Less weight", "New composites", "Define first"), ("Smart thermal module", "Appliance brands", "Lower power use", "On-device AI", "Second"), ("Fast-charge battery pack", "Power-tool users", "Less waiting", "New cell chemistry", "Prototype first"), ("Degradable packaging", "Food companies", "Compliance", "Bio-based materials", "Watch")])
+_st("marketing", hook=("Spend keeps rising.", "Why are customers getting fewer?"),
+  pains=["The same budget brings in noticeably fewer customers than last year.", "Customers ask AI first, then watch short videos, and only then reach us.", "The product has been upgraded. Our story is still the one from three years ago."],
+  turn=("How users discover, compare and buy", "has already changed."), lead="Take real marketing cases apart, then set them against your own users, channels and brand.",
+  how_h="Three steps, landing on one customer-journey sheet", sheet_cols=["Stage", "What users do now", "What we do now", "Gap", "Group view"],
+  sheet_rows=[("Discover", "Ask AI, watch short video", "Search ads", "Wide", "Adjust first"), ("Compare", "Reviews and word of mouth", "Product brochures", "Medium", "Second"), ("Buy", "Livestream and offline", "Distributors", "Medium", "Watch"), ("Buy again", "Communities and membership", "After-sales calls", "Wide", "In parallel")])
+_st("strategy", hook=("Once this money is committed,", "can we still turn back?"),
+  pains=["There are three technology routes. Someone calls each of them the future.", "Competitors have started investing. Do we follow or not?", "Everyone nods in the meeting. Afterwards each has a different worry."],
+  turn=("Once a major investment lands,", "it is hard to reverse."), lead="Scenario simulation: run the key decision through before you actually make it.",
+  how_h="Three steps, landing on one scenario sheet", sheet_cols=["Scenario", "Technology", "Market", "Competitors", "Group view"],
+  sheet_rows=[("Technology matures fast", "Costs fall sharply", "Demand arrives early", "Expand quickly", "Invest now"), ("Progress slows", "Costs stay high", "Customers wait", "Pull back", "Invest in stages"), ("A new route appears", "Old route displaced", "Customers shift", "New entrants", "Keep a fallback"), ("Policy tightens", "Compliance costs rise", "Exports restricted", "Turn local", "Wait")])
+_st("transfer", hook=("The technology is in the lab.", "Why doesn't it reach the production line?"),
+  pains=["The technology we want exists at a university, but we do not know whom to talk to.", "We negotiated for a year and got stuck on who owns the IP.", "The professor talks papers, we talk orders, and neither understands the other."],
+  turn=("Companies and research teams", "speak two different languages."), lead="Drawing on university research and technology-transfer practice: what it takes for a result to travel from lab to product.",
+  how_h="Three steps, landing on one partnership sheet", sheet_cols=["Model", "Company input", "IP", "Timeline", "Group view"],
+  sheet_rows=[("Contract R&D", "Per-project fee", "As agreed in contract", "Shorter", "Discuss first"), ("Joint lab", "Long-term funding", "Jointly held", "Longer", "Second"), ("Licensing", "Licence fee", "Right to use", "Short", "In parallel"), ("Equity for technology", "Equity", "Held by the company", "Long", "Watch")])
+_st("global", hook=("It sells well at home.", "Why doesn't it work abroad?"),
+  pains=["The same product stops selling once it crosses a border.", "We won the order, then certification and compliance held us up for six months.", "The people we send do not know the market. The people we hire there do not know us."],
+  turn=("Going global", "is more than shipping goods out."), lead="Business leaders and specialist firms with overseas experience take real cases apart: where to go, how, and how fast.",
+  how_h="Three steps, landing on one market-selection sheet", sheet_cols=["Market", "Demand fit", "Entry mode", "Compliance & localization", "Group view"],
+  sheet_rows=[("Southeast Asia", "High", "Local plant", "Medium", "Go first"), ("Middle East", "Medium", "Partner", "Medium", "Second"), ("Europe", "High", "Export", "Demanding", "Certify first"), ("Latin America", "Medium", "Export", "Medium", "Watch")])
