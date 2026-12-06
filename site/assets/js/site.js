@@ -719,7 +719,7 @@ window.ileapAcc = function (btns, pans, key, hover) {
   var busy = 0;
   /* 手机（≤760px）：各页上下排开，随页面滚动；标签点按后滚到对应一段 */
   var stackMq = matchMedia('(max-width:760px)');
-  function stacked() { return stackMq.matches; }
+  function stacked() { return true; }   // 全部屏幕都上下排开：每一段不再受一屏高度限制（原来电脑上是左右翻页）
   function stackOff() { var nav = document.getElementById('nav'), bar = deck.querySelector('.dbar'); return (nav ? nav.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) - 1; }
   function stackUpd() {
     if (!stacked() || Date.now() < busy) return;
@@ -783,7 +783,47 @@ window.ileapAcc = function (btns, pans, key, hover) {
   if (k > 0) { if (stacked()) setTimeout(function () { go(k, true); }, 60); else { scrollTo(0, 0); go(k, true); } }
   addEventListener('hashchange', function () { var j = panels.findIndex(function (p) { return p.id === location.hash.slice(1); }); if (j >= 0) { if (!stacked()) scrollTo(0, 0); go(j); } });
 
-  window.ileapAcc(deck.querySelectorAll('.mb'), deck.querySelectorAll('.mdet'), 'm');
+  /* 总览：中心的课题在五类课题方向间轮换 */
+  (function () {
+    var q = deck.querySelector('.oq'); if (!q || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var list = []; try { list = JSON.parse(q.dataset.q); } catch (e) {} if (list.length < 2) return; var k = 0;
+    setInterval(function () { if (document.hidden) return; q.classList.add('sw'); setTimeout(function () { k = (k + 1) % list.length; q.textContent = list[k]; q.classList.remove('sw'); }, 420); }, 2800);
+  })();
+  /* Lab 研学：六道窗，移到（或点到）哪一道就推开哪一道；只播放推开那一道的影像 */
+  (function () {
+    var rail = deck.querySelector('[data-flx]'); if (!rail) return;
+    var ps = [].slice.call(rail.querySelectorAll('.flx-p')), fine = matchMedia('(pointer:fine)');
+    function on(p) {
+      ps.forEach(function (x) {
+        var is = x === p, v = x.querySelector('video'); x.classList.toggle('on', is);
+        if (!v) return;
+        if (is) { if (!v.src) { v.src = v.dataset.src || v.dataset.vsrc; v.muted = true; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else if (v.src) v.pause();
+      });
+    }
+    ps.forEach(function (p) {
+      p.addEventListener('mouseenter', function () { if (fine.matches && innerWidth > 760) on(p); });
+      p.addEventListener('focus', function () { on(p); });
+      p.addEventListener('click', function (e) { if (!p.classList.contains('on')) { e.preventDefault(); on(p); } });
+    });
+    var first = ps[0] && ps[0].querySelector('video'); if (first) first.addEventListener('playing', function () { first.classList.add('on'); }, { once: true });
+  })();
+  /* 课题共创：主线随滚动点亮，经过的阶段亮起 */
+  (function () {
+    var line = deck.querySelector('[data-cjx]'); if (!line) return;
+    var ss = [].slice.call(line.querySelectorAll('.cjx-s')), tick = 0;
+    function upd() {
+      tick = 0; var r = line.getBoundingClientRect(), mid = innerHeight * .58, p = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
+      line.style.setProperty('--cj', p.toFixed(4));
+      ss.forEach(function (s) { var b = s.getBoundingClientRect(); s.classList.toggle('past', b.top + b.height / 2 < mid + 4); });
+    }
+    addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd); upd();
+  })();
+  /* 系统课程：手机上点模块标题展开/收起关键问题与课程主题；电脑上全部展开 */
+  [].slice.call(deck.querySelectorAll('.mrow .mk')).forEach(function (b) {
+    b.addEventListener('click', function () { var r = b.parentNode, o = !r.classList.contains('open'); r.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  });
 })();
 
 /* ── 研修体系 · 实战工作坊：悬停哪一行，右边换成哪一场的大图和说明 ── */
