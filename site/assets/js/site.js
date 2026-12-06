@@ -65,13 +65,13 @@
     if (!cv || !cv.getContext) return; opt = opt || { d: 1, l: 1, cx: .6, top: 1 };
     var TR = null, vmode = cv.parentElement.classList.contains('hvid'), ctx = cv.getContext('2d'), hero = cv.parentElement, W, H, arcs = [], dust = [], bok = [], K = 0;
     var mx = 0, my = 0, on = false, down = false, tx = 0, ty = 0, sx = 0, sy = 0, sc = 0, lastS = -1, run = true, t0 = null, mob = false;
-    var comet = { t: -1, next: 350 };
+    var comet = { t: -1, next: 350 }, SUN = null, em = [], neb = [], rip = [];
     var C1 = [0, 70, 135], C2 = [0, 160, 215], C3 = [205, 238, 252];
     function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
     function size() {
       var dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      mob = W < 760; K = vmode ? 0 : Math.round((mob ? 20 : 38) * opt.d); var per = mob ? 9 : 15; arcs = [];
+      mob = W < 760; K = vmode && !mob ? 0 : Math.round((mob ? 20 : 38) * opt.d); var per = mob ? 9 : 15; arcs = [];
       /* 手机首页：弧线在上、文字在下。按文字块的位置算弧线，弧脚正好落在文字上方，不压字 */
       /* 手机首页：弧线是标题与按钮之间的一道“地平线”——标题在弧上升起，按钮落在弧下。按 h1 与按钮的实际位置算 */
       var up = mob && opt.top, h1 = up && hero.querySelector('h1'), cta = up && hero.querySelector('.hcta'), hz = null;
@@ -80,19 +80,36 @@
         var low = top + gap * .74, spread = gap * .5, ry0 = Math.max(60, (bot - 8 - low) / .22), dr = ry0 * .018;
         hz = { low: low, ry0: ry0, dr: dr, dc: dr - spread / (K || 1) }; hero.style.setProperty('--ya', Math.round(vmode ? top + gap * .36 : low - spread * .4) + 'px');
       }
+      /* 电脑首页有视频时：光弧贴着视频里星球的大气边缘（在 1280×720 原片上量得：椭圆中心 x .977、y 1.285，半轴 .703W × .708H），按 object-fit:cover 换算到屏幕 */
+      var vg = null;
+      /* 手机用的是同一段视频的竖向裁切（原片 x 835 起、宽 405） */
+      var ve = vmode && hero.querySelector(mob ? '.hvv' : '.hvh');
+      if (ve) { var hb0 = hero.getBoundingClientRect(), vr = ve.getBoundingClientRect(), vw = vr.width || W, vh = vr.height || H, sx0 = mob ? 835 : 0, sw = mob ? 405 : 1280, vs = Math.max(vw / sw, vh / 720), vox = vr.left - hb0.left + (vw - sw * vs) / 2, voy = vr.top - hb0.top + (vh - 720 * vs) / 2; vg = { cx: vox + (1250 - sx0) * vs, cy: voy + 925 * vs, rx: 900 * vs, ry: 510 * vs }; }
       for (var k = 0; k < K; k++) {
-        var a = hz ? { rx: W * (0.8 + k * 0.012), ry: hz.ry0 + k * hz.dr, cx: W * .5, cy: hz.low + hz.ry0 + k * hz.dc }
+        var a = vg ? { rx: vg.rx * (1 + k * .004), ry: vg.ry + k * H * (mob ? .0016 : .0028), cy: vg.cy + k * H * .0006, cx: vg.cx, a0: mob ? 1.2 : 1.12, a1: mob ? .32 : .46 } : hz ? { rx: W * (0.8 + k * 0.012), ry: hz.ry0 + k * hz.dr, cx: W * .5, cy: hz.low + hz.ry0 + k * hz.dc }
                    : { rx: W * (0.56 + k * 0.0065), ry: H * (0.5 + k * 0.0095) * opt.l, cx: W * (mob ? 0.5 : opt.cx), cy: H * (1.02 + k * 0.004) };
         a.k = k; a.z = k / K; a.p = []; a.gx = W * .6; a.gy = H * .5; a.ga = 0; a.gs = 190; a.vx = 0; a.vy = 0; a.va = 0; a.vs = 0;
         for (var j = 0; j < per; j++) a.p.push({ t: Math.random(), v: 0.0006 + Math.random() * 0.0016, s: 0.6 + Math.random() * 1.5 });
         arcs.push(a);
       }
+      /* 电脑首页：太阳在原片 (1200, 420)；从这里生出向外飘散的光尘，天空里几团缓慢呼吸的星云光雾 */
+      SUN = null; em = []; neb = [];
+      if (ve && !mob) {
+        SUN = { x: vox + 1200 * vs, y: voy + 420 * vs };
+        for (var e = 0; e < 44; e++) em.push(spawn(Math.random()));
+        neb = [[.74, .30, .30, [0, 160, 215]], [.90, .50, .22, [127, 203, 235]], [.58, .14, .26, [0, 114, 177]], [.82, .10, .18, [205, 238, 252]]].map(function (n, i) { return { x: n[0], y: n[1], r: n[2], c: n[3], ph: i * 1.7 }; });
+      }
       var th = hero.querySelector('h1'), hb = hero.getBoundingClientRect(); TR = th ? (function (r) { return { l: r.left - hb.left - 30, r: r.right - hb.left + 30, t: r.top - hb.top - 30, b: r.bottom - hb.top + 30 }; })(th.getBoundingClientRect()) : null;
       dust = []; for (var d = 0; d < (vmode ? (mob ? 34 : 72) : (mob ? 22 : 54)); d++) dust.push({ x: Math.random(), y: Math.random() * (vmode ? 1 : .72), ph: Math.random() * 6.28, z: .3 + Math.random() * .7, ox: 0, oy: 0, vx: 0, vy: 0 });
-      bok = []; for (var b = 0; b < (vmode ? 0 : (mob ? 4 : 9)); b++) bok.push({ a: K - 1 - (Math.random() * 10 | 0), t: Math.random(), v: 0.0003 + Math.random() * 0.0005, r: 5 + Math.random() * 9 });
+      bok = []; for (var b = 0; b < (K ? (mob ? 4 : 9) : 0); b++) bok.push({ a: K - 1 - (Math.random() * 10 | 0), t: Math.random(), v: 0.0003 + Math.random() * 0.0005, r: 5 + Math.random() * 9 });
+    }
+    function spawn(age) {
+      /* 光尘：从太阳附近生出，沿光芒方向（向左、向上，约 178°–262°）飘散 */
+      var an = (178 + Math.random() * 84) * Math.PI / 180, sp = .12 + Math.random() * .3, z = .3 + Math.random() * .7;
+      return { x: SUN.x + (Math.random() - .5) * 70, y: SUN.y + (Math.random() - .5) * 34, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp * .75, z: z, life: 0, max: 900 + Math.random() * 900, ox: 0, oy: 0, wx: 0, wy: 0, ph: Math.random() * 6.28, pre: age };
     }
     function pt(a, t, tm) {
-      var ang = Math.PI * (1.08 + t * 0.84), par = 1 + a.k * 0.09;
+      var ang = Math.PI * ((a.a0 || 1.08) + t * (a.a1 || 0.84)), par = 1 + a.k * 0.09;
       var x = a.cx + a.rx * Math.cos(ang) + sx * 9 * par, y = a.cy + a.ry * Math.sin(ang) + sy * 6 * par - sc * H * (0.16 + a.z * 0.14);
       var dx = a.gx - x, dy = a.gy - y, d2 = dx * dx + dy * dy, dist = Math.sqrt(d2) || 1, amt = 52 * a.ga; if (amt > dist * .8) amt = dist * .8;
       var w = Math.exp(-d2 / (2 * a.gs * a.gs)) * amt / dist;
@@ -118,9 +135,35 @@
         G.vx = (G.vx + (mx - G.gx) * st) * dm; G.gx += G.vx; G.vy = (G.vy + (my - G.gy) * st) * dm; G.gy += G.vy;
         G.va = (G.va + (ta - G.ga) * (st * .7)) * (dm + .06); G.ga += G.va; G.vs = (G.vs + (ts - G.gs) * .08) * .8; G.gs += G.vs;
       }
-      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = SUN ? '#000' : 'rgba(0,0,0,0.18)'; ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
       if (vmode) {
+        if (SUN) {
+          /* 星云光雾 */
+          for (var n = 0; n < neb.length; n++) {
+            var N = neb[n], br = .5 + .5 * Math.sin(tm * .00035 + N.ph), nx = (N.x + Math.sin(tm * .00005 + N.ph) * .03) * W + sx * 30, ny = (N.y + Math.cos(tm * .00006 + N.ph) * .03) * H + sy * 20 - sc * H * .12, nr = N.r * W * (.9 + br * .2);
+            var ng = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr); ng.addColorStop(0, 'rgba(' + N.c.join(',') + ',' + (.012 + .012 * br).toFixed(4) + ')'); ng.addColorStop(1, 'rgba(' + N.c.join(',') + ',0)');
+            ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(nx, ny, nr, 0, 6.283); ctx.fill();
+          }
+          /* 光尘 */
+          for (var e = 0; e < em.length; e++) {
+            var Q = em[e];
+            if (Q.pre) { var steps = Q.pre * Q.max | 0; Q.x += Q.vx * steps; Q.y += Q.vy * steps; Q.life = steps; Q.pre = 0; }
+            if (!reduce) { Q.life++; Q.x += Q.vx * (.6 + Q.z * .7); Q.y += Q.vy * (.6 + Q.z * .7) - .02; Q.vx *= 1.0006; Q.vy *= 1.0006; }
+            if (Q.life > Q.max || Q.x < -40 || Q.y < -40) { em[e] = spawn(0); continue; }
+            var qx = Q.x + sx * 22 * Q.z, qy = Q.y + sy * 14 * Q.z - sc * H * .1;
+            if (on) { var ex = qx + Q.ox - mx, ey = qy + Q.oy - my, ed = Math.sqrt(ex * ex + ey * ey) || 1, er = down ? 220 : 140; if (ed < er) { var ef = (1 - ed / er) * (down ? 3.4 : 1.7); Q.wx += ex / ed * ef; Q.wy += ey / ed * ef; } }
+            for (var ri = 0; ri < rip.length; ri++) { var RP = rip[ri], rx2 = qx - RP.x, ry2 = qy - RP.y, rd = Math.sqrt(rx2 * rx2 + ry2 * ry2) || 1; if (Math.abs(rd - RP.r) < 26) { Q.wx += rx2 / rd * 2.2 * RP.a; Q.wy += ry2 / rd * 2.2 * RP.a; } }
+            Q.wx = (Q.wx - Q.ox * .035) * .9; Q.wy = (Q.wy - Q.oy * .035) * .9; Q.ox += Q.wx; Q.oy += Q.wy;
+            var lf = Q.life / Q.max, env = Math.min(1, lf * 6) * (1 - lf), spd = Math.min(1, Math.sqrt(Q.wx * Q.wx + Q.wy * Q.wy) / 3);
+            var ppx = qx + Q.ox, ppy = qy + Q.oy, inT = TR && ppx > TR.l && ppx < TR.r + 40 && ppy > TR.t && ppy < TR.b ? .25 : 1;
+            var al = ((.2 + .45 * Q.z) * env * (.7 + .3 * Math.sin(tm * .002 + Q.ph)) * inT + spd * .4) * Math.max(0, Math.min(1, (ppy - 70) / 110));
+            ctx.fillStyle = 'rgba(' + (lf < .3 ? '235,246,255' : '170,222,245') + ',' + Math.min(1, al).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(ppx, ppy, (.5 + Q.z * 1.1) * (1 + spd * .5), 0, 6.283); ctx.fill();
+          }
+          /* 涟漪 */
+          for (var ri = rip.length - 1; ri >= 0; ri--) { var RP = rip[ri]; RP.r += 6; RP.a *= .955; if (RP.a < .03) { rip.splice(ri, 1); continue; }  }
+        }
         if (on) { var gl = ctx.createRadialGradient(mx, my, 0, mx, my, down ? 220 : 150); gl.addColorStop(0, 'rgba(0,160,215,' + (down ? .16 : .09) + ')'); gl.addColorStop(1, 'rgba(0,160,215,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(mx, my, down ? 220 : 150, 0, 6.283); ctx.fill(); }
         for (var d = 0; d < dust.length; d++) {
           var D = dust[d]; if (!reduce) { D.y -= .00004 * (.4 + D.z); if (D.y < -.02) { D.y = 1.02; D.x = Math.random(); } }
@@ -148,7 +191,8 @@
           if (P.t > R) continue;
           var q2 = pt(A, P.t, tm), lift = Math.sin(P.t * Math.PI), bst = ce > -1 ? Math.exp(-(P.t - ce) * (P.t - ce) / .0022) * near : 0;
           var c = P.t < .55 ? mix(C1, C2, P.t / .55) : mix(C2, C3, (P.t - .55) / .45); if (bst > .02) c = mix(c, C3, Math.min(1, bst));
-          ctx.fillStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + Math.min(1, 0.22 + 0.78 * lift * near + bst * .7).toFixed(3) + ')';
+          var fT = TR && q2[0] > TR.l && q2[0] < TR.r + 60 && q2[1] > TR.t && q2[1] < TR.b ? .22 : 1;
+          ctx.fillStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (Math.min(1, 0.22 + 0.78 * lift * near + bst * .7) * fT).toFixed(3) + ')';
           ctx.beginPath(); ctx.arc(q2[0], q2[1], P.s * (mob ? 1.3 : 1) * (0.6 + lift * 0.8) * (1 + bst * 1.3), 0, 6.283); ctx.fill();
         }
       }
@@ -164,7 +208,7 @@
     size(); addEventListener('resize', size); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
     function mv(e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; tx = mx / r.width - .5; ty = my / r.height - .5; on = true; }
     hero.addEventListener('pointermove', mv);
-    hero.addEventListener('pointerdown', function (e) { mv(e); down = true; });
+    hero.addEventListener('pointerdown', function (e) { mv(e); down = true; if (SUN && rip.length < 4) rip.push({ x: mx, y: my, r: 4, a: 1 }); });
     addEventListener('pointerup', function (e) { down = false; if (e.pointerType === 'touch') on = false; });
     addEventListener('pointercancel', function () { down = false; on = false; });
     hero.addEventListener('pointerleave', function () { on = false; down = false; tx = ty = 0; });
@@ -330,11 +374,19 @@
         var v = e.target;
         if (e.isIntersecting) {
           if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); }
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else if (v.src) v.pause();
+          v._in = true;
+          var p = v.play(); if (p && p.catch) p.catch(function () { blocked = true; });
+        } else { v._in = false; if (v.src) v.pause(); }
       });
     }, { rootMargin: '120px' });
-    vids.forEach(function (v) { v.muted = true; io.observe(v); });
+    vids.forEach(function (v) { v.muted = true; v.setAttribute('playsinline', ''); io.observe(v); });
+    /* iPhone 低电量模式会拦下自动播放：第一次触摸或滚动时补播 */
+    var blocked = false;
+    var retry = function () {
+      if (!blocked) return; blocked = false;
+      vids.forEach(function (v) { if (v._in && v.src && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+    };
+    ['touchstart', 'scroll', 'click'].forEach(function (t) { window.addEventListener(t, retry, { passive: true }); });
   }
 })();
 

@@ -281,7 +281,7 @@ def home():
     marquee_people = [p for _, (_, ps) in C.PEOPLE.items() for p in ps]
     mq = "".join(f'<div class="mqp"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{n}</b><span>{tt}</span></div>' for n, full, f, tt in marquee_people)
     body = f'''
-<section class="hero hvid" id="top"><video class="hvd hvh" muted loop playsinline preload="none" poster="assets/video/hero-h.jpg" data-src="assets/video/hero-h.mp4?v=1" aria-hidden="true"></video><video class="hvd hvv" muted loop playsinline preload="none" poster="assets/video/hero-v.jpg" data-src="assets/video/hero-v.mp4?v=1" aria-hidden="true"></video><canvas id="leap" aria-hidden="true"></canvas>
+<section class="hero hvid" id="top"><video class="hvd hvh" muted loop playsinline preload="none" poster="assets/video/hero-h.jpg" data-src="assets/video/hero-h.mp4?v=4" aria-hidden="true"></video><video class="hvd hvv" muted loop playsinline preload="none" poster="assets/video/hero-v.jpg" data-src="assets/video/hero-v.mp4?v=4" aria-hidden="true"></video><canvas id="leap" aria-hidden="true"></canvas>
 <div class="wrap hin">
 <div class="eyebrow rv" style="--d:100ms"><i></i><span>{S["name"]}</span><span class="eo">{S["org"]}</span></div>
 <h1 class="rv" style="--d:250ms">{t('<span>面向科技变革时代的</span><span class="gr">企业家创新<br class="mbr">领导力培养</span>', '<span>Innovation leadership</span><span class="gr">for an era of change</span>')}</h1>
@@ -684,8 +684,6 @@ def community():
 <p class="rv" style="--d:220ms">{t("来自不同行业的企业家，与科学家、投资人和产业专家，在这里结成长期的创新伙伴。", "Entrepreneurs from different industries form lasting innovation partnerships here, with scientists, investors and industry experts.")}</p>
 <a class="btn lg rv" style="--d:340ms" href="#gal">{t("看看往期影像", "See past moments")} {ico("arrow")}</a></div>
 <div class="lxvis rv" style="--d:200ms" data-tilt><div class="lxframe"><img src="assets/img/gallery/合影_全体合影.jpg" alt="{t("往期学员合影", "Past cohort group photo")}"></div><span class="hud a"></span><span class="hud b"></span><span class="hud c"></span><span class="hud d"></span><div class="lxtag"><b>iLEAP</b><span>COMMUNITY</span></div></div></div></section>
-<section class="dark cmv"><div class="wrap">{sh(t("On Site · 往期现场", "On Site"), t("在课堂，也在球场与岩壁上", "In class, on the field,<br>on the climbing wall"), t("一起研讨，也一起挑战：往期学员的研修现场。", "Discussing together, and taking on challenges together: moments from past cohorts."), True)}
-<figure class="cmvf rv"><div class="cmvv"><video muted loop playsinline preload="none" poster="assets/video/community-reel.jpg" data-src="assets/video/community-reel.mp4?v=1" aria-label="{t("往期研修现场视频", "Video of past cohort activities")}"></video></div><figcaption><span>{t("课堂研讨", "Classroom discussion")}</span><span>{t("跨行业团队挑战", "Cross-industry team challenge")}</span><span>{t("攀岩", "Climbing")}</span></figcaption></figure></div></section>
 <section class="marqsec"><div class="wrap">{sh(t("Moments · 往期影像", "Moments"), t("在课堂、实验室与世界各地", "In classrooms, labs<br>and around the world"))}</div>{marq}</section>
 <section class="kwsec"><div class="wrap"><div class="kwg">{vals}</div></div></section>
 <section class="light"><div class="wrap">{sh(t("Gallery · 影集", "Gallery"), t("两期培养积淀", "Moments from two cohorts"))}
