@@ -29,7 +29,7 @@ VALUES = [
 
 III = [("Insight", "洞察", "Seeing", "Spot opportunities", "Understand shifts in technology, markets and industries, and identify innovation opportunities worth exploring for your company."),
        ("Innovation", "创新", "Creating", "Choose the path", "Weigh technology, markets, business value and resources; compare innovation paths and judge risk and timing on solid ground."),
-       ("Implementation", "行动", "Acting", "Drive the action", "Work on real innovation problems in cross-industry groups, turning ideas into a roadmap, resource plan and next steps.")]
+       ("Implementation", "行动", "Acting", "Drive the action", "Turn innovation ideas into a roadmap, a resource plan and concrete next steps, and lead the organization to carry them through.")]
 
 CROSS = [("Science", "Frontier research", "Labs and scientists", "Meet front-line scientists in their labs and see how technologies evolve and where they reach commercial tipping points."),
          ("Industry", "Industry ecosystem", "Guangdong–Hong Kong–Macao Greater Bay Area", "Rooted in one of the world's leading advanced-manufacturing and supply-chain hubs, close to real applications and partners."),
@@ -240,9 +240,9 @@ LAB_DETAIL = {
 }
 
 # Program page: the three layers and hands-on workshops
-LAYERS = [("Core curriculum", "From the big picture down to company decisions — a systematic framework for innovation decision-making.", "#core"),
+LAYERS = [("Course modules", "Five classroom modules, taught and discussed with scholars and entrepreneurs, narrowing from the big picture down to company decisions and building a systematic framework for innovation decisions.", "#core"),
           ("Frontier Lab", "Led by scientists and industry experts, each Lab takes one frontier field from the underlying technology to tech companies, pilot plants and production lines, building understanding of the field and judgment about it.", "#lab"),
-          ("Hands-on co-creation", "A real company project runs all year, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
+          ("Hands-on co-creation", "Each cross-industry group works all year on one member company&rsquo;s real project, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
 WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
              ("wk/scene.png?v=1", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
              ("wk/product.png?v=1", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
@@ -251,7 +251,7 @@ WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment 
              ("wk/transfer.png?v=1", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
              ("wk/global.png?v=1", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
 WORKSHOP_NOTE = "The workshop library keeps growing. The workshops offered in each cohort are set by participants’ needs and partner resources, subject to the actual schedule."
-LAYER_SHORT = ["From the big picture down to company decisions", "Understanding and judgment of frontier fields, led by scientists and industry experts", "A year of real-project co-creation and workshops"]
+LAYER_SHORT = ["Five classroom modules, from the big picture down to company decisions", "Understanding and judgment of frontier fields, led by scientists and industry experts", "Group project co-creation and workshops"]
 
 # Workshop detail pages (same order as WORKSHOPS)
 WORKSHOP_KEYS = ["ai", "scene"]

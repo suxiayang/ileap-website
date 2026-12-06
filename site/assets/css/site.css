@@ -3516,3 +3516,14 @@ section.dark.lrs > * { position:relative; }
 /* 校园轮播圆点：视觉仍是细线，点按区域加高到 27px */
 .sxdots button { height:27px; background:linear-gradient(var(--line), var(--line)) center / 100% 3px no-repeat; border-radius:0; }
 .sxdots button::after { inset:12px 0; border-radius:3px; }
+
+/* ════════ 研修体系总览：三个 I 是贯穿三层的三股线 ════════
+   理念：三层是学习方式，三个 I 是能力。时间线画成三股并行的线，从起点穿过每一层直到收官；左侧图例说明三股线各是什么。 */
+.arch::before { width:2px; background:var(--sky); box-shadow:-7px 0 0 var(--lt), 7px 0 0 #fff; opacity:.85; }
+.aI span { font-size:30px; font-weight:300; letter-spacing:0; }
+.s3 { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:clamp(14px, 2.4vh, 24px) 0 clamp(16px, 2.6vh, 26px); font-size:14px; color:var(--pale); }
+.s3 ul { display:flex; gap:16px; margin:0; padding:0; list-style:none; }
+.s3 li { display:flex; align-items:center; gap:8px; font-weight:600; color:#fff; letter-spacing:.06em; }
+.s3 li i { width:2px; height:18px; border-radius:2px; background:var(--lt); }
+.s3 li:nth-child(2) i { background:var(--sky); } .s3 li:nth-child(3) i { background:#fff; }
+@media (max-width:760px) { .arch::before { box-shadow:-4px 0 0 var(--lt), 4px 0 0 #fff; } .aI span { font-size:22px; } }
