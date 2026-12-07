@@ -811,7 +811,7 @@ def admissions():
     # 研修安排、学费与证书
     fee_note = notes["fee"]
     cell = lambda k, cls="", extra="", pre="": f'<div class="adf {cls} rv"><em>{F[k][0]}</em>{pre}<b>{F[k][1]}</b>{extra}</div>'
-    facts = cell("start") + cell("span", "", f'<p>{notes["span"]}</p>') + cell("place") + cell("fee", "big", f"<p>{fee_note}</p>") + cell("cert", "big")
+    facts = cell("fee", "big", f"<p>{fee_note}</p>") + cell("cert", "big")
     sdesc = t(["在线提交报名申请表，写下你想带来的问题", "项目办公室进行资格审核", "项目团队安排入学面试，了解企业情况与创新需求", "通过后发出录取通知，按通知办理缴费与入学手续", "2027 年 4 月开学，组成跨行业小组，确定小组课题"],
               ["Submit the application form online and tell us the question you want to bring", "The program office reviews eligibility", "An interview to understand your company and its innovation needs", "An offer follows; complete payment and enrollment as notified", "Program starts April 2027; groups form and choose their projects"])
     steps = "".join(f'<li class="rv" style="--d:{i*110}ms"><i>{doodle(f"s{i+1}", "hdw")}</i><b><small>0{i+1}</small>{tt}</b><p>{sdesc[i]}</p></li>' for i, tt in enumerate(A["steps"]))
@@ -819,8 +819,10 @@ def admissions():
     asks = "".join(f'<li class="rv" style="--d:{i*70}ms">{doodle(f"t{i+1}", "hdw")}<div><b>{tp}</b><span>{q}</span></div></li>' for i, (tp, q, g) in enumerate(C.TOPICS + C.TOPICS_MORE))
     # 一个问题，多种视角：行是八个抉择，列是八种视角
     T8 = C.TOPICS + C.TOPICS_MORE
-    pvtabs = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" data-i="{i}">{T8[i][0]}</button>' for i in range(len(C.LENS)))
-    pvrows = "".join(f'<div class="pvr{" on" if i == 0 else ""}" data-i="{i}"><div class="pvrh">{doodle(f"t{i+1}", "hdw")}<span>{T8[i][0]}</span></div><ul>' + "".join(f'<li class="pvn pc{c}" style="--d:{(i+c)*40}ms;--rt:{((i*3 + c*5) % 5 - 2) * .7:.1f}deg"><em>{C.LENS_ROLES[c]}</em>{q}</li>' for c, q in enumerate(row)) + "</ul></div>" for i, row in enumerate(C.LENS))
+    # 12-07 改为横向滑动：每个抉择一张卡，左右滑动到下一个；上方标签与左右箭头同步
+    n8 = len(C.LENS)
+    pvtabs = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" data-i="{i}">{T8[i][0]}</button>' for i in range(n8))
+    pvrows = "".join(f'<article class="pvsl{" on" if i == 0 else ""}" data-i="{i}"><header><span class="pvsk"><b>{i+1:02d}</b> / {n8:02d}</span>{doodle(f"t{i+1}", "hdw")}<h3>{T8[i][0]}</h3><p>{T8[i][1]}</p></header><ul>' + "".join(f'<li class="pvsn pc{c}"><em>{C.LENS_ROLES[c]}</em>{q}</li>' for c, q in enumerate(row)) + "</ul></article>" for i, row in enumerate(C.LENS))
     # 一年之后带走什么：三层学习方式各自的落点
     gains = [(t("一个被重新定义的问题", "A reframed question"), t("入学时带来的问题，会被科学家、产业专家和同学反复追问。回到企业，你会更清楚真正要解决的是什么。", "The question you arrive with is challenged again and again by scientists, industry experts and peers. Back at your company, you see more clearly what really needs solving."), t("研修体系", "Program"), "program.html#system"),
              (t("一套属于自己的<br class='dbr'>判断框架", "A framework for judgment of your own"), t("面对新技术、新赛道，你有一套自己的方法：看清趋势，权衡路径与投入，作出判断，再推动团队行动。", "Facing new technologies and new sectors, you have your own method: read the trend, weigh paths and investment, make the call, then move your team."), L3N[0], "program.html#core"),
@@ -855,30 +857,43 @@ def admissions():
     route = (f'<div class="bpa"><svg viewBox="0 0 600 64" aria-hidden="true"><path id="bproute" d="M10 46Q80 46 150 30T300 22T450 30T590 18"/><circle cx="10" cy="46" r="6"/><circle class="e" cx="590" cy="18" r="6"/>'
              + "".join(f'<circle class="v" cx="{x}" cy="{y}" r="5"/>' for _, x, y in vias) + f'{plane}</svg>'
              + "".join(f'<span class="bpv" style="left:{x/6:.3f}%;top:{y/64*100:.2f}%">{n}</span>' for n, x, y in vias) + '</div>')
-    stub = [(t("开学", "Starts"), t("2027.4", "Apr 2027"), ""), (t("地点", "Where"), t("<span class=dsk>南方科技大学</span><span class=mob>南科大</span>", "SUSTech"), t("深圳", "Shenzhen")), (t("研修周期", "Duration"), t("1 年", "1 year"), t("每月 1 次<br>（周六、周日）", "Monthly, Sat &amp; Sun"))]
-    bpass = f'''<section class="bph vA bpend" id="pass">{sky}<div class="wrap bpw">
-
-<h2 class="rv">{t("2027，<br class=mbr>带着一个<span class=gr>真问题</span>出发", "2027: set out with<br>a <span class=gr>real question</span>")}</h2>
-<div class="bpx rv" style="--d:260ms"><div class="bp"><div class="bpm">
+    # 票根写申请信息（开学、地点、周期已在头图，不再重复）
+    stub = [(t("申请", "Apply"), t("在线填写", "Online"), t("约 3 分钟", "About 3 min")), (t("面试", "Next"), t("入学面试", "Interview"), t("团队联系安排", "Arranged by the team")), (t("开学", "Starts"), t("2027.4", "Apr 2027"), "")]
+    bpass = f'''<div class="bpx rv" style="--d:200ms"><div class="bp"><div class="bpm">
 <div class="bpt"><span>BOARDING PASS</span><span><em><i class="bpen">PASSENGER{t(" · ", "")}</i>{t("乘客", "")}</em>{t("企业家 / 创始人", "Entrepreneurs &amp; founders")}</span></div>
 <div class="bpr"><div class="bpf"><em>FROM{t(" · 出发", "")}</em><b>{t("企业当下的真问题", "Your company&rsquo;s real question")}</b></div>{route}<div class="bpf to"><em>TO{t(" · 抵达", "")}</em><b>{t("属于自己的判断", "Your own judgment")}</b></div></div>
-<div class="hcta"><a class="btn" href="apply.html">{t("填写申请表", "Fill in the application")} {ico("arrow")}</a></div></div>
-<div class="bps">{"".join(f'<div><em>{a}</em><b>{b}</b>{f"<small>{c}</small>" if c else ""}</div>' for a, b, c in stub)}<i class="bpbar" aria-hidden="true"></i></div></div></div>
-</div></section>'''
+<div class="hcta"><a class="btn" href="apply.html">{t("填写申请表", "Fill in the application")} {ico("arrow")}</a>{brochure("lnk dk")}</div></div>
+<div class="bps">{"".join(f'<div><em>{a}</em><b>{b}</b>{f"<small>{c}</small>" if c else ""}</div>' for a, b, c in stub)}<i class="bpbar" aria-hidden="true"></i></div></div></div>'''
     facts4 = [(t("开学", "Starts"), t("2027 年 4 月", "April 2027")), (t("地点", "Where"), t("南方科技大学 · 深圳", "SUSTech · Shenzhen")), (t("研修周期", "Duration"), t("1 年，每月 1 次（周六、周日）", "1 year, monthly (Sat &amp; Sun)")), (t("学费", "Tuition"), t("19.8 万元", "RMB 198,000"))]
     # 顶部（12-07 用户要求权威风格，选“左文右图”）；登机牌移到页底申请区之前
     body = f'''<section class="ahx"><div class="wrap ahxg"><div class="ahxt">
 <p class="ahxe rv">{t("2027 年入学", "2027 Entry")}<span>Admissions</span></p>
 <h1 class="rv" style="--d:100ms">iLEAP<br>{t("企业家培养计划", "Business Leaders Program")}</h1>
-<p class="ahxl rv" style="--d:180ms"><img src="assets/img/brand/sustech_eic_trim.png" alt="{t("南方科技大学 创新创业学院", "SUSTech School of Innovation and Entrepreneurship")}"></p>
+<p class="ahxl rv" style="--d:180ms"><img src="assets/img/brand/sustech_eic_clear.png" alt="{t("南方科技大学 创新创业学院", "SUSTech School of Innovation and Entrepreneurship")}"></p>
 <dl class="ahxf rv" style="--d:260ms">{"".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts4)}</dl>
 <div class="ahxc rv" style="--d:340ms">{brochure("lnk dk")}</div></div>
-<figure class="ahxp rv" style="--d:200ms"><img src="assets/img/brand/sustech_gate.jpg" alt="{t("南方科技大学校门", "SUSTech main gate")}"></figure></div></section>''' + subnav([("about", t("关于 iLEAP", "About")), ("who", t("适合谁", "Who it&rsquo;s for")), ("program", t("研修体系", "Program")), ("lens", t("多种视角", "Perspectives")), ("gain", t("你将带走", "What you gain")), ("mentors", t("导师", "Mentors")), ("dean", t("院长寄语", "Dean&rsquo;s message")), ("facts", t("安排与费用", "Schedule & fee")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ"))]) + f'''
-<section class="light xqs" id="about"><div class="wrap"><div class="lab rv">{t("About · 关于 iLEAP", "About")}</div>
-<h2 class="xqh rv" style="--d:100ms">{t("培养企业家在<br><span>科技变革时代的判断力</span>", "Developing entrepreneurs&rsquo; judgment<br><span>for an era of technological change</span>")}</h2>
-<div class="xq rv" style="--d:200ms">{"".join(f'{"<i class=xqo>+</i>" if k else ""}<button class="xqc{" on" if k == 0 else ""}" data-i="{k}" aria-pressed="{"true" if k == 0 else "false"}">{doodle(f"i{k+1}", "hdw")}<b><u>I</u>{en[1:]}</b><span>{w}</span></button>' for k, (en, _zh, w, pw, sub) in enumerate(C.III))}<i class="xqo xqq">=</i><a class="xqr" href="about.html#name" aria-label="{t("了解 iLEAP 的理念", "About the iLEAP philosophy")}">{alogo("v", "color", cls="xqlogo", mark=True)}</a></div>
-<div class="xqd rv" style="--d:300ms">{"".join(f'<p class="{"on" if k == 0 else ""}" data-i="{k}"><b>{w} · {pw}</b>{sub}</p>' for k, (en, _zh, w, pw, sub) in enumerate(C.III))}</div>
-<a class="lnk dk rv xql" href="about.html">{t("了解 iLEAP", "More about iLEAP")} {ico("arrow")}</a></div></section>
+<figure class="ahxp rv" style="--d:200ms"><img src="assets/img/brand/sustech_gate.jpg" alt="{t("南方科技大学校门", "SUSTech main gate")}"></figure></div></section>''' + subnav([("dean", t("院长寄语", "Dean&rsquo;s message")), ("about", t("关于 iLEAP", "About")), ("who", t("适合谁", "Who it&rsquo;s for")), ("program", t("研修体系", "Program")), ("lens", t("多种视角", "Perspectives")), ("mentors", t("导师", "Mentors")), ("gain", t("你将带走", "What you gain")), ("facts", t("学费与证书", "Fee &amp; certificate")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ")), ("apply", t("申请", "Apply"))]) + f'''
+{dean_block()}
+
+
+
+
+
+
+
+
+
+
+<section class="light iis" id="about"><div class="wrap"><div class="iih">{sh(t("About · 关于 iLEAP", "About"), t("培养企业家在<br><span class=gr>科技变革时代的判断力</span>", "Developing entrepreneurs&rsquo; judgment<br><span class=gr>for an era of technological change</span>"))}</div>
+<div class="wyx"><div class="wrap">
+<div class="wyh"><div class="lab rv">{t("Why Judgment · 为什么是判断力", "Why judgment")}</div>
+<p class="wye rv" style="--d:100ms">{t('AI 让<span class="wa">答案</span>变得便宜，<br>提出好问题和<br class="mbr">作出自己的<span class="wj">判断</span>变得稀缺。', 'AI makes <span class="wa">answers</span> cheap.<br>Asking good questions and making your own <span class="wj">judgment</span> become scarce.')}</p></div>
+<div class="wyf rv" aria-hidden="true"><div class="wyg">{"".join(f'<span class="z{(k*7)%5}" style="--d:{(k*37)%1400}ms;--o:{.3 + ((k*53)%60)/100:.2f};--tw:{3 + (k*13)%5}s;--td:{(k*29)%40/10}s">{t("答案", "answer")}</span>' for k in range(264))}</div><div class="wyj"><i></i><u></u><b>{t("判断", "judgment")}<small>{t("Judgment", "")}</small></b></div></div>
+<ol class="wyr">{"".join(f'<li class="rv" style="--d:{k*120}ms"><span class="wyn">0{k+1}</span><b>{h}</b><p>{q}</p></li>' for k, (h, q) in enumerate(zip(t(["答案唾手可得", "抉择无法外包", "坐标系在变"], ["Answers are within reach", "Choices can&rsquo;t be outsourced", "The frame keeps shifting"]), t(["当答案唾手可得，提出真问题、作出独立判断，反而成了最稀缺的能力。", "AI 可以给出十种选项，选哪一个、投入多少，只能由掌舵者拍板。", "企业家真正需要的，是在全新变量下，一次次重新形成判断的能力。"], ["When answers are within easy reach, asking real questions and making independent judgments become the scarcest abilities of all.", "AI can offer ten options; which one to choose and how much to commit is still the leader&rsquo;s call.", "What entrepreneurs really need is the ability to form judgment anew, again and again, as the variables change."]))))}</ol>
+</div></div>
+<div class="iph">{sh(t("Our Philosophy · iLEAP 的理念", "Our philosophy"), t("三个 I，汇成一次 LEAP（飞跃）", "Three I&rsquo;s, one LEAP"))}</div>
+<ol class="iig">{"".join(f'<li class="rv" style="--d:{k*120}ms"><div class="iit"><b><u>I</u>{en[1:]}</b>{doodle(f"i{k+1}", "hdw")}</div><h3>{w}<span>{pw}</span></h3><p>{sub}</p></li>' for k, (en, _zh, w, pw, sub) in enumerate(C.III))}</ol>
+<a class="lnk dk rv iil" href="about.html#name">{t("了解 iLEAP 的理念", "More about the iLEAP philosophy")} {ico("arrow")}</a></div></section>
 
 <section class="paper adw" id="who"><div class="wrap adwg"><div>{sh(t("Who · 招生对象", "Who"), t("如果你正带领企业<br>面对这样的抉择", "If you are leading a company<br>through decisions like these"))}<p class="adwq rv">{t("这些抉择，就是你可以带进 iLEAP 的真问题。", "Decisions like these are the real questions you can bring to iLEAP.")}</p><figure class="adwf rv"><img src="assets/img/gallery/合影_课堂合影.jpg" alt="{t("往期学员", "Past participants")}" loading="lazy"><figcaption>{t("往期学员在课堂", "Past participants in class")}</figcaption></figure></div>
 <div><ul class="adak">{asks}</ul><div class="adwr rv"><em>{t("招生对象", "Who should apply")}</em><ol>{"".join(f"<li>{w}</li>" for w in A["who"][:3])}</ol></div></div></div></section>
@@ -890,27 +905,25 @@ def admissions():
 <div class="pgre rv"><i class="pgrd"></i>{doodle("flag", "hdw")}<div><b>{t("企业创新成果路演会", "iLEAP Innovation Showcase")}</b><span>{t("小组发布课题成果，带着重新提出的问题回到企业", "Groups present their projects and take sharper questions back to their companies")}</span></div></div>
 </div></div></section>
 
-<section class="pvm" id="lens"><div class="wrap">{sh(t("Perspectives · 多种视角", "Perspectives"), t("一个问题，多种视角", "One question, many perspectives"), t("同一个抉择，科学家、投资人、产业专家和跨行业的同学，会从各自的角度追问。", "Scientists, investors, industry experts and peers from other industries each press on the same decision from their own angle."), row=True)}
-<div class="pvmb">{pvtabs}</div><div class="pvw rv">{pvrows}</div></div></section>
-
-<section class="paper adg" id="gain"><div class="wrap">{sh(t("Outcomes · 学习所得", "Outcomes"), t("一年之后，你将带走", "What you take away after a year"))}<div class="adg3">{gain}</div></div></section>
+<section class="pvs" id="lens"><div class="wrap">{sh(t("Perspectives · 多种视角", "Perspectives"), t("一个问题，多种视角", "One question, many perspectives"), t("同一个抉择，科学家、投资人、产业专家和跨行业的同学，会从各自的角度追问。", "Scientists, investors, industry experts and peers from other industries each press on the same decision from their own angle."), row=True)}
+<div class="pvsbar rv"><div class="pvsb">{pvtabs}</div><div class="pvsa"><button type="button" class="pvsp" aria-label="{t("上一个", "Previous")}">{ico("arrow")}</button><button type="button" class="pvsx" aria-label="{t("下一个", "Next")}">{ico("arrow")}</button></div></div></div>
+<div class="pvst rv" tabindex="0" aria-label="{t("左右滑动查看下一个抉择", "Swipe to see the next decision")}">{pvrows}</div></section>
 
 <section class="light adm" id="mentors"><div class="wrap adwg"><div>{sh(t("Mentors · 导师与专家", "Mentors"), t("科学家、企业家与<br>战略学者同行", "Alongside scientists,<br>entrepreneurs and strategists"))}<p class="rv admp">{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk dk admk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div><ul class="admr">{roles}</ul></div>
 <div class="mq admq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div><div class="wrap admm"><a class="lnk dk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div></section>
 
-{dean_block()}
+<section class="paper adg" id="gain"><div class="wrap">{sh(t("Outcomes · 学习所得", "Outcomes"), t("一年之后，你将带走", "What you take away after a year"))}<div class="adg3">{gain}</div></div></section>
 
-<section class="light adfs" id="facts"><div class="wrap">{sh(t("Schedule & Fee · 研修安排与费用", "Schedule & Fee"), t('研修安排、<br class="mbr">学费与结业证书', "Schedule, fee and certificate"))}<div class="adfg">{facts}</div><p class="adbr rv">{t("完整的研修安排、申请与录取说明，见招生简章。", "Full details on the schedule, application and admission are in the prospectus.")}{brochure("lnk dk")}</p></div></section>
+<section class="light adfs" id="facts"><div class="wrap">{sh(t("Fee &amp; Certificate · 学费与证书", "Fee &amp; Certificate"), t("学费与结业证书", "Tuition and certificate"))}<ul class="fcs rv"><li><span class="fci">{fic("fee")}</span><div><em>{F["fee"][0]}</em><b>{F["fee"][1]}</b><p>{fee_note}</p></div></li><li><span class="fci">{fic("cert")}</span><div><em>{F["cert"][0]}</em><b>{t("南方科技大学结业证书", "SUSTech certificate of completion")}</b><p>{t("完成研修后颁发", "Awarded on completing the program")}</p></div></li><li><span class="fci">{fic("time")}</span><div><em>{t("研修安排", "Schedule")}</em><b>{t("全年 12 次", "12 sessions a year")}</b><p>{t("每次周末 2 天，在南方科技大学及产业一线研学现场", "Each over a weekend, at SUSTech and on site in industry")}</p></div></li></ul></div></section>
 
 <section class="paper ads" id="process"><div class="wrap">{sh(t("Process · 申请流程", "Process"), t("从申请到入学", "From application to enrollment"))}<ol class="adst">{steps}</ol></div></section>
 
-<section class="light" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<a class="ldmini rv" href="#apply"><img src="assets/img/brand/lead.jpg" alt="" loading="lazy"><span>{t("没找到答案？", "Didn&rsquo;t find your answer?")}<b>{t("直接问我", "Ask me directly")} {ico("arrow")}</b></span></a><p class="note">{t("具体安排以学校正式公布的信息为准。", "Arrangements are subject to official announcements by the University.")}</p></div></div></section>
+<section class="light" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<a class="ldmini rv" href="#apply"><img src="assets/img/brand/lead.jpg" alt="" loading="lazy"><span>{t("没找到答案？", "Didn&rsquo;t find your answer?")}<b>{t("直接问我", "Ask me directly")} {ico("arrow")}</b></span></a><p class="note">{t("具体安排以教学实际安排为准。", "Specific arrangements are subject to the actual teaching schedule.")}</p></div></div></section>
 
-''' + bpass + f'''
-<section class="dark" id="apply"><div class="wrap apc"><div>{sh(t("Apply · 在线申请", "Apply"), t("提交申请，<br>2027 年入学", "Apply now<br>for 2027 entry"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与你联系，安排入学面试。", "The online application takes about 3 minutes. After you apply, the program team will contact you to arrange an admission interview."))}
-<div class="apbt rv"><a class="btn lg" href="apply.html">{t("填写申请表", "Start your application")} {ico("arrow")}</a>{brochure("lnk")}</div></div>
+<section class="bph vA apx" id="apply">{sky}<div class="wrap">{sh(t("Apply · 在线申请", "Apply"), t("2027，<br class=mbr>带着一个<span class=gr>真问题</span>出发", "2027: set out with a <span class=gr>real question</span>"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与你联系，安排入学面试。", "The online application takes about 3 minutes. After you apply, the program team will contact you to arrange an admission interview."))}
+<div class="apxg">''' + bpass + f'''
 <div class="ldcard rv">{doodle("chat", "hdw ldd")}<div class="ldh"><span class="ldav"><i></i><img class="ldp" src="assets/img/brand/lead.jpg" alt="{t("杨素素", "Sophie Yang")}" loading="lazy"></span><div><b>{t("杨素素", "Sophie Yang")}</b><span>{t("iLEAP 第三期项目负责人", "Program Lead, iLEAP Cohort 3")}</span></div></div>
-<p class="ldq">{t("关于申请的任何问题，<span class=\"qk\">都可以<u>直接找我</u>。</span>", "Any question about applying, just <u>ask me directly</u>.")}</p>
+<p class="ldq">{t("关于申请的任何问题，<span class=\"qk\">都可以<u>直接找我</u>。</span>", "If you have any questions about applying, please do not hesitate to <u>contact me</u>.")}</p>
 <div class="ldc"><figure><img src="assets/img/brand/qr_consult.png" alt="{t("杨素素的微信二维码", "Sophie Yang&rsquo;s WeChat QR code")}" loading="lazy"><figcaption>{t("加我微信", "WeChat")}</figcaption></figure><div class="qrc"><p>{t("个人邮箱", "My email")}<br><a href="mailto:sophieyangsx@gmail.com">sophieyangsx@gmail.com</a></p><p>{t("项目邮箱", "Program email")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></div></div></section>'''
     page("admissions.html", t("2027 年入学", "2027 Entry"), t("iLEAP 企业家培养计划 2027 年入学申请：2027 年 4 月开学，全年 12 次集中研修。在线报名与常见问题。", "iLEAP Business Leaders Program, 2027 entry: starting April 2027, 12 modules across the year. Apply online and read the FAQ."), body, dark=False, cls="adx")
 

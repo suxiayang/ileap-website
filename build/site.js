@@ -626,3 +626,33 @@ document.querySelectorAll('.xq').forEach(xq => {
     box && box.querySelectorAll('p').forEach(p => p.classList.toggle('on', p.dataset.i === b.dataset.i));
   }));
 });
+
+/* ── 多种视角 v3：横向滑动，标签、箭头、拖拽、键盘同步 ── */
+(function () {
+  var sec = document.querySelector('.pvs'); if (!sec) return;
+  var tr = sec.querySelector('.pvst'), sl = [].slice.call(sec.querySelectorAll('.pvsl')), tabs = [].slice.call(sec.querySelectorAll('.pvsb button'));
+  var bar = sec.querySelector('.pvsb'), prev = sec.querySelector('.pvsp'), next = sec.querySelector('.pvsx'), k = 0;
+  function go(i) { i = Math.max(0, Math.min(sl.length - 1, i)); tr.scrollTo({ left: sl[i].offsetLeft - sl[0].offsetLeft, behavior: 'smooth' }); }
+  function mark(i) {
+    if (i === k && sl[i].classList.contains('on')) return; k = i;
+    sl.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    tabs.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    var b = tabs[i]; if (b && bar) bar.scrollTo({ left: b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    if (prev) prev.disabled = i === 0; if (next) next.disabled = i === sl.length - 1;
+  }
+  var raf = 0;
+  tr.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () {
+    var x = tr.scrollLeft, best = 0, d = 1e9; sl.forEach(function (s, j) { var dd = Math.abs(s.offsetLeft - sl[0].offsetLeft - x); if (dd < d) { d = dd; best = j; } });
+    if (tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4) best = sl.length - 1; mark(best); }); }, { passive: true });
+  tabs.forEach(function (b, j) { b.addEventListener('click', function () { go(j); }); });
+  if (prev) prev.addEventListener('click', function () { go(k - 1); });
+  if (next) next.addEventListener('click', function () { go(k + 1); });
+  sl.forEach(function (s, j) { s.addEventListener('click', function () { if (j !== k && !moved) go(j); }); });
+  tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(k + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(k - 1); } });
+  // 电脑上按住拖动
+  var down = false, sx = 0, sl0 = 0, moved = false;
+  tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl0 = tr.scrollLeft; });
+  window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; tr.classList.add('drag'); } tr.scrollLeft = sl0 - dx; });
+  window.addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { tr.classList.remove('drag'); var dx = tr.scrollLeft - sl0; go(k + (dx > 60 ? 1 : dx < -60 ? -1 : 0)); setTimeout(function () { moved = false; }, 50); } });
+  mark(0); if (prev) prev.disabled = true;
+})();
