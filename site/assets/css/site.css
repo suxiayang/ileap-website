@@ -3923,3 +3923,13 @@ svg.hdw [pathLength] { stroke-dasharray:1; stroke-dashoffset:0; }
 .adak li svg.hdw { --bl:rgba(0,160,215,.18) !important; } .adak svg.hdw .db { transform:none; } .adak li.rv:hover svg.hdw .db { transform:translate(-3px, 2px) scale(1.25); }
 /* 申请流程：照导航——单一浅蓝底色团，原大小 */
 .adst li svg.hdw { --bl:rgba(0,160,215,.18) !important; } .adst svg.hdw .db { transform:none; } .adst li.rv:hover svg.hdw .db { transform:translate(-3px, 2px) scale(1.25); }
+/* 你将带走：五项；招生简章下载 */
+.adg3 { grid-template-columns:repeat(5, 1fr); } .adgi { padding:30px 20px 26px 0; } .adgi + .adgi { padding-left:20px; }
+@media (max-width:1280px) { .adg3 { grid-template-columns:repeat(3, 1fr); } .adgi:nth-child(4) { padding-left:0; border-left:0; } .adgi:nth-child(n+4) { border-top:1px solid var(--line); } .adgi:nth-child(3) { padding-left:20px; border-left:1px solid var(--line); } }
+@media (max-width:760px) { .adg3 { grid-template-columns:1fr; } .adgi, .adgi + .adgi, .adgi:nth-child(3) { padding:26px 0; border-left:0; } .adgi + .adgi { border-top:1px solid var(--line); } }
+.dlb { display:inline-flex; align-items:center; gap:8px; } .dlb .i { width:18px; height:18px; flex:none; }
+.apbt { display:flex; flex-wrap:wrap; align-items:center; gap:18px 30px; }
+.adbr { display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px; margin-top:28px; font-size:16px; line-height:1.7; color:var(--ink); }
+.adbr { flex-direction:column; align-items:flex-start; gap:12px; }
+.adbr .lnk { margin-top:0; }
+.adgl span { display:inline-block; }
