@@ -5166,3 +5166,8 @@ a.pgk:hover span { color:var(--sky); }
 @media (max-width:900px) { .fcs li, .fcs li + li { padding:22px 0; border-left:0; } .fcs li + li { border-top:1px solid var(--line); } }
 .fcs { grid-template-columns:repeat(3, 1fr); } @media (max-width:900px) { .fcs { grid-template-columns:1fr; } }
 .fcs { grid-template-columns:repeat(4, 1fr); } .fcs li { padding-right:26px; } .fcs li + li { padding-left:26px; } @media (max-width:1100px) { .fcs { grid-template-columns:1fr 1fr; } .fcs li:nth-child(3) { padding-left:0; border-left:0; } .fcs li:nth-child(n+3) { border-top:1px solid var(--line); } } @media (max-width:900px) { .fcs { grid-template-columns:1fr; } .fcs li, .fcs li + li, .fcs li:nth-child(3) { padding:22px 0; border-left:0; } }
+/* 免责声明 */
+.disc { background:#fff; padding:40px 0 44px; border-top:1px solid var(--line); }
+.disc h3 { font-size:15px; font-weight:600; color:var(--ink); margin:0 0 10px; letter-spacing:.04em; }
+.disc p { font-size:14px; line-height:1.85; color:var(--ink); margin:0; max-width:none; }
+@media (max-width:760px) { .disc { padding:30px 0 34px; } .disc p { font-size:13.5px; } }
