@@ -4651,3 +4651,9 @@ a.pgk:hover span { color:var(--sky); }
   .en .bpf b { font-size:17px; }
 }
 @media (max-width:900px) { .bpf b { font-size:min(18px, 4.4vw); white-space:nowrap; } .en .bpf b { white-space:normal; } }
+@media (max-width:900px) {
+  .bpr { grid-template-columns:1fr 1fr; grid-template-areas:"f t" "a a"; row-gap:2px; padding-bottom:10px; }
+  .bpr > .bpf:first-child { grid-area:f; } .bpr > .bpf.to { grid-area:t; }
+  .bpa { grid-area:a; width:100%; height:54px; margin:4px 0 0; }
+  .bpf b { font-size:min(19px, 4.8vw); }
+}
