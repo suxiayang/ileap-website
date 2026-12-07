@@ -5165,3 +5165,4 @@ a.pgk:hover span { color:var(--sky); }
 .fcs b { margin-top:10px; }
 @media (max-width:900px) { .fcs li, .fcs li + li { padding:22px 0; border-left:0; } .fcs li + li { border-top:1px solid var(--line); } }
 .fcs { grid-template-columns:repeat(3, 1fr); } @media (max-width:900px) { .fcs { grid-template-columns:1fr; } }
+.fcs { grid-template-columns:repeat(4, 1fr); } .fcs li { padding-right:26px; } .fcs li + li { padding-left:26px; } @media (max-width:1100px) { .fcs { grid-template-columns:1fr 1fr; } .fcs li:nth-child(3) { padding-left:0; border-left:0; } .fcs li:nth-child(n+3) { border-top:1px solid var(--line); } } @media (max-width:900px) { .fcs { grid-template-columns:1fr; } .fcs li, .fcs li + li, .fcs li:nth-child(3) { padding:22px 0; border-left:0; } }
