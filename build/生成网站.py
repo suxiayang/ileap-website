@@ -176,7 +176,7 @@ def header(cur, dark):
 <a href="index.html" class="logo" aria-label="{t("iLEAP 首页", "iLEAP home")}"><img class="lw" src="assets/img/brand/ileap_h_white_trim.png" alt="{S["name"]}"><img class="lc" src="assets/img/brand/ileap_h_color_trim.png" alt=""></a>
 <nav class="links" aria-label="{t("主导航", "Main navigation")}">{links}</nav>
 <a class="lang" href="{other(cur)}" hreflang="{t("en", "zh-CN")}" lang="{t("en", "zh-CN")}" aria-label="{t("Switch to English", "切换到中文")}"><b{" class=on" if L == "zh" else ""}>中</b><i></i><b{" class=on" if L == "en" else ""}>EN</b></a>
-<a class="ncta" href="admissions.html">{t("2027 年入学", "Apply 2027")} {ico("arrow")}</a>
+{f'<a class="ncta" href="apply.html">{t("填写申请表", "Apply now")} {ico("arrow")}</a>' if cur == "admissions.html" else f'<a class="ncta" href="admissions.html">{t("2027 年入学", "Apply 2027")} {ico("arrow")}</a>'}
 <button class="burger" aria-label="{t("打开菜单", "Open menu")}" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div>
 <div class="drawer" id="drawer"><div class="wrap">{drawer}
 <a href="{other(cur)}" class="dlk dlang" style="--i:{len(C.NAV)}">{t("English", "中文")}<span>{ico("arrow")}</span></a><a class="btn lg dcta" href="apply.html">{t("申请加入 iLEAP", "Apply to iLEAP")} {ico("arrow")}</a><p class="dmeta">{S["org"]}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></header>'''
@@ -850,17 +850,30 @@ def admissions():
            '<path class="bpor" d="M-60 640C260 380 620 300 980 330S1400 420 1520 300"/><path class="bpor b" d="M-80 260C300 120 760 80 1100 160S1460 300 1540 220"/>'
            + star(170, 170, 11, 0) + star(1250, 120, 14, .8) + star(1330, 560, 9, 1.6) + star(110, 520, 8, 2.2) + star(760, 70, 7, 1.1) + star(1060, 660, 10, 2.7) + '</svg>')
     plane = '<g class="bppl"><path d="M-9 -2 9 0-9 2-6 0Z" fill="#004687"/><path d="M-2 0-6-9h3l6 9-6 9h-3Z" fill="#00A0D7"/><animateMotion dur="5.5s" begin="1.2s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.72;1" calcMode="spline" keySplines=".45 0 .4 1;0 0 1 1"><mpath href="#bproute"/></animateMotion></g>'
-    route = f'<svg class="bpa" viewBox="0 0 300 90" aria-hidden="true"><path id="bproute" d="M8 74C70 74 96 18 160 18S250 50 292 30"/><circle cx="8" cy="74" r="5"/><circle class="e" cx="292" cy="30" r="5"/>{plane}</svg>'
+    # 航线经停三站（12-07 用户选 A：先说清是什么，登机牌变具体）
+    vias = [(t("系统课程", "Courses"), 150, 30), (t("前沿 Lab", "Frontier Lab"), 300, 22), (t("实战共创", "Co-creation"), 450, 30)]
+    route = (f'<div class="bpa"><svg viewBox="0 0 600 64" aria-hidden="true"><path id="bproute" d="M10 46Q80 46 150 30T300 22T450 30T590 18"/><circle cx="10" cy="46" r="6"/><circle class="e" cx="590" cy="18" r="6"/>'
+             + "".join(f'<circle class="v" cx="{x}" cy="{y}" r="5"/>' for _, x, y in vias) + f'{plane}</svg>'
+             + "".join(f'<span class="bpv" style="left:{x/6:.3f}%;top:{y/64*100:.2f}%">{n}</span>' for n, x, y in vias) + '</div>')
     stub = [(t("开学", "Starts"), t("2027.4", "Apr 2027"), ""), (t("地点", "Where"), t("<span class=dsk>南方科技大学</span><span class=mob>南科大</span>", "SUSTech"), t("深圳", "Shenzhen")), (t("研修周期", "Duration"), t("1 年", "1 year"), t("每月 1 次<br>（周六、周日）", "Monthly, Sat &amp; Sun"))]
-    body = f'''<section class="bph vA">{sky}<div class="wrap bpw">
-<p class="bpon rv"><i></i>{t("2027 年入学 · 申请开放中", "2027 entry · Applications open")}</p>
-<h1 class="rv" style="--d:120ms">{t("2027，<br class=mbr>带着一个<span class=gr>真问题</span>出发", "2027: set out with<br>a <span class=gr>real question</span>")}</h1>
+    bpass = f'''<section class="bph vA bpend" id="pass">{sky}<div class="wrap bpw">
+
+<h2 class="rv">{t("2027，<br class=mbr>带着一个<span class=gr>真问题</span>出发", "2027: set out with<br>a <span class=gr>real question</span>")}</h2>
 <div class="bpx rv" style="--d:260ms"><div class="bp"><div class="bpm">
-<div class="bpt"><span>BOARDING PASS</span><span>iLEAP {t("企业家培养计划", "Business Leaders Program")}</span></div>
-<div class="bpr"><div class="bpf"><em>FROM{t(" · 出发", "")}</em><b>{t("你的真问题", "Your real question")}</b></div>{route}<div class="bpf to"><em>TO{t(" · 抵达", "")}</em><b>{t("属于自己的判断", "Your own judgment")}</b></div></div>
+<div class="bpt"><span>BOARDING PASS</span><span><em><i class="bpen">PASSENGER{t(" · ", "")}</i>{t("乘客", "")}</em>{t("企业家 / 创始人", "Entrepreneurs &amp; founders")}</span></div>
+<div class="bpr"><div class="bpf"><em>FROM{t(" · 出发", "")}</em><b>{t("企业当下的真问题", "Your company&rsquo;s real question")}</b></div>{route}<div class="bpf to"><em>TO{t(" · 抵达", "")}</em><b>{t("属于自己的判断", "Your own judgment")}</b></div></div>
 <div class="hcta"><a class="btn" href="apply.html">{t("填写申请表", "Fill in the application")} {ico("arrow")}</a></div></div>
 <div class="bps">{"".join(f'<div><em>{a}</em><b>{b}</b>{f"<small>{c}</small>" if c else ""}</div>' for a, b, c in stub)}<i class="bpbar" aria-hidden="true"></i></div></div></div>
-</div></section>''' + subnav([("about", t("关于 iLEAP", "About")), ("who", t("适合谁", "Who it&rsquo;s for")), ("program", t("研修体系", "Program")), ("lens", t("多种视角", "Perspectives")), ("gain", t("你将带走", "What you gain")), ("mentors", t("导师", "Mentors")), ("dean", t("院长寄语", "Dean&rsquo;s message")), ("facts", t("安排与费用", "Schedule & fee")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ"))]) + f'''
+</div></section>'''
+    facts4 = [(t("开学", "Starts"), t("2027 年 4 月", "April 2027")), (t("地点", "Where"), t("南方科技大学 · 深圳", "SUSTech · Shenzhen")), (t("研修周期", "Duration"), t("1 年，每月 1 次（周六、周日）", "1 year, monthly (Sat &amp; Sun)")), (t("学费", "Tuition"), t("19.8 万元／人", "RMB 198,000"))]
+    # 顶部（12-07 用户要求权威风格，选“左文右图”）；登机牌移到页底申请区之前
+    body = f'''<section class="ahx"><div class="wrap ahxg"><div class="ahxt">
+<p class="ahxe rv">{t("2027 年入学", "2027 Entry")}<span>Admissions</span></p>
+<h1 class="rv" style="--d:100ms">iLEAP<br>{t("企业家培养计划", "Business Leaders Program")}</h1>
+<p class="ahxm rv" style="--d:180ms">{t("培养企业家在科技变革时代的判断力", "Developing entrepreneurs&rsquo; judgment for an era of technological change")}</p>
+<dl class="ahxf rv" style="--d:260ms">{"".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts4)}</dl>
+<div class="ahxc rv" style="--d:340ms">{brochure("lnk dk")}</div></div>
+<figure class="ahxp rv" style="--d:200ms"><img src="assets/img/brand/campus_wide.jpg" alt="{t("南方科技大学校园", "SUSTech campus")}"><figcaption>{t("南方科技大学", "Southern University of Science and Technology")}</figcaption></figure></div></section>''' + subnav([("about", t("关于 iLEAP", "About")), ("who", t("适合谁", "Who it&rsquo;s for")), ("program", t("研修体系", "Program")), ("lens", t("多种视角", "Perspectives")), ("gain", t("你将带走", "What you gain")), ("mentors", t("导师", "Mentors")), ("dean", t("院长寄语", "Dean&rsquo;s message")), ("facts", t("安排与费用", "Schedule & fee")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ"))]) + f'''
 <section class="light xqs" id="about"><div class="wrap"><div class="lab rv">{t("About · 关于 iLEAP", "About")}</div>
 <h2 class="xqh rv" style="--d:100ms">{t("培养企业家在<br><span>科技变革时代的判断力</span>", "Developing entrepreneurs&rsquo; judgment<br><span>for an era of technological change</span>")}</h2>
 <div class="xq rv" style="--d:200ms">{"".join(f'{"<i class=xqo>+</i>" if k else ""}<button class="xqc{" on" if k == 0 else ""}" data-i="{k}" aria-pressed="{"true" if k == 0 else "false"}">{doodle(f"i{k+1}", "hdw")}<b><u>I</u>{en[1:]}</b><span>{w}</span></button>' for k, (en, _zh, w, pw, sub) in enumerate(C.III))}<i class="xqo xqq">=</i><a class="xqr" href="about.html#name" aria-label="{t("了解 iLEAP 的理念", "About the iLEAP philosophy")}">{alogo("v", "color", cls="xqlogo", mark=True)}</a></div>
@@ -872,7 +885,7 @@ def admissions():
 
 <section class="pgr" id="program"><div class="wrap">{sh(t("Program · 研修体系", "Program"), t("以问题为中心，<br><span class=\"qk\">组织课程、</span><span class=\"qk\">前沿 Lab 研学与实战</span>", "Centred on the question:<br>courses, Frontier Lab study and practice"))}
 <div class="pgrw"><svg class="pgrl" aria-hidden="true"><defs><mask id="pgrm" maskUnits="userSpaceOnUse"><path class="m" pathLength="1"/></mask></defs><path class="d" mask="url(#pgrm)"/><g class="pgrtip"><circle r="11"/><circle r="4.5"/></g></svg>
-<div class="pgrs rv"><i class="pgrd"></i>{doodle("chat", "hdw")}<div><b>{t("你的真问题", "Your real question")}</b><span>{t("每人带来一个真问题，每组共创一个课题", "One real question from each of you, one project for each group")}</span></div></div>
+<div class="pgrs rv"><i class="pgrd"></i>{doodle("chat", "hdw")}<div><b>{t("企业当下的真问题", "Your company&rsquo;s real question")}</b><span>{t("每人带来一个真问题，每组共创一个课题", "One real question from each of you, one project for each group")}</span></div></div>
 {pstops}
 <div class="pgre rv"><i class="pgrd"></i>{doodle("flag", "hdw")}<div><b>{t("企业创新成果路演会", "iLEAP Innovation Showcase")}</b><span>{t("小组发布课题成果，带着重新提出的问题回到企业", "Groups present their projects and take sharper questions back to their companies")}</span></div></div>
 </div></div></section>
@@ -893,6 +906,7 @@ def admissions():
 
 <section class="light" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<a class="ldmini rv" href="#apply"><img src="assets/img/brand/lead.jpg" alt="" loading="lazy"><span>{t("没找到答案？", "Didn&rsquo;t find your answer?")}<b>{t("直接问我", "Ask me directly")} {ico("arrow")}</b></span></a><p class="note">{t("具体安排以学校正式公布的信息为准。", "Arrangements are subject to official announcements by the University.")}</p></div></div></section>
 
+''' + bpass + f'''
 <section class="dark" id="apply"><div class="wrap apc"><div>{sh(t("Apply · 在线申请", "Apply"), t("提交申请，<br>2027 年入学", "Apply now<br>for 2027 entry"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与你联系，安排入学面试。", "The online application takes about 3 minutes. After you apply, the program team will contact you to arrange an admission interview."))}
 <div class="apbt rv"><a class="btn lg" href="apply.html">{t("填写申请表", "Start your application")} {ico("arrow")}</a>{brochure("lnk")}</div></div>
 <div class="ldcard rv">{doodle("chat", "hdw ldd")}<div class="ldh"><span class="ldav"><i></i><img class="ldp" src="assets/img/brand/lead.jpg" alt="{t("杨素素", "Sophie Yang")}" loading="lazy"></span><div><b>{t("杨素素", "Sophie Yang")}</b><span>{t("iLEAP 第三期项目负责人", "Program Lead, iLEAP Cohort 3")}</span></div></div>

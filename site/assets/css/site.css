@@ -4659,3 +4659,68 @@ a.pgk:hover span { color:var(--sky); }
 }
 @media (max-width:900px) { .bpm .hcta .btn { width:auto; padding:10px 20px; font-size:15px; min-height:0; } }
 @media (max-width:900px) { .bph .bpm .hcta .btn { height:40px; line-height:40px; padding:0 18px; font-size:14px; } }
+
+/* ── 登机牌 A 版（12-07）：先说清是什么；乘客＋经停三站 ── */
+.bpw h1 { font-size:clamp(34px, 3.9vw, 56px); line-height:1.32; margin:22px 0 40px; }
+.bpt span + span em { font-style:normal; margin-right:12px; color:#5C7FA3; letter-spacing:.14em; }
+.bpr { grid-template-columns:1fr 1fr; grid-template-areas:"f t" "a a"; row-gap:6px; padding:26px 0 18px; }
+.bpr > .bpf:first-child { grid-area:f; } .bpr > .bpf.to { grid-area:t; }
+.bpa { grid-area:a; position:relative; width:100%; min-width:0; margin:6px 0 26px; transform:none; height:auto; }
+.bpa svg { display:block; width:100%; height:auto; overflow:visible; }
+.bpa svg circle { fill:#fff; stroke:#004687; stroke-width:2; } .bpa svg circle.e { fill:#00A0D7; stroke:#00A0D7; } .bpa svg circle.v { stroke:#7FCBEB; stroke-width:2.5; }
+.bpv { position:absolute; transform:translate(-50%, 14px); white-space:nowrap; font-size:15px; font-weight:600; color:var(--brand); }
+@media (max-width:900px) {
+  .bph .bpon { display:inline-flex; font-size:13px; padding:6px 12px; }
+  .bpw h1 { margin:14px 0 20px; font-size:24px; }
+  .bpt span + span { display:inline; letter-spacing:0; font-size:12px; } .bpt span + span em { margin-right:6px; }
+  .bpa { height:auto; margin:4px 0 20px; } .bpv { font-size:12px; transform:translate(-50%, 9px); }
+}
+.bpt span { white-space:nowrap; } .bpen { font-style:normal; }
+@media (max-width:900px) { html:not(.en) .bpen { display:none; } .en .bpt span + span em { display:none; } }
+.bpr { align-items:start; } .en .bpf b { line-height:1.3; }
+.en .bpw h1 { font-size:clamp(30px, 3.3vw, 48px); }
+@media (max-width:900px) { .en .bpw h1 { font-size:22px; } .en .bpw h1 br { display:none; } }
+
+/* ════════ 入学页顶部 · 权威版：左文右图（2026-12-07） ════════ */
+.ahx { padding:calc(var(--navh, 72px) + 64px) 0 88px; background:#fff; color:var(--ink); border-bottom:1px solid #E3EAF2; }
+.ahxg { display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); gap:clamp(40px, 5vw, 88px); align-items:center; }
+.ahxe { display:flex; align-items:center; gap:14px; margin:0; font-size:16px; font-weight:600; color:#0072B1; letter-spacing:.08em; }
+.ahxe span { padding-left:14px; border-left:1px solid #B9CCDD; font-family:var(--en); font-weight:500; letter-spacing:.2em; text-transform:uppercase; font-size:13px; color:var(--brand); }
+.ahx h1 { margin:22px 0 0; font-size:clamp(40px, 4.4vw, 64px); font-weight:700; line-height:1.18; color:var(--brand); letter-spacing:.01em; }
+.ahxm { margin:22px 0 0; padding-left:18px; border-left:3px solid #00A0D7; font-size:clamp(19px, 1.6vw, 23px); font-weight:500; line-height:1.6; color:var(--brand); }
+.ahxf { display:grid; grid-template-columns:1fr 1fr; margin:40px 0 0; border-top:1px solid #CFDCE8; }
+.ahxf div { padding:16px 16px 16px 0; border-bottom:1px solid #CFDCE8; }
+.ahxf div:nth-child(odd) { border-right:1px solid #CFDCE8; } .ahxf div:nth-child(even) { padding-left:22px; }
+.ahxf dt { font-size:14px; font-weight:600; letter-spacing:.1em; color:#0072B1; }
+.ahxf dd { margin:6px 0 0; font-size:18px; font-weight:600; color:var(--brand); line-height:1.45; }
+.ahxc { display:flex; align-items:center; flex-wrap:wrap; gap:16px 30px; margin-top:34px; }
+.ahxc .lnk { margin:0; }
+.ahxp { margin:0; }
+.ahxp img { display:block; width:100%; aspect-ratio:4 / 5; object-fit:cover; object-position:58% 50%; border-radius:4px; }
+.ahxp figcaption { margin-top:12px; font-size:14px; color:var(--ink); }
+.adx .nav:not(.solid) { background:transparent; }
+@media (max-width:900px) {
+  .ahx { padding:calc(var(--navh, 64px) + 28px) 0 48px; }
+  .ahxg { grid-template-columns:1fr; gap:28px; }
+  .ahxp { order:-1; } .ahxp img { aspect-ratio:16 / 9; }
+  .ahx h1 { margin-top:14px; font-size:34px; }
+  .ahxm { margin-top:14px; font-size:17px; }
+  .ahxf { margin-top:26px; } .ahxf dd { font-size:16px; }
+  .ahxc { margin-top:24px; }
+}
+
+/* 登机牌移到页底申请区之前 */
+.bph.bpend { padding:clamp(80px, 9vw, 120px) 0; }
+.bph.bpend h2 { margin:0 0 40px; font-size:clamp(32px, 3.6vw, 52px); font-weight:600; line-height:1.25; color:var(--brand); }
+.bph.bpend h2 .gr { color:#0072B1; }
+@media (max-width:900px) { .bph.bpend { padding:56px 0; } .bph.bpend h2 { font-size:26px; margin-bottom:22px; } }
+@media (max-width:900px) {
+  .ahxf { grid-template-columns:1fr; }
+  .ahxf div, .ahxf div:nth-child(even) { display:grid; grid-template-columns:76px 1fr; align-items:baseline; padding:12px 0; border-right:0; }
+  .ahxf dd { margin:0; font-size:16px; }
+  .ahxp figcaption { display:none; }
+}
+.en .ahx h1 { font-size:clamp(36px, 3.6vw, 52px); }
+@media (max-width:900px) { .ahxf div:nth-child(odd) { border-right:0; } .en .ahx h1 { font-size:30px; } .en .ahxf div, .en .ahxf div:nth-child(even) { grid-template-columns:90px 1fr; } }
+.ahx { background:#EEF3F8; border-bottom:0; }
+.ahxf, .ahxf div { border-color:#C6D4E2 !important; }
