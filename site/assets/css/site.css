@@ -4727,3 +4727,4 @@ a.pgk:hover span { color:var(--sky); }
 .ahxl { margin:26px 0 0; } .ahxl img { display:block; width:min(400px, 100%); height:auto; }
 @media (max-width:900px) { .ahxl { margin-top:16px; } .ahxl img { width:min(300px, 88%); } }
 .ahxl img { mix-blend-mode:multiply; }
+.ahxp img { object-position:80% 50%; } @media (max-width:900px) { .ahxp img { object-position:50% 70%; } }
