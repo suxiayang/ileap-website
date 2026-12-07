@@ -5373,3 +5373,5 @@ a.pgk:hover span { color:var(--sky); }
 .adak b { transition:color .3s; }
 .adwr { margin-top:34px; }
 .adwr li::before { width:7px !important; height:7px !important; border-radius:50% !important; background:#00A0D7 !important; box-shadow:0 0 0 4px rgba(0,160,215,.15); }
+@media (max-width:760px) { .admr2 { grid-template-columns:1fr 1fr; column-gap:16px; margin-top:26px; } .admr2 li, .admr2 li + li { padding:12px 0; border-left:0 !important; border-bottom:1px solid rgba(127,203,235,.14); } .admr2 span { display:none; } .admr2 b { font-size:14.5px; } }
+.admn { margin:34px 0 0; font-size:14px; line-height:1.8; color:#fff; } .admn::before { content:"*"; margin-right:6px; color:var(--lt); }

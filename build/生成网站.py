@@ -205,6 +205,7 @@ def page(fn, title, desc, body, dark=True, cls="", bare=False):
 <script>document.documentElement.classList.add('js');window.ILEAP={json.dumps({"endpoint": S["form_endpoint"], "email": S["email"], "formEmail": S.get("form_email") or S["email"], "lang": L, "msg": MSG[L]}, ensure_ascii=False)};</script></head>
 <body class="{cls} {L}">{"" if bare else '<i class="sprog" aria-hidden="true"></i>' + header(fn, dark)}<main id="main">{body}</main>{"" if bare else footer()}
 <script src="assets/js/site.js?v={VER}" defer></script></body></html>'''
+    if fn == "admissions.html": html = html.replace("主题库 · 每期开设以实际为准", "主题库")  # 入学页有底部免责声明，不重复
     if L == "en":
         html = re.sub(r'(["\'(])assets/', r'\1../assets/', html)
         (OUT / "en").mkdir(exist_ok=True); (OUT / "en" / fn).write_text(html, encoding="utf-8")
@@ -858,7 +859,7 @@ def admissions():
     # 研修体系：一条手绘路线从真问题出发，串起三站，终点是路演
     pst = [(L[0][0], "Curriculum", t("五个模块的课堂课程，由学者与企业家讲授、研讨，从时代大势逐层聚焦到企业的关键抉择，构建属于自己的判断框架。", "Five classroom modules, taught and debated with scholars and entrepreneurs, moving from the big picture down to your company&rsquo;s key decisions and building a framework for judgment of your own."), "gallery/课堂_对话访谈.jpg", t("课程模块", "Modules"), [m[0] for m in C.MODULES], "program.html#core"),
            (t("前沿 Lab 研学", "Frontier Lab"), "Frontier Lab", L[1][1], "gallery/实验室_走进实验室.jpg", t("研学方向", "Directions"), [x[1] for x in C.LABS], "lab.html"),
-           (t("实战共创", "Hands-on co-creation"), "Co-creation", t("带着企业真问题来，跨行业小组全年共创，在企业创新成果路演会上发布；实战工作坊由一线团队带着真实案例展开。", "Bring a real business question; a cross-industry group works on it all year and presents at the iLEAP Innovation Showcase. Workshops bring practitioners and real cases."), "gallery/课堂_小组讨论.jpg", t("工作坊主题库 · 每期以实际安排为准", "Workshop topics · subject to each cohort"), [x[1].removesuffix("工作坊").removesuffix(" Workshop").removesuffix(" workshop").strip() for x in C.WORKSHOPS], "program.html#project")]
+           (t("实战共创", "Hands-on co-creation"), "Co-creation", t("带着企业真问题来，跨行业小组全年共创，在企业创新成果路演会上发布；实战工作坊由一线团队带着真实案例展开。", "Bring a real business question; a cross-industry group works on it all year and presents at the iLEAP Innovation Showcase. Workshops bring practitioners and real cases."), "gallery/课堂_小组讨论.jpg", t("工作坊主题库", "Workshop topics"), [x[1].removesuffix("工作坊").removesuffix(" Workshop").removesuffix(" workshop").strip() for x in C.WORKSHOPS], "program.html#project")]
     pdd = ["p1", "p2", "p3"]
     def ptile(code, name, vis, href=""):
         tag = "a" if href else "div"; hr = f' href="{href}"' if href else ""
@@ -933,7 +934,7 @@ def admissions():
 <div class="pvsbar rv"><div class="pvsb">{pvtabs}</div><div class="pvsa"><button type="button" class="pvsp" aria-label="{t("上一个", "Previous")}">{ico("arrow")}</button><button type="button" class="pvsx" aria-label="{t("下一个", "Next")}">{ico("arrow")}</button></div></div></div>
 <div class="pvst rv" tabindex="0" aria-label="{t("左右滑动查看下一个抉择", "Swipe to see the next decision")}">{pvrows}</div></section>
 
-<section class="adm2" id="mentors"><div class="wrap"><div class="adm2h">{sh(t("Mentors · 导师与专家", "Mentors"), t("科学家、企业家与<br>战略学者同行", "Alongside scientists,<br>entrepreneurs and strategists"))}<div class="adm2s rv"><p>{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")} {ico("arrow")}</a></div></div><ul class="admr2">{roles}</ul></div>{mq2}</section>
+<section class="adm2" id="mentors"><div class="wrap"><div class="adm2h">{sh(t("Mentors · 导师与专家", "Mentors"), t("领军科学家、企业家<br>与战略学者同行", "Alongside leading scientists,<br>entrepreneurs and strategists"))}<div class="adm2s rv"><p>{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")} {ico("arrow")}</a></div></div><ul class="admr2">{roles}</ul></div>{mq2}<div class="wrap"><p class="admn rv">{t("以上为往期授课的部分导师与专家。导师库持续扩充，具体授课导师根据研修主题与教学安排确定。", "Shown here are some of the mentors and experts who have taught in past cohorts. The mentor pool keeps growing; the specific mentors are arranged according to the modules and teaching plan.")}</p></div></section>
 
 <section class="paper adg" id="gain"><div class="wrap">{sh(t("Outcomes · 学习所得", "Outcomes"), t("一年之后，你将带走", "What you take away after a year"))}<div class="adg3">{gain}</div></div></section>
 
