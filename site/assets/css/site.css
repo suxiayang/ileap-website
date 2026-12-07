@@ -4009,3 +4009,76 @@ svg.ldd .fl { fill:var(--ink); } svg.ldd .ac { stroke:#0090CC; }
 @media (max-width:420px) { .ldc figure, .ldc figure img { width:auto; } .ldc figure img { width:92px; height:92px; } }
 .ldc .qrc { align-self:flex-start; }
 #apply .sh h2 + p, #apply .sh .lead { margin-top:16px; }
+/* 2027 年入学首屏：推开一扇门（Doorway First Light），门在右，文字在左 */
+.adv { display:none; }
+@media (min-width:901px) {
+  .adhv { background:#020B1C; align-items:center; padding:150px 0 90px; }
+  .adhv .adhs, .adhv .adhn { display:none; }
+  .adv { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% 50%; opacity:0; transition:opacity 1.6s ease; }
+  .adv.on, .no-js .adv { opacity:1; }
+  .adhv::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:1; background:linear-gradient(90deg, rgba(2,11,28,.55) 0%, rgba(2,11,28,.2) 45%, transparent 62%), linear-gradient(0deg, rgba(2,11,28,.6), transparent 28%); }
+  .adhv .adhw { grid-template-columns:minmax(0, 680px); }
+  .adhv .adk { padding-left:0; border-left:0; display:flex; align-items:flex-end; gap:clamp(28px, 3.5vw, 56px); margin-top:56px; padding-top:28px; border-top:1px solid rgba(165,218,242,.28); }
+  .adhv .adk0 b { font-size:clamp(44px, 4.4vw, 64px); }
+  .adhv .adkg { display:flex; gap:clamp(24px, 3vw, 44px); margin:0 0 6px; }
+}
+@media (min-width:901px) {
+  .adhv { background:#010A1C; }
+  .adv { object-fit:contain; object-position:right bottom; }
+  .adhv::after { background:linear-gradient(90deg, rgba(1,10,28,.5) 0%, rgba(1,10,28,.15) 42%, transparent 58%); }
+}
+@media (min-width:901px) {
+  .adhv { padding:128px 0 64px; min-height:100svh; }
+  .adhv .adhw h1 { margin:18px 0 14px; font-size:clamp(48px, 6.4vw, 100px); }
+  .adhv .hcta { margin-top:30px; }
+  .adhv .adk { margin-top:40px; padding-top:22px; align-items:flex-start; }
+  .adhv .adk0 b { font-size:clamp(40px, 3.8vw, 56px); }
+  .adhv .adkg { display:flex; flex:1; gap:clamp(22px, 2.6vw, 40px); margin:0; }
+  .adhv .adkc, .adhv .adkc.wide { display:block; border-top:0; padding:0; }
+  .adhv .adkc dd { white-space:nowrap; font-size:17px; } .adhv .adkc small { white-space:nowrap; }
+}
+@media (min-width:901px) {
+  .adhv { padding:112px 0 48px; }
+  .adhv .adhw h1 { font-size:clamp(44px, 5.6vw, 88px); margin:14px 0 12px; }
+  .adhv .adhw > div > p.adgl { margin-top:0; }
+  .adhv .adk { margin-top:30px; padding-top:20px; }
+}
+@media (min-width:901px) { .adhv .adhw > div > p.adgl { margin-top:18px; } .adhv .adhw { row-gap:0; } .adhv .adk { margin-top:44px; } }
+/* 2027 年入学：关于 iLEAP（定义＋使命目标＋三个 I） */
+.aib { padding:clamp(90px, 12vh, 140px) 0; }
+.aibg { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px, 6vw, 100px); align-items:start; }
+.aibg .sh { margin-bottom:26px; }
+.aibp { font-size:clamp(18px, 1.5vw, 21px); line-height:1.85; color:var(--ink); }
+.aibd { margin:28px 0 30px; display:grid; gap:18px; }
+.aibd div { padding-left:16px; border-left:2px solid var(--sky); }
+.aibd dt { font-size:13.5px; font-weight:600; letter-spacing:2px; color:var(--sky); }
+.aibd dd { margin:4px 0 0; font-size:17px; line-height:1.75; color:var(--brand); font-weight:600; }
+.aii > em { display:block; font-style:normal; font-size:14px; font-weight:600; letter-spacing:2px; color:var(--sky); margin-bottom:8px; }
+.aii ol { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.aii li { display:grid; grid-template-columns:72px 1fr; gap:22px; align-items:start; padding:24px 0; border-bottom:1px solid var(--line); }
+.aii li svg.hdw { width:64px; height:64px; }
+.aii li:nth-child(1) svg.hdw { --bl:#CDEBF8; } .aii li:nth-child(2) svg.hdw { --bl:#CFEBDD; } .aii li:nth-child(3) svg.hdw { --bl:#F7E6C8; }
+.aii b { display:block; font-family:var(--en); font-size:clamp(22px, 2vw, 28px); font-weight:500; color:var(--brand); line-height:1.2; }
+.aii b u { text-decoration:none; color:var(--sky); font-weight:700; }
+.aii span { display:block; margin-top:4px; font-size:17px; font-weight:600; color:var(--brand); }
+.aii p { margin-top:6px; font-size:15.5px; line-height:1.75; color:var(--ink); }
+@media (max-width:900px) { .aibg { grid-template-columns:1fr; gap:44px; } .aii li { grid-template-columns:56px 1fr; gap:16px; padding:20px 0; } .aii li svg.hdw { width:52px; height:52px; } }
+/* 2027 年入学首屏 v3：居中、四层、去杂 */
+.adhc { align-items:center; justify-content:center; min-height:88svh; padding:150px 0 110px; text-align:center;
+  background:radial-gradient(52% 60% at 50% 108%, rgba(0,160,215,.34), transparent 70%), radial-gradient(40% 50% at 50% -10%, rgba(0,160,215,.16), transparent 70%), linear-gradient(180deg, #03142F, #062A57); }
+.adhc .adhs, .adhc .adhn { display:none; }
+.adhc .adhw { display:block; }
+.adhc .lab { justify-content:center; }
+.adhc .adhw h1 { margin:22px 0 26px; font-size:clamp(46px, 6.6vw, 100px); }
+.adhc .adhw > div > p.adgl { margin:0 auto; padding:0; border:0; max-width:none; font-size:clamp(17px, 1.5vw, 21px); line-height:1.8; font-weight:400; color:var(--pale); }
+.adhc .adgl span { display:inline-block; }
+.adhc .hcta { justify-content:center; margin-top:40px; }
+.adfl { margin:56px auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 0; font-size:15px; color:var(--pale); }
+.adfl span { padding:0 18px; } .adfl span + span { border-left:1px solid rgba(165,218,242,.35); }
+@media (max-width:760px) {
+  .adhc { min-height:0; padding:130px 0 70px; }
+  .adhc .adhw h1 { font-size:44px; margin:18px 0 18px; }
+  .adhc .hcta { flex-direction:column; gap:18px; }
+  .adfl { flex-direction:column; gap:6px; margin-top:40px; font-size:14px; } .adfl span + span { border-left:0; }
+}
+.en .adhc .adhw > div > p.adgl { max-width:780px; }
