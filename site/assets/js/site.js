@@ -618,6 +618,15 @@
   if ('ResizeObserver' in window) new ResizeObserver(build).observe(w); else addEventListener('resize', build);
 })();
 
+// 入学页 · i + i + i = LEAP：点一个 I，下方就地换成它的解释
+document.querySelectorAll('.xq').forEach(xq => {
+  const box = xq.parentElement.querySelector('.xqd');
+  xq.querySelectorAll('.xqc').forEach(b => b.addEventListener('click', () => {
+    xq.querySelectorAll('.xqc').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    box && box.querySelectorAll('p').forEach(p => p.classList.toggle('on', p.dataset.i === b.dataset.i));
+  }));
+});
+
 /* ── 子页头图动效：同一“弧形”语言下的六种变体（2026-12-02） ──
    bridge 关于 · layers 研修体系 · matrix 前沿Lab · network 导师 · ripple 社群 · launch 招生 */
 (function () {

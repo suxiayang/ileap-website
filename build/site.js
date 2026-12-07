@@ -617,3 +617,12 @@
   build(); addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(build).observe(w); else addEventListener('resize', build);
 })();
+
+// 入学页 · i + i + i = LEAP：点一个 I，下方就地换成它的解释
+document.querySelectorAll('.xq').forEach(xq => {
+  const box = xq.parentElement.querySelector('.xqd');
+  xq.querySelectorAll('.xqc').forEach(b => b.addEventListener('click', () => {
+    xq.querySelectorAll('.xqc').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    box && box.querySelectorAll('p').forEach(p => p.classList.toggle('on', p.dataset.i === b.dataset.i));
+  }));
+});
