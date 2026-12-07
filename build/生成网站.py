@@ -808,6 +808,9 @@ def admissions():
     ppl = [p for _, (_, ps) in C.PEOPLE.items() for p in ps]
     mq = "".join(f'<div class="mqp"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{n}</b><span>{tt}</span></div>' for n, full, f, tt in ppl)
     roles = "".join(f'<li class="rv" style="--d:{i*70}ms"><b>{a}</b><span>{b}</span></li>' for i, (a, b, _) in enumerate(C.FACULTY_ROLES))
+    def mrow(ps): return "".join(f'<div class="mg"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{n}</b><span>{tt}</span></div>' for n, full, f, tt in ps)
+    hf = (len(ppl) + 1) // 2
+    mq2 = f'<div class="mq2" aria-hidden="true"><div class="mq2r"><div class="mq2t">{mrow(ppl[:hf]) * 2}</div></div><div class="mq2r rev"><div class="mq2t">{mrow(ppl[hf:]) * 2}</div></div></div>'
     # 研修安排、学费与证书
     fee_note = notes["fee"]
     cell = lambda k, cls="", extra="", pre="": f'<div class="adf {cls} rv"><em>{F[k][0]}</em>{pre}<b>{F[k][1]}</b>{extra}</div>'
@@ -824,7 +827,8 @@ def admissions():
             ("t7", "走向全球市场", "把产品、产能与品牌带到海外市场"),
             ("t8", "组织与接班", "让组织、创新机制和下一代，跟上企业要走的方向")]
     who_items = WHO6 if C is CZ else [(f"t{i+1}", tp, q) for i, (tp, q, g) in enumerate(C.TOPICS + C.TOPICS_MORE)]
-    asks = "".join(f'<li class="rv" style="--d:{i*70}ms">{doodle(dk, "hdw")}<div><b>{tp}</b><span>{q}</span></div></li>' for i, (dk, tp, q) in enumerate(who_items))
+    FORK = '<svg class="fork" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 H96 C126 92 132 40 168 34 H240"/><path d="M96 92 C130 92 140 104 176 106 H240"/></svg>'
+    asks = "".join(f'<li class="rv" style="--d:{i*70}ms">{FORK}<em>{i+1:02d}</em>{doodle(dk, "hdw")}<b>{tp}</b><span>{q}</span></li>' for i, (dk, tp, q) in enumerate(who_items))
     # 一个问题，多种视角：行是八个抉择，列是八种视角
     T8 = C.TOPICS + C.TOPICS_MORE
     # 12-07 改为横向滑动：每个抉择一张卡，左右滑动到下一个；上方标签与左右箭头同步
@@ -916,8 +920,9 @@ def admissions():
 </div></div>
 </div></section>
 
-<section class="paper adw" id="who"><div class="wrap adwg"><div>{sh(t("Who · 招生对象", "Who"), t("如果你正带领企业<br>面对这样的抉择", "If you are leading a company<br>through decisions like these"))}<p class="adwq rv">{t("这些抉择，就是你可以带进 iLEAP 的真问题。", "Decisions like these are the real questions you can bring to iLEAP.")}</p><figure class="adwf rv"><img src="assets/img/gallery/合影_课堂合影.jpg" alt="{t("往期学员", "Past participants")}" loading="lazy"><figcaption>{t("往期学员在课堂", "Past participants in class")}</figcaption></figure></div>
-<div><ul class="adak">{asks}</ul><div class="adwr rv"><em>{t("招生对象", "Who should apply")}</em><ol>{"".join(f"<li>{w}</li>" for w in A["who"][:3])}</ol></div></div></div></section>
+<section class="paper adw4" id="who"><div class="wrap"><div class="adwh">{sh(t("Who · 招生对象", "Who"), t("如果你正带领企业<br>面对这样的抉择", "If you are leading a company<br>through decisions like these"))}<p class="adwq rv">{t("这些抉择，就是你可以带进 iLEAP 的真问题。", "Decisions like these are the real questions you can bring to iLEAP.")}</p></div>
+<ul class="adk2 adk3 n{len(who_items)}">{asks}</ul>
+<div class="adid2 rv"><h3>{t("招生对象", "Who should apply")}</h3><ol>{"".join(f"<li><i>{k+1:02d}</i><span>{w}</span></li>" for k, w in enumerate(A["who"][:3]))}</ol></div></div></section>
 
 <section class="pgr" id="program"><div class="wrap">{sh(t("Program · 研修体系", "Program"), t("以问题为中心，<br><span class=\"qk\">组织课程、</span><span class=\"qk\">前沿 Lab 研学与实战</span>", "Centred on the question:<br>courses, Frontier Lab study and practice"))}
 <div class="pgrw"><svg class="pgrl" aria-hidden="true"><defs><mask id="pgrm" maskUnits="userSpaceOnUse"><path class="m" pathLength="1"/></mask></defs><path class="d" mask="url(#pgrm)"/><g class="pgrtip"><circle r="11"/><circle r="4.5"/></g></svg>
@@ -930,8 +935,7 @@ def admissions():
 <div class="pvsbar rv"><div class="pvsb">{pvtabs}</div><div class="pvsa"><button type="button" class="pvsp" aria-label="{t("上一个", "Previous")}">{ico("arrow")}</button><button type="button" class="pvsx" aria-label="{t("下一个", "Next")}">{ico("arrow")}</button></div></div></div>
 <div class="pvst rv" tabindex="0" aria-label="{t("左右滑动查看下一个抉择", "Swipe to see the next decision")}">{pvrows}</div></section>
 
-<section class="light adm" id="mentors"><div class="wrap adwg"><div>{sh(t("Mentors · 导师与专家", "Mentors"), t("科学家、企业家与<br>战略学者同行", "Alongside scientists,<br>entrepreneurs and strategists"))}<p class="rv admp">{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk dk admk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div><ul class="admr">{roles}</ul></div>
-<div class="mq admq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div><div class="wrap admm"><a class="lnk dk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div></section>
+<section class="adm2" id="mentors"><div class="wrap"><div class="adm2h">{sh(t("Mentors · 导师与专家", "Mentors"), t("科学家、企业家与<br>战略学者同行", "Alongside scientists,<br>entrepreneurs and strategists"))}<div class="adm2s rv"><p>{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")} {ico("arrow")}</a></div></div><ul class="admr2">{roles}</ul></div>{mq2}</section>
 
 <section class="paper adg" id="gain"><div class="wrap">{sh(t("Outcomes · 学习所得", "Outcomes"), t("一年之后，你将带走", "What you take away after a year"))}<div class="adg3">{gain}</div></div></section>
 
