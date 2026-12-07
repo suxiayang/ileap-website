@@ -5147,3 +5147,14 @@ a.pgk:hover span { color:var(--sky); }
 /* 多种视角：每张六个角色时排 3×2 */
 .pvsl ul.n6 { grid-template-columns:repeat(3, 1fr); }
 @media (max-width:1100px) { .pvsl ul.n6 { grid-template-columns:repeat(2, 1fr); } }
+/* 手机：你将带走改为左图标右文字；研修起点说明避免单字成行 */
+@media (max-width:760px) {
+  .adgi, .adgi + .adgi, .adgi:nth-child(3) { display:grid; grid-template-columns:56px 1fr; column-gap:16px; align-items:start; padding:24px 0; }
+  .adgi .adgf { grid-row:1 / span 3; grid-column:1; margin:0; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .adgi .adgf svg.hdw { width:52px; height:52px; }
+  .adgi .adgf i { position:static; font-size:14px; line-height:1; margin:0; }
+  .adgi > b, .adgi > p, .adgi > span { grid-column:2; }
+  .adgi > b { margin-top:2px; font-size:19px; } .adgi > b br { display:none; }
+  .adgi > p { margin-top:8px; font-size:15px; } .adgi > span { margin-top:10px; }
+}
+.pgrs span { text-wrap:pretty; }

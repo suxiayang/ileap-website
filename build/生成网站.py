@@ -921,7 +921,7 @@ def admissions():
 
 <section class="pgr" id="program"><div class="wrap">{sh(t("Program · 研修体系", "Program"), t("以问题为中心，<br><span class=\"qk\">组织课程、</span><span class=\"qk\">前沿 Lab 研学与实战</span>", "Centred on the question:<br>courses, Frontier Lab study and practice"))}
 <div class="pgrw"><svg class="pgrl" aria-hidden="true"><defs><mask id="pgrm" maskUnits="userSpaceOnUse"><path class="m" pathLength="1"/></mask></defs><path class="d" mask="url(#pgrm)"/><g class="pgrtip"><circle r="11"/><circle r="4.5"/></g></svg>
-<div class="pgrs rv"><i class="pgrd"></i>{doodle("chat", "hdw")}<div><b>{t("企业当下的真问题", "Your company&rsquo;s real question")}</b><span>{t("带着问题来，在一年里不断重新提问。<br>每人带来一个真问题，每组共创一个课题。", "One real question from each of you, one project for each group")}</span></div></div>
+<div class="pgrs rv"><i class="pgrd"></i>{doodle("chat", "hdw")}<div><b>{t("企业当下的真问题", "Your company&rsquo;s real question")}</b><span>{t("带着问题来，<br class=mbr>在一年里不断重新提问。<br>每人带来一个真问题，<br class=mbr>每组共创一个课题。", "One real question from each of you, one project for each group")}</span></div></div>
 {pstops}
 <div class="pgre rv"><i class="pgrd"></i>{doodle("flag", "hdw")}<div><b>{t("企业创新成果路演会", "iLEAP Innovation Showcase")}</b><span>{t("小组发布课题成果，带着重新提出的问题回到企业", "Groups present their projects and take sharper questions back to their companies")}</span></div></div>
 </div></div></section>
