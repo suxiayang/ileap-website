@@ -82,7 +82,7 @@ FACULTY_ROLES = [("Lead scientists & research teams", "Explain technology trends
                  ("Industry experts & executives", "Host site visits; analyze industry-chain structure and competitive logic", (2, 1, 1)),
                  ("Scholars & strategy experts", "Interpret the global landscape, technology trends and national strategy", (1, 2, 1)),
                  ("Entrepreneurs & practitioners", "Review real decisions; unpack AI and scenario cases", (1, 2, 2)),
-                 ("Project mentors & investors", "Accompany groups all year; challenge the technical and commercial logic", (1, 1, 2))]
+                 ("Project mentors & investors", "Stay with each project all year and test whether the plan works technically and commercially", (1, 1, 2))]
 
 PEOPLE = {
     "sci": ("Academicians & Leading Scientists", [

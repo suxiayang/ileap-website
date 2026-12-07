@@ -544,3 +544,13 @@
   b.querySelectorAll('.wcbn button').forEach(function (x) { x.addEventListener('click', function () { go(cur + (+x.dataset.d)); }); });
   go(0);
 })();
+
+/* ── 2027 年入学：研修体系滚动分屏，右侧滚到哪段，左侧照片与小导航切到哪段 ── */
+(function () {
+  var sec = document.querySelector('.pgs'); if (!sec || !('IntersectionObserver' in window)) return;
+  var steps = [].slice.call(sec.querySelectorAll('.pgss')), shots = [].slice.call(sec.querySelectorAll('.pgsp figure')), navs = [].slice.call(sec.querySelectorAll('.pgsn li'));
+  sec.classList.add('pgs-js');
+  function set(k) { [steps, shots, navs].forEach(function (list) { list.forEach(function (el) { el.classList.toggle('on', +el.dataset.i === k); }); }); }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.dataset.i); }); }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(function (s) { io.observe(s); });
+})();
