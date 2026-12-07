@@ -3933,3 +3933,34 @@ svg.hdw [pathLength] { stroke-dasharray:1; stroke-dashoffset:0; }
 .adbr { flex-direction:column; align-items:flex-start; gap:12px; }
 .adbr .lnk { margin-top:0; }
 .adgl span { display:inline-block; }
+/* 项目负责人名片：像直接对话 */
+.apc .ldcard { justify-self:end; width:100%; max-width:440px; padding:30px 32px; border-radius:22px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); }
+.ldh { display:flex; align-items:center; gap:18px; }
+.ldp { width:84px; height:84px; border-radius:50%; object-fit:cover; flex:none; border:2px solid rgba(255,255,255,.85); }
+.ldh b { display:block; font-size:22px; color:#fff; line-height:1.3; } .ldh span { display:block; margin-top:4px; font-size:14px; color:var(--pale); }
+.ldq { margin:22px 0 22px; font-size:18px; line-height:1.7; color:#fff; padding-left:14px; border-left:2px solid var(--sky); }
+.ldc { display:flex; gap:22px; align-items:center; padding-top:22px; border-top:1px solid rgba(255,255,255,.14); }
+.ldc figure { flex:none; margin:0; width:108px; } .ldc figure img { display:block; width:108px; height:108px; border-radius:12px; background:#fff; padding:7px; box-sizing:border-box; }
+.ldc figcaption { margin-top:8px; font-size:13px; font-weight:600; color:#fff; text-align:center; white-space:nowrap; }
+.ldc .qrc { display:grid; gap:14px; } .ldc .qrc p { font-size:14px; color:var(--pale); margin:0; } .ldc .qrc a { color:#fff; font-size:16px; font-family:var(--en); border-bottom:1px solid rgba(255,255,255,.4); white-space:nowrap; }
+@media (max-width:980px) { .apc .ldcard { justify-self:start; } }
+@media (max-width:420px) { .apc .ldcard { padding:24px 20px; } .ldc { gap:16px; } .ldc figure, .ldc figure img { width:88px; } .ldc figure img { height:88px; } .ldc .qrc a { font-size:14px; } }
+.ldmini { display:flex; align-items:center; gap:14px; margin:26px 0 6px; padding:14px 18px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--ink); width:fit-content; transition:border-color .3s; }
+.ldmini:hover { border-color:var(--sky); }
+.ldmini img { width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
+.ldmini span { font-size:15px; } .ldmini b { color:var(--brand); margin-left:6px; display:inline-flex; align-items:center; gap:6px; } .ldmini .i { width:15px; height:15px; }
+/* 名片动态手绘：对话气泡，三点像正在输入 */
+.apc .ldcard { position:relative; }
+svg.hdw.ldd { position:absolute; right:22px; top:-38px; width:92px; height:92px; stroke:#fff; --bl:rgba(0,160,215,.38); }
+svg.ldd .fl { fill:#fff; } svg.ldd .ac { stroke:#5CC8F0; }
+svg.ldd .tdot, svg.ldd .rep, svg.ldd .spk { transform-box:fill-box; transform-origin:center; }
+@media (prefers-reduced-motion: no-preference) {
+  .rv.in svg.ldd .tdot { animation:ldType 1.3s ease-in-out 1.6s infinite; }
+  .rv.in svg.ldd .tdot:nth-of-type(2) { animation-delay:1.78s; } .rv.in svg.ldd .tdot:nth-of-type(3) { animation-delay:1.96s; }
+  .rv.in svg.ldd .rep { animation:ldFloat 3.2s ease-in-out 1.6s infinite; }
+  .rv.in svg.ldd .spk { animation:ldTwinkle 2.4s ease-in-out 1.6s infinite; }
+}
+@keyframes ldType { 0%, 55%, 100% { transform:translateY(0); opacity:.55; } 25% { transform:translateY(-3.5px); opacity:1; } }
+@keyframes ldFloat { 0%, 100% { transform:translate(0, 0) rotate(0); } 50% { transform:translate(-1px, -2.5px) rotate(-4deg); } }
+@keyframes ldTwinkle { 0%, 100% { transform:scale(1) rotate(0); opacity:1; } 50% { transform:scale(.55) rotate(45deg); opacity:.5; } }
+@media (max-width:420px) { svg.hdw.ldd { width:76px; height:76px; top:-32px; right:16px; } }
