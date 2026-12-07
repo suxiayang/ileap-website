@@ -4625,3 +4625,29 @@ a.pgk:hover span { color:var(--sky); }
 
 .bps small .nb { white-space:nowrap; }
 @media (max-width:900px) { .bp { --cut:186px; } }
+
+/* ── 登机牌手机端精简（12-07）：一屏内看完，出发／抵达并排 ── */
+@media (max-width:900px) {
+  .bph { padding:calc(var(--navh, 64px) + 22px) 0 40px; }
+  .bph .bpon { display:none; }
+  .bpw h1 { margin:6px 0 22px; font-size:28px; line-height:1.3; }
+  .bpm { padding:18px 18px 20px; }
+  .bpt { padding-bottom:12px; font-size:12px; }
+  .bpr { grid-template-columns:1fr 56px 1fr; align-items:end; gap:8px; padding:16px 0 18px; }
+  .bpf em { font-size:12px; letter-spacing:.12em; }
+  .bpf b { margin-top:6px; font-size:19px; white-space:normal; line-height:1.35; }
+  .bpf.to { text-align:right; }
+  .bpa { width:56px; margin:0 0 8px; transform:none; }
+  .bpm .hcta .btn { width:100%; justify-content:center; }
+  .bp { --cut:112px; }
+  .bps { padding:14px 18px; gap:8px 14px; }
+  .bps em { font-size:12px; } .bps b { font-size:16px; margin-top:0; } .bps small { font-size:12px; line-height:1.45; }
+  .bpbar { height:12px; margin-top:0; }
+}
+@media (max-width:900px) {
+  .bpr { grid-template-columns:1fr 34px 1fr; gap:6px; }
+  .bpf b { font-size:18px; }
+  .bpa { width:34px; }
+  .en .bpf b { font-size:17px; }
+}
+@media (max-width:900px) { .bpf b { font-size:min(18px, 4.4vw); white-space:nowrap; } .en .bpf b { white-space:normal; } }
