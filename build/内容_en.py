@@ -7,7 +7,9 @@ SITE = {
     "theme": "Innovation leadership for entrepreneurs in an era of technological change",
     "goal": "To build entrepreneurs' ability to spot innovation opportunities, make strategic judgments and drive innovation in their companies amid technological and market change.",
     "mission": "Developing entrepreneurs’ innovation leadership for an era of technological change",
+    "era": "AI makes answers cheap. Asking good questions and making your own judgment become scarce.",
     "idea": "Bring a question. Keep re-asking it all year.",
+    "peers": "At iLEAP, scientists and industry experts take you into the frontier; and before one another&rsquo;s questions, every entrepreneur is a learner as well as an adviser and challenger to others.",
     "value": "For a year, bring a real problem your company is facing into the classroom and to the front lines of research and industry. Scientists, industry experts and cross-industry peers each look at the same question from a different angle; your thinking deepens, the question gets sharper, and your own judgment takes shape.",
     "slogan": ("Shine the future,", "shape the world."),
     "email": "ileap@sustech.edu.cn",
@@ -18,9 +20,9 @@ NAV = [("about.html", "About"), ("program.html", "Program"), ("lab.html", "Front
        ("faculty.html", "Mentors"), ("community.html", "Community"), ("admissions.html", "2027 Entry")]
 
 MANIFESTO_H = "An old map won’t lead you to a new world."
-MANIFESTO = ["As technology cycles and industry landscapes are rewritten ever faster, past experience no longer carries forward on its own, and piecemeal fixes can no longer break the deadlock. What decides whether a company makes it through the cycle is not which hot technology it chases, but the strategic vision, sense of direction and organizational resolve of the person at the helm at the moments that matter.",
+MANIFESTO = ["Technology cycles and industry landscapes are being rewritten ever faster. Past experience no longer carries forward on its own, and piecemeal fixes can no longer break the deadlock. Whether a company makes it through the cycle depends on the strategic vision, sense of direction and organizational resolve of the person at the helm at the moments that matter.",
              "That is why iLEAP exists.",
-             "Rooted in SUSTech’s scientific research and the industrial heartland of the Greater Bay Area, we walk alongside ambitious leaders of real-economy businesses — bridging the big picture with deep-tech insight, and linking scientists’ view of the frontier with the realities of industrial supply chains — so that every critical transformation has evidence to stand on, a method to follow and a path to take."]
+             "Rooted in SUSTech’s scientific research and the industrial heartland of the Greater Bay Area, iLEAP walks alongside ambitious leaders of real-economy businesses. It bridges the big picture with deep-tech insight, and links scientists’ view of the frontier with the realities of industry, so that every critical transformation has evidence to stand on, a method to follow and a path to take."]
 
 VALUES = [
     ("01", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
