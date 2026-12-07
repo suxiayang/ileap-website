@@ -866,6 +866,8 @@ def admissions():
 <div class="bps">{"".join(f'<div><em>{a}</em><b>{b}</b>{f"<small>{c}</small>" if c else ""}</div>' for a, b, c in stub)}<i class="bpbar" aria-hidden="true"></i></div></div></div>'''
     facts4 = [(t("开学", "Starts"), t("2027 年 4 月", "April 2027")), (t("地点", "Where"), t("南方科技大学 · 深圳", "SUSTech · Shenzhen")), (t("研修周期", "Duration"), t("1 年，每月 1 次（周六、周日）", "1 year, monthly (Sat &amp; Sun)")), (t("学费", "Tuition"), t("19.8 万元", "RMB 198,000"))]
     # 顶部（12-07 用户要求权威风格，选“左文右图”）；登机牌移到页底申请区之前
+    apx_zh = f'''<div class="apxg"><div class="apxl">{sh("Apply · 在线申请", "2027，<br>带着一个<span class=gr>真问题</span>出发", "在线填写申请表约需 3 分钟。提交后，项目团队将与你联系，安排入学面试。")}<div class="apxc rv"><a class="btn" href="apply.html">填写申请表 {ico("arrow")}</a>{brochure("lnk dk")}</div></div>'''
+    apx_en = sh("Apply", "2027: set out with a <span class=gr>real question</span>", "The online application takes about 3 minutes. After you apply, the program team will contact you to arrange an admission interview.") + '\n<div class="apxg">' + bpass
     body = f'''<section class="ahx"><div class="wrap ahxg"><div class="ahxt">
 <p class="ahxe rv">{t("2027 年入学", "2027 Entry")}<span>Admissions</span></p>
 <h1 class="rv" style="--d:100ms">iLEAP<br>{t("企业家培养计划", "Business Leaders Program")}</h1>
@@ -920,8 +922,7 @@ def admissions():
 
 <section class="light" id="faq"><div class="wrap ad2"><div>{sh(t("FAQ · 常见问题", "FAQ"), t("常见问题", "Frequently asked questions"))}</div><div class="faqs">{faq}<a class="ldmini rv" href="#lead"><img src="assets/img/brand/lead.jpg" alt="" loading="lazy"><span>{t("没找到答案？", "Didn&rsquo;t find your answer?")}<b>{t("直接问我", "Ask me directly")} {ico("arrow")}</b></span></a><p class="note">{t("具体安排以教学实际安排为准。", "Specific arrangements are subject to the actual teaching schedule.")}</p></div></div></section>
 
-<section class="bph vA apx" id="apply">{sky}<div class="wrap">{sh(t("Apply · 在线申请", "Apply"), t("2027，<br class=mbr>带着一个<span class=gr>真问题</span>出发", "2027: set out with a <span class=gr>real question</span>"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与你联系，安排入学面试。", "The online application takes about 3 minutes. After you apply, the program team will contact you to arrange an admission interview."))}
-<div class="apxg">''' + bpass + f'''
+<section class="bph vA apx{t(" apxn", "")}" id="apply">{sky}<div class="wrap">{t(apx_zh, apx_en)}
 <div class="ldcard rv" id="lead">{doodle("chat", "hdw ldd")}<div class="ldh"><span class="ldav"><i></i><img class="ldp" src="assets/img/brand/lead.jpg" alt="{t("杨素素", "Sophie Yang")}" loading="lazy"></span><div><b>{t("杨素素", "Sophie Yang")}</b><span>{t("iLEAP 第三期项目负责人", "Program Lead, iLEAP Cohort 3")}</span></div></div>
 <p class="ldq">{t("关于申请的任何问题，<span class=\"qk\">都可以<u>直接找我</u>。</span>", "If you have any questions about applying, please do not hesitate to <u>contact me</u>.")}</p>
 <div class="ldc"><figure><img src="assets/img/brand/qr_consult.png" alt="{t("杨素素的微信二维码", "Sophie Yang&rsquo;s WeChat QR code")}" loading="lazy"><figcaption>{t("加我微信", "WeChat")}</figcaption></figure><div class="qrc"><p>{t("个人邮箱", "My email")}<br><a href="mailto:sophieyangsx@gmail.com">sophieyangsx@gmail.com</a></p><p>{t("项目邮箱", "Program email")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></div></div></section>'''

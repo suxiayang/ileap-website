@@ -5126,3 +5126,18 @@ a.pgk:hover span { color:var(--sky); }
 .pvsn:nth-child(3n)::before { rotate:-6deg; left:70%; background:rgba(127,203,235,.4); }
 .pvsn::after { background:linear-gradient(135deg, transparent 50%, rgba(0,40,90,.07) 50%); }
 @media (max-width:760px) { .pvsl ul { padding:14px 10px 12px; border-radius:12px; gap:12px 8px; } .pvsn::before { display:block !important; width:32px; height:11px; top:-6px; } }
+
+/* 申请区 v3（12-07）：去掉登机牌，左文右名片 */
+.apx .apxg { grid-template-columns:minmax(0, 1fr) 360px; gap:clamp(48px, 7vw, 112px); align-items:center; }
+.apxl .sh { margin-bottom:0; display:block; } .apxl .sh h2 { font-size:clamp(40px, 4.6vw, 64px); line-height:1.25; }
+.apxl .sh .lead { max-width:480px; margin-top:22px; }
+.apxc { display:flex; flex-wrap:wrap; align-items:center; gap:18px 30px; margin-top:40px; }
+.apxc .btn { height:58px; padding:0 34px; font-size:18px; gap:12px; box-shadow:0 16px 30px -14px rgba(0,70,135,.55); }
+.apxc .btn svg { width:18px; height:18px; transition:transform .3s var(--ease); } .apxc .btn:hover svg { transform:translateX(4px); }
+.apxc .lnk { font-size:16px; }
+.apx .ldcard { height:auto; }
+@media (max-width:1100px) { .apx .apxg { grid-template-columns:1fr; gap:64px; } }
+@media (max-width:760px) { .apxl .sh h2 { font-size:34px; } .apxc { flex-direction:column; align-items:stretch; gap:16px; margin-top:30px; } .apxc .btn { justify-content:center; height:52px; font-size:17px; } .apxc .lnk { align-self:center; font-size:14px; } }
+/* 英文页保留登机牌版式 */
+.apx:not(.apxn) .apxg { grid-template-columns:minmax(0, 1fr) 330px; gap:28px; align-items:stretch; }
+@media (max-width:1100px) { .apx:not(.apxn) .apxg { grid-template-columns:1fr; gap:64px; } }
