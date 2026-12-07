@@ -4,9 +4,9 @@
 SITE = {
     "name": "iLEAP Business Leaders Program",
     "org": "School of Innovation and Entrepreneurship, SUSTech",
-    "theme": "Innovation leadership for entrepreneurs in an era of technological change",
+    "theme": "Developing entrepreneurs’ judgment for an era of technological change",
     "goal": "To build entrepreneurs' ability to see shifts ahead, reframe the question and move first to drive innovation in their companies amid technological and market change.",
-    "mission": "Developing entrepreneurs’ innovation leadership for an era of technological change",
+    "mission": "Developing entrepreneurs’ judgment for an era of technological change",
     "era": "AI makes answers cheap. Asking good questions and making your own judgment become scarce.",
     "idea": "Bring a question. Keep re-asking it all year.",
     "peers": "At iLEAP, scientists and industry experts take you into the frontier; and before one another&rsquo;s questions, every entrepreneur is a learner as well as an adviser and challenger to others.",
@@ -19,6 +19,11 @@ SITE = {
 NAV = [("about.html", "About"), ("program.html", "Program"), ("lab.html", "Frontier Lab"),
        ("faculty.html", "Mentors"), ("community.html", "Community"), ("admissions.html", "2027 Entry")]
 
+MISSION_TEXT = ["The AI revolution is rewriting the ground rules of business competition: what used to be scarce is becoming cheap. Information gathering, data analysis and proposal writing that once took a team weeks can now be produced in minutes. When answers are within easy reach, asking real questions and making independent judgments become the scarcest abilities of all.",
+    "The critical choices entrepreneurs face are precisely the ones that cannot be outsourced to tools: which technology path to take, when to move, how much to commit, whether the organization can keep up. These decisions are always made with incomplete information. There is no standard answer, and once made, they are often hard to reverse. AI can offer ten options; which one to choose and how much to commit is still the leader’s call.",
+    "The harder part is that the frame of reference for judgment is shifting fast. Technology cycles are shortening, industry boundaries keep dissolving, and past success is no sure guide to the next decision. What entrepreneurs really need is the ability to form judgment anew, again and again, as the variables change.",
+    "Judgment can be built systematically. It grows from diverse perspectives across fields, from asking the essential question again and again, and above all from the trade-offs of real business decisions.",
+    "iLEAP exists for this. Rooted in SUSTech’s research and the industrial heartland of the Guangdong–Hong Kong–Macao Greater Bay Area, entrepreneurs bring the real questions their companies face today and work closely with leading scientists, industry experts and peers from other industries, going from the underlying technology all the way to the production line and the market. Over one year of continual questioning and refinement, they form independent judgment and lead their organizations to break new ground."]
 MANIFESTO_H = "An old map won’t lead you to a new world."
 MANIFESTO = ["Technology cycles and industry landscapes are being rewritten ever faster. Past experience no longer carries forward on its own, and piecemeal fixes can no longer break the deadlock. Whether a company makes it through the cycle depends on the strategic vision, sense of direction and organizational resolve of the person at the helm at the moments that matter.",
              "That is why iLEAP exists.",
@@ -165,10 +170,10 @@ MODULE_DETAIL = [
 # Frontier Lab detail pages (entrepreneur's view)
 LAB_DETAIL = {
  "ai": dict(
-  lead="Large models are moving from talking to doing. For a real-economy business, the point is not to chase the newest model, but to decide where AI goes first in R&D, production and operations, how much to put in, and how the organization keeps up.",
+  lead="Large models are moving from talking to doing. For a real-economy business, the point is to decide where AI goes first in R&D, production and operations, how much to put in, and how the organization keeps up.",
   why=[("The frontier keeps moving", "Model capabilities jump every few months. What was out of reach yesterday may work today, and the window for judgment keeps shrinking."),
        ("Costs are being restructured", "Private deployment, compute and data governance are becoming new fixed costs, and the payback has to be worked out."),
-       ("The organization is the real bottleneck", "AI projects rarely fail on technology. They fail on processes, data and people.")],
+       ("The organization is the real bottleneck", "Whether an AI project succeeds usually comes down to processes, data and people.")],
   see=["Take apart, with scientists, what large models and AI agents can and cannot do, and which uses are ready now versus still experimental.",
        "Visit compute, model and application companies to see how front-line teams build AI into R&D, quality inspection, supply chains and customer service.",
        "Back in your own company, discuss priorities, deployment options and organizational fit for AI, and shape actionable next steps."],
@@ -266,7 +271,7 @@ WORKSHOP_DETAIL = {
   partner=None,
   why=[("Great demos, hard deployment", "Many AI projects stall at the pilot stage. The gap is rarely the model; it is data, processes and people."),
        ("Front-line teams know the real constraints", "Teams that deploy on site have seen why projects move forward in a real business — and why they get stuck."),
-       ("Judgment matters more than tools", "Entrepreneurs don’t need to master a tool. They need to judge what comes first, how much to invest and who drives it.")],
+       ("Judgment matters more than tools", "What entrepreneurs need most is the judgment of what comes first, how much to invest and who drives it.")],
   how=[("Real project teardown", "Deployment teams review real projects: the business problem, the technical approach, data preparation and go-live."),
        ("Map it to your business", "Entrepreneurs look across their own R&D, production and operations to map possible AI use cases."),
        ("Priorities and roadmap", "Groups discuss investment priorities, deployment options and organizational fit, with live feedback from mentors.")],
@@ -339,7 +344,7 @@ WORKSHOP_DETAIL.update({
 
 # ── Frontier Lab content upgrade (2026-12-03): sharper leads and signals, plus a "tech map" ──
 LAB_DETAIL["ai"].update(
-  lead="Large models are moving from talking to doing. For a real-economy business the real question is not whether to use AI, but where to start, how much to invest and whether the organization can absorb it — judgments that decide whether AI becomes a cost or a competitive edge.",
+  lead="Large models are moving from talking to doing. For a real-economy business the real question is where to start, how much to invest and whether the organization can absorb it — judgments that decide whether AI becomes a cost or a competitive edge.",
   why=[("The frontier moves every quarter", "Models and agents iterate fast. What was out of reach last year may work today; the window for judgment keeps shrinking, and waiting has a cost too."),
        ("Costs are being rewritten", "Private deployment, rented compute and data governance are becoming new fixed costs. Only by seeing the total cost of ownership can you work out the payback."),
        ("The organization makes the difference", "The same model performs very differently in different companies. The gap usually lies in processes, data and people — not in the technology.")],
@@ -423,9 +428,9 @@ WORKSHOP_DETAIL["ai"]["story"] = dict(
   sheet_note="Sample content for illustration; not a real company.")
 WORKSHOP_DETAIL["ai"]["story"].update(
   lead="Deployment teams bring real projects and take them apart with you.",
-  bridge=("What you need is not one more tool.", "It is the judgment of what to do first, how much to invest, and who drives it."),
+  bridge=("More than one more tool,", "you need the judgment of what to do first, how much to invest, and who drives it."),
   bridge_p="This workshop does not teach how to use AI. It helps business leaders make better-grounded decisions about their own AI investment.",
-  who_lab="Who", who_h="People who put AI<br>into real operations", who_line="Not trend speakers. Delivery people.",
+  who_lab="Who", who_h="People who put AI<br>into real operations", who_line="People who deliver, talking about delivery.",
   who=[("On site, long term", "They have taken AI projects from pilot to production inside companies, and know why projects move or stall."),
        ("Bringing projects they built", "They talk about work they did themselves: the business problem, the technical design, the data preparation and the rollout."),
        ("At the same table as you", "After the walkthrough they join the groups and comment on each leader's own operations.")],

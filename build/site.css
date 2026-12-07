@@ -4486,3 +4486,26 @@ a.pgk:hover span { color:var(--sky); }
 .pgw details > p { margin:2px 0 10px 58px; font-size:14.5px; line-height:1.8; color:var(--ink); animation:pgOpen .45s var(--ease); }
 @keyframes pgOpen { from { opacity:0; translate:0 -6px; } to { opacity:1; translate:0 0; } }
 .pgw summary:focus-visible { outline:2px solid var(--sky); outline-offset:2px; border-radius:8px; }
+/* 入学页隐藏页脚大字后，页脚上方不再留大段空白 */
+.adx .ft { padding-top:56px; }
+.adx .fcta + .fgrid, .adx .fgrid { margin-top:0; padding-top:0; border-top:0; }
+
+/* 关于页 · 发展历程（只讲起源，2026-12-07） */
+.a3o { padding:120px 0 130px; }
+.a3og { display:grid; grid-template-columns:1.05fr 1fr; gap:64px; align-items:center; margin-top:48px; }
+.a3og figure { margin:0; border-radius:18px; overflow:hidden; }
+.a3og figure img { display:block; width:100%; height:auto; }
+.a3ot > p { font-size:19px; line-height:1.9; color:var(--ink, #0B1F3A); margin:0 0 30px; }
+.a3ol { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+.a3ol li { display:grid; grid-template-columns:132px 1fr; gap:20px; align-items:center; padding:16px 20px; background:#fff; border:1px solid #DCEAF5; border-radius:14px; }
+.a3ol figure { margin:0; height:46px; display:flex; align-items:center; border-radius:0; overflow:visible; }
+.a3ol figure img { max-height:46px; max-width:132px; width:auto; height:auto; object-fit:contain; }
+.a3ol b { display:block; font-size:17px; color:#004687; }
+.a3ol span { display:block; font-size:14.5px; color:#0B1F3A; margin-top:3px; }
+@media (max-width:900px) {
+  .a3o { padding:80px 0 90px; }
+  .a3og { grid-template-columns:1fr; gap:30px; margin-top:30px; }
+  .a3ot > p { font-size:17px; }
+  .a3ol li { grid-template-columns:96px 1fr; gap:14px; padding:14px 16px; }
+  .a3ol figure img { max-width:96px; max-height:38px; }
+}
