@@ -822,8 +822,8 @@ def admissions():
 <section class="dark adp" id="program"><div class="wrap adpg" data-sw><div class="adph"><div class="lab rv">{t("Program · 研修体系", "Program")}</div><h2 class="rv" style="--d:100ms">{t("课程、研学与共创，<br>每一步都在练判断", "Courses, Lab visits and co-creation:<br>every step trains your judgment")}</h2></div>
 <div class="adpl rv">{pits}</div></div></section>
 
-<section class="light adm" id="mentors"><div class="wrap adwg"><div>{sh(t("Mentors · 导师与专家", "Mentors"), t("科学家、企业家与<br>战略学者同行", "Alongside scientists,<br>entrepreneurs and strategists"))}<p class="rv admp">{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk dk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div><ul class="admr">{roles}</ul></div>
-<div class="mq admq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div></section>
+<section class="light adm" id="mentors"><div class="wrap adwg"><div>{sh(t("Mentors · 导师与专家", "Mentors"), t("科学家、企业家与<br>战略学者同行", "Alongside scientists,<br>entrepreneurs and strategists"))}<p class="rv admp">{t("导师按研修主题与小组课题动态匹配。", "Mentors are matched to each module and each group&rsquo;s project.")}</p><a class="lnk dk admk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div><ul class="admr">{roles}</ul></div>
+<div class="mq admq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div><div class="wrap admm"><a class="lnk dk" href="faculty.html">{t("查看导师与专家", "Meet the mentors")}</a></div></section>
 
 {dean_block()}
 
@@ -835,8 +835,8 @@ def admissions():
 
 <section class="dark" id="apply"><div class="wrap apc"><div>{sh(t("Apply · 在线申请", "Apply"), t("提交申请，<br>2027 年入学", "Apply now<br>for 2027 entry"), t("在线填写申请表约需 3 分钟。提交后，项目团队将与你联系，安排入学面试。", "The online application takes about 3 minutes. After you apply, the program team will contact you to arrange an admission interview."))}
 <div class="apbt rv"><a class="btn lg" href="apply.html">{t("填写申请表", "Start your application")} {ico("arrow")}</a>{brochure("lnk")}</div></div>
-<div class="ldcard rv">{doodle("chat", "hdw ldd")}<div class="ldh"><img class="ldp" src="assets/img/brand/lead.jpg" alt="{t("杨素素", "Sophie Yang")}" loading="lazy"><div><b>{t("杨素素", "Sophie Yang")}</b><span>{t("iLEAP 第三期项目负责人", "Program Lead, iLEAP Cohort 3")}</span></div></div>
-<p class="ldq">{t("关于申请的任何问题，都可以直接找我。", "Any question about applying, just ask me directly.")}</p>
+<div class="ldcard rv">{doodle("chat", "hdw ldd")}<div class="ldh"><span class="ldav"><i></i><img class="ldp" src="assets/img/brand/lead.jpg" alt="{t("杨素素", "Sophie Yang")}" loading="lazy"></span><div><b>{t("杨素素", "Sophie Yang")}</b><span>{t("iLEAP 第三期项目负责人", "Program Lead, iLEAP Cohort 3")}</span></div></div>
+<p class="ldq">{t("关于申请的任何问题，<span class=\"qk\">都可以<u>直接找我</u>。</span>", "Any question about applying, just <u>ask me directly</u>.")}</p>
 <div class="ldc"><figure><img src="assets/img/brand/qr_consult.png" alt="{t("杨素素的微信二维码", "Sophie Yang&rsquo;s WeChat QR code")}" loading="lazy"><figcaption>{t("加我微信", "WeChat")}</figcaption></figure><div class="qrc"><p>{t("个人邮箱", "My email")}<br><a href="mailto:sophieyangsx@gmail.com">sophieyangsx@gmail.com</a></p><p>{t("项目邮箱", "Program email")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></div></div></section>'''
     page("admissions.html", t("2027 年入学", "2027 Entry"), t("iLEAP 企业家培养计划 2027 年入学申请：2027 年 4 月开学，全年 12 次集中研修。在线报名与常见问题。", "iLEAP Business Leaders Program Cohort 3: starting April 2027, 12 modules across the year. Apply online and read the FAQ."), body, cls="adx")
 

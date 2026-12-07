@@ -3964,3 +3964,48 @@ svg.ldd .tdot, svg.ldd .rep, svg.ldd .spk { transform-box:fill-box; transform-or
 @keyframes ldFloat { 0%, 100% { transform:translate(0, 0) rotate(0); } 50% { transform:translate(-1px, -2.5px) rotate(-4deg); } }
 @keyframes ldTwinkle { 0%, 100% { transform:scale(1) rotate(0); opacity:1; } 50% { transform:scale(.55) rotate(45deg); opacity:.5; } }
 @media (max-width:420px) { svg.hdw.ldd { width:76px; height:76px; top:-32px; right:16px; } }
+/* 手机：导师照片在“查看导师与专家”之上 */
+.admm { display:none; }
+@media (max-width:760px) {
+  .adm .admk { display:none; } .adm .admm { display:block; margin-top:28px; }
+  .adm .adwg .sh { margin-bottom:14px; } .adm .admp { margin-bottom:0; }
+  .adm .adwg { gap:24px; }
+}
+@media (max-width:760px) { .adm .admm .lnk { margin-top:0; } .adm .admm { margin-top:26px; } }
+/* 院长寄语金句：短句不拆 */
+.qk { display:inline-block; }
+@media (max-width:760px) { #faq .ad2 { gap:18px; } #faq .sh { margin-bottom:0; } }
+
+/* 负责人名片 v2：深色页上的一张浅色手写便签，带胶带与手绘 */
+.apc .ldcard { background:#FBF7EF; border:0; border-radius:20px; padding:36px 34px 30px; max-width:430px; color:var(--ink);
+  box-shadow:0 30px 70px rgba(0,10,40,.45), 0 2px 0 rgba(255,255,255,.6) inset; rotate:-1.8deg; transition:rotate .6s var(--ease), translate .6s var(--ease); }
+.apc .ldcard:hover { rotate:0deg; translate:0 -4px; }
+.apc .ldcard::before { content:""; position:absolute; left:50%; top:-14px; width:96px; height:28px; margin-left:-48px; rotate:3deg; background:rgba(127,203,235,.55); border-radius:3px;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0); mask-image:linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0); }
+.ldav { position:relative; flex:none; width:84px; height:84px; }
+.ldav i { position:absolute; inset:0; border-radius:47% 53% 44% 56% / 55% 45% 55% 45%; background:#F7E6C8; translate:-7px 6px; scale:1.12; transition:translate .5s var(--ease), scale .5s var(--ease); }
+.ldcard:hover .ldav i { translate:-10px 8px; scale:1.2; }
+.ldav .ldp { position:relative; width:84px; height:84px; border:3px solid #fff; box-shadow:0 4px 14px rgba(0,40,90,.15); }
+.ldh b { color:var(--brand); font-size:23px; } .ldh span { color:var(--ink); }
+.ldq { color:var(--ink); border-left:0; padding-left:0; margin:24px 0 24px; font-size:19px; line-height:1.75; }
+.ldq u { text-decoration:none; color:var(--brand); font-weight:600; padding-bottom:6px; white-space:nowrap;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5c10-4 18 2.5 28-.5s18-4 28-.5 18 3.5 28 0 10-2 12-1' fill='none' stroke='%230090CC' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 9px no-repeat; }
+.ldc { border-top:1.5px dashed rgba(0,70,135,.25); }
+.ldc figure img { background:#fff; box-shadow:0 0 0 1px rgba(0,70,135,.12); }
+.ldc figcaption { color:var(--brand); }
+.ldc .qrc p { color:var(--ink); font-size:13.5px; } .ldc .qrc a { color:var(--brand); border-bottom-color:rgba(0,70,135,.35); font-size:15px; }
+svg.hdw.ldd { stroke:var(--ink); --bl:#CDEBF8; right:20px; top:-44px; }
+svg.ldd .fl { fill:var(--ink); } svg.ldd .ac { stroke:#0090CC; }
+@media (max-width:980px) { .apc .ldcard { margin:18px 0 0 4px; } }
+@media (max-width:760px) {
+  #apply .apc { gap:56px; } #apply .apc .sh { margin-bottom:26px; } .apbt { gap:20px; }
+  .apc .ldcard { padding:34px 22px 24px; rotate:-1.2deg; max-width:none; width:calc(100% - 6px); }
+  .ldav, .ldav .ldp { width:72px; height:72px; } .ldh { gap:16px; } .ldh b { font-size:21px; }
+  .ldq { font-size:17px; margin:20px 0; }
+  .ldc { flex-direction:column; align-items:flex-start; gap:18px; padding-top:20px; }
+  .ldc figure { display:flex; align-items:center; gap:14px; width:auto; } .ldc figure img { width:92px; height:92px; } .ldc figcaption { margin:0; font-size:14px; }
+  .ldc .qrc { gap:12px; } .ldc .qrc a { font-size:15px; }
+}
+@media (max-width:420px) { .ldc figure, .ldc figure img { width:auto; } .ldc figure img { width:92px; height:92px; } }
+.ldc .qrc { align-self:flex-start; }
+#apply .sh h2 + p, #apply .sh .lead { margin-top:16px; }
