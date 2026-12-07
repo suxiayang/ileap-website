@@ -865,12 +865,12 @@ def admissions():
 <div class="hcta"><a class="btn" href="apply.html">{t("填写申请表", "Fill in the application")} {ico("arrow")}</a></div></div>
 <div class="bps">{"".join(f'<div><em>{a}</em><b>{b}</b>{f"<small>{c}</small>" if c else ""}</div>' for a, b, c in stub)}<i class="bpbar" aria-hidden="true"></i></div></div></div>
 </div></section>'''
-    facts4 = [(t("开学", "Starts"), t("2027 年 4 月", "April 2027")), (t("地点", "Where"), t("南方科技大学 · 深圳", "SUSTech · Shenzhen")), (t("研修周期", "Duration"), t("1 年，每月 1 次（周六、周日）", "1 year, monthly (Sat &amp; Sun)")), (t("学费", "Tuition"), t("19.8 万元／人", "RMB 198,000"))]
+    facts4 = [(t("开学", "Starts"), t("2027 年 4 月", "April 2027")), (t("地点", "Where"), t("南方科技大学 · 深圳", "SUSTech · Shenzhen")), (t("研修周期", "Duration"), t("1 年，每月 1 次（周六、周日）", "1 year, monthly (Sat &amp; Sun)")), (t("学费", "Tuition"), t("19.8 万元", "RMB 198,000"))]
     # 顶部（12-07 用户要求权威风格，选“左文右图”）；登机牌移到页底申请区之前
     body = f'''<section class="ahx"><div class="wrap ahxg"><div class="ahxt">
 <p class="ahxe rv">{t("2027 年入学", "2027 Entry")}<span>Admissions</span></p>
 <h1 class="rv" style="--d:100ms">iLEAP<br>{t("企业家培养计划", "Business Leaders Program")}</h1>
-<p class="ahxm rv" style="--d:180ms">{t("培养企业家在科技变革时代的判断力", "Developing entrepreneurs&rsquo; judgment for an era of technological change")}</p>
+<p class="ahxl rv" style="--d:180ms"><img src="assets/img/brand/sustech_eic_trim.png" alt="{t("南方科技大学 创新创业学院", "SUSTech School of Innovation and Entrepreneurship")}"></p>
 <dl class="ahxf rv" style="--d:260ms">{"".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts4)}</dl>
 <div class="ahxc rv" style="--d:340ms">{brochure("lnk dk")}</div></div>
 <figure class="ahxp rv" style="--d:200ms"><img src="assets/img/brand/campus_wide.jpg" alt="{t("南方科技大学校园", "SUSTech campus")}"><figcaption>{t("南方科技大学", "Southern University of Science and Technology")}</figcaption></figure></div></section>''' + subnav([("about", t("关于 iLEAP", "About")), ("who", t("适合谁", "Who it&rsquo;s for")), ("program", t("研修体系", "Program")), ("lens", t("多种视角", "Perspectives")), ("gain", t("你将带走", "What you gain")), ("mentors", t("导师", "Mentors")), ("dean", t("院长寄语", "Dean&rsquo;s message")), ("facts", t("安排与费用", "Schedule & fee")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ"))]) + f'''

@@ -4724,3 +4724,6 @@ a.pgk:hover span { color:var(--sky); }
 @media (max-width:900px) { .ahxf div:nth-child(odd) { border-right:0; } .en .ahx h1 { font-size:30px; } .en .ahxf div, .en .ahxf div:nth-child(even) { grid-template-columns:90px 1fr; } }
 .ahx { background:#EEF3F8; border-bottom:0; }
 .ahxf, .ahxf div { border-color:#C6D4E2 !important; }
+.ahxl { margin:26px 0 0; } .ahxl img { display:block; width:min(400px, 100%); height:auto; }
+@media (max-width:900px) { .ahxl { margin-top:16px; } .ahxl img { width:min(300px, 88%); } }
+.ahxl img { mix-blend-mode:multiply; }
