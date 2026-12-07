@@ -484,13 +484,12 @@ WORKSHOP_DETAIL["transfer"]["story"].update(p1='Case walkthrough outline', p2='P
 WORKSHOP_DETAIL["global"]["story"].update(p1='Case walkthrough outline', p2='Market-selection sheet', p3='Group discussion notes', case=['Why this market?', 'What was the entry mode?', 'How long did compliance and certification take?', 'How was the local team built?'], sheet_note='Sample materials for illustration; not a real company.')
 
 # Dean's message: translated from the Chinese original (04_招生宣传/参考资料/01_刘科院士寄语（招生材料用）.docx)
-DEAN = {"name": "Liu Ke", "title": "Foreign Fellow, Australian Academy of Technology and Engineering<br>Dean, School of Innovation and Entrepreneurship, SUSTech", "photo": "people_cut/dean.jpg",
-        "quote": "For entrepreneurs, AI brings a restructuring of industry.",
-        "body": ["AI runs on computing power, and computing power runs on energy.",
-                 "Energy, computing power and data constrain one another, and they also make one another possible. AI is helping energy systems become more efficient, while clean energy gives the AI industry a sustainable source of power.",
-                 "AI&rsquo;s first large market may well be drug discovery, and people expect it to shine in the life sciences and far beyond.",
-                 "For entrepreneurs, AI brings a restructuring of industry. In our third cohort, we have restructured the way we learn as well: in class, you build a framework for judgment of your own in an era of technological change, with scholars and entrepreneurs; in the Lab, you go deep into frontier fields with scientists and industry experts; and with your company&rsquo;s real questions, you work alongside entrepreneurs from other industries to take them apart, weigh the paths and make the call.",
-                 "The iLEAP Business Leaders Program is hosted by the SUSTech School of Innovation and Entrepreneurship and brings together scientists, business leaders and industry experts, with real company projects and hands-on practice running through the year. We look forward to walking alongside you."]}
+DEAN = {"name": "Liu Ke", "title": "Dean, School of Innovation and Entrepreneurship, SUSTech<br>Dean, Clean Energy Institute, SUSTech<br>Foreign Fellow, Australian Academy of Technology and Engineering", "photo": "people_cut/dean.jpg",
+        "quote": "For entrepreneurs, AI brings <em class=\"adnh\">a restructuring of industry</em>.",
+        "body": ["Every technological revolution reshapes the landscape of industry.",
+                 "AI runs on computing power, and computing power runs on energy. As energy, computing power and data become deeply intertwined, entirely new technical paths and divisions of labour are emerging in core fields such as drug discovery, advanced manufacturing and energy systems, and they are evolving far faster than before.",
+                 "For entrepreneurs, this means a deep restructuring. Faced with many new questions that past experience cannot answer, we need to go back to the source of the technology to understand its principles, and back to the industry floor to grasp the real problems.",
+                 "That is why we launched iLEAP: to bring entrepreneurs together with scientists, industry experts and peers from other industries, around the real questions their companies face, to think the underlying logic through and, by working through scenarios in depth, to build the judgment to meet technological change. We look forward to having you with us."]}
 
 TOPICS_MORE = [("AI in practice", "Bringing AI into the workflow where it truly pays off", "core"),
                ("Going global", "Taking products, capacity and brand to overseas markets", "grow"),

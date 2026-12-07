@@ -11,6 +11,8 @@ for f in ["admissions.html", "en/admissions.html"]:
     s = (B.parent / "site" / f).read_text(encoding="utf-8")
     for li in re.findall(r'<li class="pvsn[^"]*">(.*?)</li>', s, re.S):
         chars |= set(html.unescape(re.sub(r"<em>.*?</em>|<[^>]+>", "", li)))
+    for sg in re.findall(r'<p class="adnsig"><span>(.*?)</span>', s):  # 院长寄语落款
+        chars |= set(html.unescape(sg))
 opt = subset.Options(); opt.flavor = "woff2"; opt.layout_features = ["*"]; opt.name_IDs = ["*"]
 f = subset.load_font(str(SRC), opt); sb = subset.Subsetter(opt); sb.populate(text="".join(chars)); sb.subset(f)
 subset.save_font(f, str(OUT), opt)

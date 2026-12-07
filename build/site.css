@@ -5375,3 +5375,25 @@ a.pgk:hover span { color:var(--sky); }
 .adwr li::before { width:7px !important; height:7px !important; border-radius:50% !important; background:#00A0D7 !important; box-shadow:0 0 0 4px rgba(0,160,215,.15); }
 @media (max-width:760px) { .admr2 { grid-template-columns:1fr 1fr; column-gap:16px; margin-top:26px; } .admr2 li, .admr2 li + li { padding:12px 0; border-left:0 !important; border-bottom:1px solid rgba(127,203,235,.14); } .admr2 span { display:none; } .admr2 b { font-size:14.5px; } }
 .admn { margin:34px 0 0; font-size:14px; line-height:1.8; color:#fff; } .admn::before { content:"*"; margin-right:6px; color:var(--lt); }
+/* 院长寄语 v2（12-07）：保留排版，视觉优化 */
+.adn { position:relative; overflow:hidden; }
+.adn::after { content:""; position:absolute; right:-10%; top:-30%; width:55%; height:85%; background:radial-gradient(closest-side, rgba(0,160,215,.13), transparent); pointer-events:none; }
+.adn .wrap { position:relative; z-index:1; }
+.adng { position:relative; }
+.adng::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(180deg, transparent, rgba(0,114,177,.28) 18%, rgba(0,114,177,.28) 70%, transparent); }
+.adnq { font-size:3.2em; opacity:.28; color:#00A0D7; }
+.adn blockquote em.adnh { font-style:normal; background:linear-gradient(90deg, #004687 0%, #0072B1 45%, #00A0D7 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.adns { gap:22px; margin-top:44px; padding-top:30px; }
+.adns img { width:132px; height:132px; box-shadow:0 0 0 4px #fff, 0 0 0 5px rgba(0,160,215,.25), 0 22px 50px -18px rgba(0,114,177,.55); }
+.adns b { font-size:22px; } .adns span { margin-top:8px; font-size:14.5px; line-height:1.7; opacity:1; }
+.adnb p:first-child { font-size:clamp(24px, 2vw, 30px); line-height:1.5; font-weight:700; margin-bottom:1.3em; text-wrap:balance; }
+.adnb p.adnsig { margin-top:1.6em; text-align:right; }
+.adnsig span { font-family:"iLEAP Notes", "Kaiti SC", "STKaiti", serif; font-size:34px; color:var(--brand); letter-spacing:.08em; }
+.adnsig span::before { content:"—— "; font-family:var(--sans, inherit); font-size:18px; letter-spacing:0; vertical-align:middle; color:var(--brand); }
+@media (max-width:900px) {
+  .adng::before { display:none; }
+  .adns img { width:96px; height:96px; }
+  .adnb p:first-child { font-size:22px; }
+  .adnsig span { font-size:28px; }
+}
+.adnb .nw { display:inline-block; } .adnb p:first-child { text-wrap:wrap; } .adn blockquote em.adnh { background:linear-gradient(90deg, #0072B1, #00A0D7); -webkit-background-clip:text; background-clip:text; }

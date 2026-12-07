@@ -372,7 +372,7 @@ def dean_block():
     # 院长寄语：一封信。内容讲的是第三期，所以放在 2027 年入学页
     return f'''<section class="paper adn" id="dean"><div class="wrap adng"><div class="adnl"><div class="lab rv">{t("Dean&rsquo;s Message · 院长寄语", "Dean&rsquo;s Message")}</div><blockquote class="rv" style="--d:100ms"><span class="adnq" aria-hidden="true">“</span>{C.DEAN["quote"]}</blockquote>
 <div class="adns rv" style="--d:200ms"><img src="assets/img/{C.DEAN["photo"]}" alt="{C.DEAN["name"]}" loading="lazy"><div><b>{C.DEAN["name"]}</b><span>{C.DEAN["title"]}</span></div></div></div>
-<div class="adnb rv" style="--d:160ms">{"".join(f"<p>{x}</p>" for x in C.DEAN["body"])}</div></div></section>'''
+<div class="adnb rv" style="--d:160ms">{"".join(f"<p>{x}</p>" for x in C.DEAN["body"])}<p class="adnsig"><span>{C.DEAN["name"]}</span></p></div></div></section>'''
 
 def about():
     # 顶部：左下是一圈圈“旧地图”的等高线，一道弧线从中跃出，伸向右上的“新大陆”
