@@ -890,11 +890,11 @@ def admissions():
     apx_en = sh("Apply", "2027: set out with a <span class=gr>real question</span>", "The online application takes about 3 minutes. After you apply, the program team will contact you to arrange an admission interview.") + '\n<div class="apxg">' + bpass
     body = f'''<section class="ahx"><div class="wrap ahxg"><div class="ahxt">
 <p class="ahxe rv">{t("2027 年入学", "2027 Entry")}<span>Admissions</span></p>
-<h1 class="rv" style="--d:100ms">iLEAP<br>{t("企业家培养计划", "Business Leaders Program")}</h1>
-<p class="ahxl rv" style="--d:180ms"><img src="assets/img/brand/sustech_eic_clear.png" alt="{t("南方科技大学 创新创业学院", "SUSTech School of Innovation and Entrepreneurship")}"></p>
-<dl class="ahxf rv" style="--d:260ms">{"".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts4)}</dl>
-<div class="ahxc rv" style="--d:340ms">{brochure("lnk dk")}</div></div>
-<figure class="ahxp rv" style="--d:200ms"><img src="assets/img/brand/sustech_gate.jpg" alt="{t("南方科技大学校门", "SUSTech main gate")}"></figure></div></section>''' + subnav([("dean", t("院长寄语", "Dean&rsquo;s message")), ("about", t("关于 iLEAP", "About")), ("who", t("适合谁", "Who it&rsquo;s for")), ("program", t("研修体系", "Program")), ("lens", t("多种视角", "Perspectives")), ("mentors", t("导师", "Mentors")), ("gain", t("你将带走", "What you gain")), ("facts", t("学费与证书", "Fee &amp; certificate")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ")), ("apply", t("申请", "Apply"))]) + f'''
+<h1 class="rv" style="--d:100ms">iLEAP<br><span class="gr">{t("企业家培养计划", "Business Leaders Program")}</span></h1>
+<p class="ahxl rv" style="--d:180ms"><img src="assets/img/brand/sustech_eic_white_trim.png" alt="{t("南方科技大学 创新创业学院", "SUSTech School of Innovation and Entrepreneurship")}"></p>
+<div class="ahxc rv" style="--d:260ms">{brochure("lnk")}</div></div>
+<figure class="ahxp rv" style="--d:200ms"><img src="assets/img/brand/campus_wide.jpg" alt="{t("南方科技大学校园建筑", "SUSTech campus architecture")}"></figure></div>
+<div class="wrap"><dl class="ahxf rv" style="--d:340ms">{"".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts4)}</dl></div></section>''' + subnav([("dean", t("院长寄语", "Dean&rsquo;s message")), ("about", t("关于 iLEAP", "About")), ("who", t("适合谁", "Who it&rsquo;s for")), ("program", t("研修体系", "Program")), ("lens", t("多种视角", "Perspectives")), ("mentors", t("导师", "Mentors")), ("gain", t("你将带走", "What you gain")), ("facts", t("学费与证书", "Fee &amp; certificate")), ("process", t("申请流程", "Process")), ("faq", t("常见问题", "FAQ")), ("apply", t("申请", "Apply"))]) + f'''
 {dean_block()}
 
 
@@ -945,7 +945,7 @@ def admissions():
 <div class="ldcard rv" id="lead">{doodle("chat", "hdw ldd")}<div class="ldh"><span class="ldav"><i></i><img class="ldp" src="assets/img/brand/lead.jpg" alt="{t("杨素素", "Sophie Yang")}" loading="lazy"></span><div><b>{t("杨素素", "Sophie Yang")}</b><span>{t("iLEAP 第三期项目负责人", "Program Lead, iLEAP Cohort 3")}</span></div></div>
 <p class="ldq">{t("关于申请的任何问题，<span class=\"qk\">都可以<u>直接找我</u>。</span>", "If you have any questions about applying, please do not hesitate to <u>contact me</u>.")}</p>
 <div class="ldc"><figure><img src="assets/img/brand/qr_consult.png" alt="{t("杨素素的微信二维码", "Sophie Yang&rsquo;s WeChat QR code")}" loading="lazy"><figcaption>{t("加我微信", "WeChat")}</figcaption></figure><div class="qrc"><p>{t("个人邮箱", "My email")}<br><a href="mailto:sophieyangsx@gmail.com">sophieyangsx@gmail.com</a></p><p>{t("项目邮箱", "Program email")}<br><a href="mailto:{S["email"]}">{S["email"]}</a></p></div></div></div></div></section>{t('<section class="disc"><div class="wrap"><h3>免责声明</h3><p>为更好地契合学员的学习需求，南方科技大学创新创业学院可能在不经事先通知的情况下，调整本页所介绍的项目概况、导师阵容、课程体系、前沿 Lab 研学方向、实战工作坊、时间与地点等信息，包括（但不限于）课程与活动的取消、调整或重新安排，具体以教学实际安排为准。项目最新动态，请联系项目办公室或招生负责人查询。</p></div></section>', '<section class="disc"><div class="wrap"><h3>Disclaimer</h3><p>To better meet participants&rsquo; learning needs, the SUSTech School of Innovation and Entrepreneurship may, without prior notice, change the information on this page about the program, faculty and mentors, curriculum, Frontier Lab directions, hands-on workshops, schedule and locations. Changes may be of any kind, including but not limited to cancelling, adjusting or rescheduling sessions and activities; the actual teaching arrangements prevail. For the latest information, please contact the program office or the program lead.</p></div></section>')}'''
-    page("admissions.html", t("2027 年入学", "2027 Entry"), t("iLEAP 企业家培养计划 2027 年入学申请：2027 年 4 月开学，全年 12 次集中研修。在线报名与常见问题。", "iLEAP Business Leaders Program, 2027 entry: starting April 2027, 12 modules across the year. Apply online and read the FAQ."), body, dark=False, cls="adx")
+    page("admissions.html", t("2027 年入学", "2027 Entry"), t("iLEAP 企业家培养计划 2027 年入学申请：2027 年 4 月开学，全年 12 次集中研修。在线报名与常见问题。", "iLEAP Business Leaders Program, 2027 entry: starting April 2027, 12 modules across the year. Apply online and read the FAQ."), body, dark=True, cls="adx")
 
 # ════════════════ 在线申请表（独立的白底页面，只做填表一件事） ════════════════
 def apply_page():
