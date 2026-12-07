@@ -4430,3 +4430,59 @@ a.pgk:hover span { color:var(--sky); }
 .pgk4 .pgk:nth-child(5n+1) svg.hdw { --bl:#CDEBF8; } .pgk4 .pgk:nth-child(5n+2) svg.hdw { --bl:#CFEBDD; } .pgk4 .pgk:nth-child(5n+3) svg.hdw { --bl:#F7E6C8; } .pgk4 .pgk:nth-child(5n+4) svg.hdw { --bl:#F8D9D3; } .pgk4 .pgk:nth-child(5n+5) svg.hdw { --bl:#DDD8F4; }
 .pgrx.rv:hover .pgk svg.hdw { transform:none; } .pgk:hover svg.hdw { transform:rotate(-6deg) scale(1.08) !important; }
 @media (max-width:600px) { .pgvi span { font-size:12.5px; } .pgvi figure svg.hdw { width:calc(50px - var(--k) * 5px); } }
+/* 精简：Lab 与工作坊去掉编号，工作坊符号去掉色块与底框，整体更素 */
+.pgk3 .pgk b, .pgk4 .pgk b { display:none; }
+.pgk3 .pgk, .pgk4 .pgk { grid-template-columns:40px 1fr; column-gap:12px; }
+.pgk3 .pgk figure, .pgk4 .pgk figure { width:40px; grid-row:auto; }
+.pgk3 .pgk span, .pgk4 .pgk span { align-self:center; margin:0; font-size:15.5px; }
+.pgk3, .pgk4 { gap:10px 20px; }
+.pgk4 .pgk figure { background:none; box-shadow:none; }
+.pgk4 .pgk svg.hdw { --bl:transparent !important; width:100%; stroke:var(--brand); }
+.pgk4 .pgk svg.hdw .ac { stroke:var(--sky); }
+.pgk4 .pgk svg.hdw .fl { fill:var(--sky); }
+/* 系统课程五站：去掉色块与编号，只留线条符号＋名称 */
+.pgv .pgvi svg.hdw { --bl:transparent !important; stroke:var(--brand); }
+.pgv .pgvi svg.hdw .ac { stroke:var(--sky); } .pgv .pgvi svg.hdw .fl { fill:var(--sky); }
+.pgvi b { display:none; }
+.pgvi span { margin-top:8px; }
+/* 系统课程五站：符号缩小 */
+.pgvi figure svg.hdw { width:calc(48px - var(--k) * 4px); }
+@media (max-width:600px) { .pgvi figure svg.hdw { width:calc(40px - var(--k) * 3px); } }
+/* 系统课程五个模块：从上往下，小路竖向串起，保留 M1–M5 */
+.pgw { position:relative; list-style:none; margin:8px 0 18px; padding:0; }
+.pgw::before { content:""; position:absolute; left:21px; top:22px; bottom:22px; border-left:2px dotted var(--sky); opacity:.7; }
+.js .pgrx.rv .pgw::before { clip-path:inset(0 0 100% 0); transition:clip-path 1.4s cubic-bezier(.6,.05,.3,1) .3s; } .js .pgrx.rv.in .pgw::before { clip-path:inset(0); }
+.pgw li { position:relative; display:grid; grid-template-columns:44px auto 1fr; align-items:center; column-gap:14px; padding:6px 0; }
+.pgw i { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#fff; }
+.pgw i svg.hdw { width:calc(38px - var(--k) * 3px); height:auto; aspect-ratio:1; stroke:var(--brand); stroke-width:1.7; --bl:transparent !important; transition:rotate .4s var(--ease), scale .4s var(--ease); }
+.pgw i svg.hdw .ac { stroke:var(--sky); } .pgw i svg.hdw .fl { fill:var(--sky); }
+.pgrx.rv:hover .pgw svg.hdw { transform:none; } .pgw li:hover svg.hdw { rotate:-8deg; scale:1.12; }
+.pgw b { font-family:var(--en); font-size:13px; font-weight:700; letter-spacing:.06em; color:#fff; background:var(--sky); border-radius:6px; padding:2px 7px; line-height:1.4; }
+.pgw span { font-size:17px; font-weight:600; color:var(--brand); }
+.pgw li:hover span { color:var(--sky); }
+.js .pgrx.rv:not(.in) .pgw li { opacity:0; translate:0 8px; } .pgw li { transition:opacity .6s ease, translate .6s var(--ease); transition-delay:calc(var(--k) * 110ms + 300ms); }
+@media (max-width:600px) { .pgw span { font-size:16px; } }
+/* 系统课程模块：加入每个模块的介绍 */
+.pgw li { grid-template-columns:44px auto 1fr; grid-template-rows:auto auto; align-items:center; row-gap:4px; padding:8px 0 12px; }
+.pgw li > i { grid-row:1 / span 2; align-self:start; }
+.pgw li > p { grid-column:2 / 4; grid-row:2; margin:0; font-size:14.5px; line-height:1.75; color:var(--ink); }
+.pgw::before { top:24px; bottom:40px; }
+/* 系统课程模块：只留名称，可点进研修体系页 */
+.pgw li { display:block; padding:0; }
+.pgw li > a { display:grid; grid-template-columns:44px auto auto 1fr; align-items:center; column-gap:14px; padding:6px 0; color:inherit; }
+.pgw li > a > em { opacity:0; translate:-6px 0; transition:opacity .3s, translate .3s var(--ease); color:var(--sky); display:inline-flex; } .pgw li > a > em .i { width:16px; height:16px; }
+.pgw li > a:hover > em { opacity:1; translate:0 0; }
+.pgw li > a:hover span { color:var(--sky); }
+.pgw li:hover svg.hdw { rotate:0deg; scale:1; } .pgw li > a:hover svg.hdw { rotate:-8deg; scale:1.12; }
+.pgw::before { top:22px; bottom:22px; }
+@media (hover:none) { .pgw li > a > em { opacity:.8; translate:0 0; } }
+/* 系统课程模块：点一下就地展开介绍 */
+.pgw summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:44px auto auto 1fr; align-items:center; column-gap:14px; padding:6px 0; }
+.pgw summary::-webkit-details-marker { display:none; }
+.pgw summary > em { display:inline-flex; color:var(--sky); transition:rotate .35s var(--ease); } .pgw summary > em .i { width:16px; height:16px; }
+.pgw details[open] summary > em { rotate:180deg; }
+.pgw summary:hover span { color:var(--sky); }
+.pgw li:hover svg.hdw { rotate:0deg; scale:1; } .pgw summary:hover svg.hdw { rotate:-8deg; scale:1.12; }
+.pgw details > p { margin:2px 0 10px 58px; font-size:14.5px; line-height:1.8; color:var(--ink); animation:pgOpen .45s var(--ease); }
+@keyframes pgOpen { from { opacity:0; translate:0 -6px; } to { opacity:1; translate:0 0; } }
+.pgw summary:focus-visible { outline:2px solid var(--sky); outline-offset:2px; border-radius:8px; }

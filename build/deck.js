@@ -142,6 +142,9 @@ window.ileapAcc = function (btns, pans, key, hover) {
   [].slice.call(deck.querySelectorAll('.mrow .mk')).forEach(function (b) {
     b.addEventListener('click', function () { var r = b.parentNode, o = !r.classList.contains('open'); r.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
   });
+  /* 从别的页面点某个模块进来（#m1–#m5）：展开那一个 */
+  var hm = location.hash.match(/^#m([1-5])$/);
+  if (hm) { var tr = document.getElementById('m' + hm[1]); if (tr) { tr.classList.add('open'); var tb = tr.querySelector('.mk'); if (tb) tb.setAttribute('aria-expanded', 'true'); } }
 })();
 
 /* ── 研修体系 · 实战工作坊：悬停哪一行，右边换成哪一场的大图和说明 ── */

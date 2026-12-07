@@ -5,7 +5,7 @@ SITE = {
     "name": "iLEAP Business Leaders Program",
     "org": "School of Innovation and Entrepreneurship, SUSTech",
     "theme": "Innovation leadership for entrepreneurs in an era of technological change",
-    "goal": "To build entrepreneurs' ability to spot innovation opportunities, make strategic judgments and drive innovation in their companies amid technological and market change.",
+    "goal": "To build entrepreneurs' ability to see shifts ahead, reframe the question and move first to drive innovation in their companies amid technological and market change.",
     "mission": "Developing entrepreneurs’ innovation leadership for an era of technological change",
     "era": "AI makes answers cheap. Asking good questions and making your own judgment become scarce.",
     "idea": "Bring a question. Keep re-asking it all year.",
@@ -31,15 +31,15 @@ VALUES = [
     ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
 ]
 
-III = [("Insight", "洞察", "Seeing", "Spot opportunities", "Understand shifts in technology, markets and industries, and identify innovation opportunities worth exploring for your company."),
-       ("Innovation", "创新", "Creating", "Choose the path", "Weigh technology, markets, business value and resources; compare innovation paths and judge risk and timing on solid ground."),
-       ("Implementation", "行动", "Acting", "Drive the action", "Turn innovation ideas into a roadmap, a resource plan and concrete next steps, and lead the organization to carry them through.")]
+III = [("Insight", "洞察", "Seeing", "See the shifts others have yet to see", "Understand the deeper shifts in technology, markets and industries, and see ahead to the directions that matter for your company's future."),
+       ("Inquiry", "追问", "Questioning", "Reframe the question", "Question your problem again and again through the eyes of scientists, industry experts, investors and peers from other industries; see the question behind the question and form your own judgment."),
+       ("Initiative", "行动", "Acting", "Move first amid uncertainty", "Make trade-offs and commit early when information is incomplete, and bring your organization along to carry innovation forward.")]
 
 CROSS = [("Science", "Frontier research", "Labs and scientists", "Meet front-line scientists in their labs and see how technologies evolve and where they reach commercial tipping points."),
          ("Industry", "Industry ecosystem", "Guangdong–Hong Kong–Macao Greater Bay Area", "Rooted in one of the world's leading advanced-manufacturing and supply-chain hubs, close to real applications and partners."),
          ("Education", "Innovation education", "Cross-disciplinary courses and mentors", "Breaking down barriers between science and business, turning technology insight into corporate strategy.")]
 
-POSITION = [("Aim", "Innovation decision-making", "For experienced entrepreneurs: spotting opportunities, making strategic judgments and driving innovation."),
+POSITION = [("Aim", "Innovation decision-making", "For experienced entrepreneurs: seeing shifts ahead, reframing the question and moving first on innovation."),
             ("Knowledge source", "From labs and industry", "Scientists and industry experts lead together, taking discussions from the classroom into industry chains and company sites."),
             ("Way of learning", "A real project all year", "The curriculum is organized around key innovation decisions; cross-industry groups work on real company problems all year.")]
 
