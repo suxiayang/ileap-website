@@ -360,7 +360,7 @@ def home():
 # ════════════════ 关于 ════════════════
 def brochure(cls):
     """招生简章 PDF 下载链接（英文页注明中文版）"""
-    return f'<a class="{cls} dlb" href="assets/docs/ileap-prospectus.pdf" download="iLEAP招生简章.pdf">{ico("dl")}{t("下载招生简章（PDF）", "Download the prospectus (PDF, Chinese)")}</a>'
+    return f'<a class="{cls} dlb" href="assets/docs/ileap-prospectus.pdf" download="iLEAP第三期招生简章.pdf">{ico("dl")}{t("下载 iLEAP 第三期招生简章", "Download the iLEAP Cohort 3 prospectus (Chinese)")}</a>'
 
 
 def dean_block():
@@ -826,7 +826,15 @@ def admissions():
            (t("前沿 Lab 研学", "Frontier Lab"), "Frontier Lab", L[1][1], "gallery/实验室_走进实验室.jpg", t("研学方向", "Directions"), [x[1] for x in C.LABS], "lab.html"),
            (t("实战共创", "Hands-on co-creation"), "Co-creation", t("带着企业真问题来，跨行业小组全年共创，在企业创新成果路演会上发布；实战工作坊由一线团队带着真实案例展开。", "Bring a real business question; a cross-industry group works on it all year and presents at the iLEAP Innovation Showcase. Workshops bring practitioners and real cases."), "gallery/课堂_小组讨论.jpg", t("工作坊主题库 · 每期以实际安排为准", "Workshop topics · subject to each cohort"), [x[1].removesuffix("工作坊").removesuffix(" Workshop").removesuffix(" workshop").strip() for x in C.WORKSHOPS], "program.html#project")]
     pdd = ["p1", "p2", "p3"]
-    pstops = "".join(f'''<article class="pgrt{" flip" if i % 2 else ""}" data-i="{i}"><i class="pgrd"></i><figure class="pgrp rv" style="--d:120ms"><img src="assets/img/{img}" alt="{n}" loading="lazy"></figure><div class="pgrx rv"><div class="pgrh">{doodle(pdd[i], "hdw")}<span><b>0{i+1}</b>{en}</span></div><h3>{n}</h3><p>{d}</p><small>{cl}</small>{chips(cs)}<a class="lnk" href="{h}">{t("了解详情", "Learn more")} {ico("arrow")}</a></div></article>''' for i, (n, en, d, img, cl, cs, h) in enumerate(pst))
+    def ptile(code, name, vis, href=""):
+        tag = "a" if href else "div"; hr = f' href="{href}"' if href else ""
+        return f'<{tag} class="pgk"{hr}><figure>{vis}</figure><b>{code}</b><span>{name}</span></{tag}>'
+    wkn = lambda x: x.removesuffix("工作坊").removesuffix(" Workshop").strip()
+    ptiles = [
+        '<div class="pgkg pgk5">' + "".join(ptile(f"M{k+1}", m[0], doodle(f"m{k+1}", "hdw")) for k, m in enumerate(C.MODULES)) + f'</div><div class="pgka"><span>{t("宏观", "Big picture")}</span><i></i><span>{t("微观", "Your company")}</span></div>',
+        '<div class="pgkg pgk3">' + "".join(ptile(f"Lab{k+1}", x[1], f'<img src="assets/img/thumb/lab-{x[0]}.jpg" alt="" loading="lazy">', f"lab-{x[0]}.html") for k, x in enumerate(C.LABS)) + '</div>',
+        '<div class="pgkg pgk4">' + "".join(ptile(f"W{k+1:02d}", wkn(x[1]), f'<img src="assets/img/thumb/wk-{x[0].split("/")[1].split(".")[0]}.png" alt="" loading="lazy">') for k, x in enumerate(C.WORKSHOPS)) + '</div>']
+    pstops = "".join(f'''<article class="pgrt{" flip" if i % 2 else ""}" data-i="{i}"><i class="pgrd"></i><figure class="pgrp rv" style="--d:120ms"><img src="assets/img/{img}" alt="{n}" loading="lazy"></figure><div class="pgrx rv"><div class="pgrh">{doodle(pdd[i], "hdw")}<span><b>0{i+1}</b>{en}</span></div><h3>{n}</h3><p>{d}</p><small>{cl}</small>{ptiles[i]}<a class="lnk" href="{h}">{t("了解详情", "Learn more")} {ico("arrow")}</a></div></article>''' for i, (n, en, d, img, cl, cs, h) in enumerate(pst))
     body = f'''<section class="adh adhc"><div class="wrap adhw"><div><div class="lab rv">Admissions · 2027</div><h1 class="rv" style="--d:120ms">{t("2027 年入学，<br><span class=gr>申请开启</span>", "2027 entry.<br><span class=gr>Applications open</span>")}</h1>
 <p class="adgl rv" style="--d:240ms">{t("<span>南方科技大学创新创业学院主办，</span><span>扎根粤港澳大湾区产业腹地，</span><span>连接科研、产业与实战。</span>", "Hosted by the SUSTech School of Innovation and Entrepreneurship, rooted in the industrial heartland of the Greater Bay Area, connecting research, industry and practice.")}</p>
 <div class="hcta rv" style="--d:380ms"><a class="btn lg" href="apply.html">{t("立即申请", "Apply now")} {ico("arrow")}</a><a class="lnk" href="#who">{t("看看是否适合你", "See if it fits you")}</a></div>
