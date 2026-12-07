@@ -33,7 +33,7 @@ VALUES = [
     ("01", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
     ("02", "Critical Thinking", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
     ("03", "Openness", "开放跨界", "net", "Stepping beyond the limits of one industry's experience: scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
-    ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' innovation decisions, organization and new businesses."),
+    ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' key decisions, organization and new businesses."),
 ]
 
 III = [("Insight", "洞察", "Seeing", "See the shifts others have yet to see", "Understand the deeper shifts in technology, markets and industries, and see ahead to the directions that matter for your company's future."),
@@ -46,11 +46,11 @@ CROSS = [("Science", "Frontier research", "Labs and scientists", "Meet front-lin
 
 POSITION = [("Aim", "Innovation decision-making", "For experienced entrepreneurs: seeing shifts ahead, reframing the question and moving first on innovation."),
             ("Knowledge source", "From labs and industry", "Scientists and industry experts lead together, taking discussions from the classroom into industry chains and company sites."),
-            ("Way of learning", "A real project all year", "The curriculum is organized around key innovation decisions; cross-industry groups work on real company problems all year.")]
+            ("Way of learning", "A real project all year", "The curriculum is organized around key decisions; cross-industry groups work on real company problems all year.")]
 
 HISTORY = [("Cohort 1 · A global view", "Into the global innovation ecosystem", "Partnered with HEC Paris, explored Europe's innovation ecosystem, and visited leading companies with mentors such as Song Zhiping.", "gallery/hec签约.jpg"),
            ("Cohort 2 · A mentor network", "Academicians and business leaders join", "Academicians, leading entrepreneurs and economists joined, forming a mentor network spanning research, industry and policy.", "gallery/毕业_首期毕业仪式1.jpg"),
-           ("Cohort 3 · 2027 · Rooted in the Bay Area", "Into research labs and industry", "As technology rewrites industries, entrepreneurs need to be closer to where research and industry happen. Cohort 3 builds on SUSTech research and Bay Area industry, with Frontier Lab study and real-project co-creation, to build innovation decision-making in an era of change.", "gallery/实验室_走进实验室.jpg")]
+           ("Cohort 3 · 2027 · Rooted in the Bay Area", "Into research labs and industry", "As technology rewrites industries, entrepreneurs need to be closer to where research and industry happen. Cohort 3 builds on SUSTech research and Bay Area industry, with Frontier Lab study and real-project co-creation, to develop judgment in an era of change.", "gallery/实验室_走进实验室.jpg")]
 
 HIST_CHIPS = ["Global innovation ecosystem", "Academicians & business leaders", "Research labs & industry"]
 
@@ -74,7 +74,7 @@ TOPICS = [("New sectors", "Core business slowing; where to invest next", "grow")
           ("New businesses", "Taking your strengths into new fields and applications", "grow"), ("Manufacturing", "Upgrading processes and lines with new technology to stand firmer in the supply chain", "core"),
           ("Innovation capability", "A company that understands technology, connects to resources and moves fast", "core")]
 
-FORMATS = [("gallery/课堂_对话访谈.jpg", "Classroom", "Scientists and entrepreneurs together", "Scholars read technology trends and the macro landscape; entrepreneurs review real innovation decisions."),
+FORMATS = [("gallery/课堂_对话访谈.jpg", "Classroom", "Scientists and entrepreneurs together", "Scholars read technology trends and the macro landscape; entrepreneurs review real key decisions."),
            ("gallery/实验室_走进实验室.jpg", "Industry site", "Inside a tech company", "Face to face with front-line engineers — how far is a technology from industry?"),
            ("gallery/产业参访_工厂产线.jpg", "Industry site", "Production lines and factory floors", "Unpack the journey from prototype to mass production with executives, and the opportunities and constraints of the chain."),
            ("scene/AI前线案例工作坊.jpg", "Workshop", "AI Deployment Workshop", "Deployment teams take real projects apart, helping entrepreneurs judge AI priorities, organizational fit and payback."),
@@ -133,7 +133,7 @@ ADMIT = {
     "who": ["Founders, chairs, CEOs and others at the helm", "Next-generation successors who are taking over, or about to take over, the business", "Senior executives leading new-business growth or R&D and innovation",
             "Leaders steering a company through the cycle and facing pivotal choices on transformation and growth"],
     "steps": ["Apply online", "Eligibility review", "Admission interview", "Admission decision", "Enrollment"],
-    "faq": [("How is iLEAP different from an EMBA or other executive programs?", "iLEAP is built for the people at the helm of companies and focuses on innovation decisions in an era of technological change. Learning connects directly to frontier research and the front line of industry: scientists explain where technologies are heading, industry experts take you into companies and production lines, and peers from other industries challenge your plans. A real company project runs through the year, so every discussion and every Lab visit centres on the decisions your company is facing."),
+    "faq": [("How is iLEAP different from an EMBA or other executive programs?", "iLEAP is built for the people at the helm of companies and focuses on key decisions in an era of technological change. Learning connects directly to frontier research and the front line of industry: scientists explain where technologies are heading, industry experts take you into companies and production lines, and peers from other industries challenge your plans. A real company project runs through the year, so every discussion and every Lab visit centres on the decisions your company is facing."),
             ("Will iLEAP teach us how to apply a specific technology?", "iLEAP helps entrepreneurs understand technological change, judge opportunities, paths and the pace of investment, and drive innovation in their companies. How a specific technology applies to your company can be discussed in the real projects and workshops."),
             ("Who will my classmates be?", "Classmates come from many industries: founders, chairs and CEOs, next-generation successors taking over the business, and senior executives leading new business or R&amp;D and innovation. Every applicant goes through an eligibility review and an admission interview, where the program team learns about your company and the question you want to bring, so classmates can sharpen one another&rsquo;s real questions."),
             ("How is the schedule organized?", "12 modules across the year, 2 days each, Saturday and Sunday."),
@@ -250,7 +250,7 @@ LAB_DETAIL = {
 }
 
 # Program page: the three layers and hands-on workshops
-LAYERS = [("Course modules", "Five classroom modules, taught and discussed with scholars and entrepreneurs, narrowing from the big picture down to company decisions and building a systematic framework for innovation decisions.", "#core"),
+LAYERS = [("Course modules", "Five classroom modules, taught and discussed with scholars and entrepreneurs, narrowing from the big picture down to company decisions and building a framework for judgment of your own.", "#core"),
           ("Frontier Lab", "Led by scientists and industry experts, each Lab takes one frontier field from the underlying technology to tech companies, pilot plants and production lines, building understanding of the field and judgment about it.", "#lab"),
           ("Hands-on co-creation", "Each cross-industry group works all year on one member company&rsquo;s real project, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
 WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
@@ -486,7 +486,7 @@ DEAN = {"name": "Liu Ke", "title": "Foreign Fellow, Australian Academy of Techno
         "body": ["AI runs on computing power, and computing power runs on energy.",
                  "Energy, computing power and data constrain one another, and they also make one another possible. AI is helping energy systems become more efficient, while clean energy gives the AI industry a sustainable source of power.",
                  "AI&rsquo;s first large market may well be drug discovery, and people expect it to shine in the life sciences and far beyond.",
-                 "For entrepreneurs, AI brings a restructuring of industry. In our third cohort, we have restructured the way we learn as well: in class, you build a framework for innovation decisions in an era of technological change, with scholars and entrepreneurs; in the Lab, you go deep into frontier fields with scientists and industry experts; and with your company&rsquo;s real questions, you work alongside entrepreneurs from other industries to take them apart, weigh the paths and make the call.",
+                 "For entrepreneurs, AI brings a restructuring of industry. In our third cohort, we have restructured the way we learn as well: in class, you build a framework for judgment of your own in an era of technological change, with scholars and entrepreneurs; in the Lab, you go deep into frontier fields with scientists and industry experts; and with your company&rsquo;s real questions, you work alongside entrepreneurs from other industries to take them apart, weigh the paths and make the call.",
                  "The iLEAP Business Leaders Program is hosted by the SUSTech School of Innovation and Entrepreneurship and brings together scientists, business leaders and industry experts, with real company projects and hands-on practice running through the year. We look forward to walking alongside you."]}
 
 TOPICS_MORE = [("AI in practice", "Bringing AI into the workflow where it truly pays off", "core"),

@@ -299,15 +299,15 @@ def sustech_block(sid="sustech", x=False):
 <g class="gb"><path d="{gear(320, 125, 195)}" fill="url(#sxg2)" fill-opacity=".14" stroke="url(#sxg2)" stroke-width="2" stroke-linejoin="round"/><circle cx="320" cy="125" r="66" fill="#fff" stroke="#00A0D7" stroke-width="1.2" stroke-dasharray="3 7"/></g>
 <circle class="gm" cx="220" cy="125" r="5"/>
 <text x="120" y="119" text-anchor="middle">{g1[0]}</text><text x="120" y="145" text-anchor="middle">{g1[1]}</text><text x="320" y="119" text-anchor="middle">{g2[0]}</text><text x="320" y="145" text-anchor="middle">{g2[1]}</text></svg>'''
-        # 学校官方师资数据（用户 2026-12-06 提供，数字会变，更新时改这里）
-        NUM = [("1300", t("约", "~"), t("人", ""), t("签约引进教师", "Faculty members recruited")), ("52", "", t("人", ""), t("院士", "Academicians")),
-               ("90", "", "%+", t("教学科研系列教师具有海外工作经验", "Of teaching and research faculty have worked overseas")), ("60", "", "%+", t("具有世界排名前 100 名大学工作或学习经历", "Have worked or studied at a world top-100 university"))]
-        nums = "".join(f'<li class="rv" style="--d:{i*90}ms"><b><small>{pre}</small><span data-count="{n}">{n}</span><small>{suf}</small></b><p>{lab}</p></li>' for i, (n, pre, suf, lab) in enumerate(NUM))
+        # 学校官方数据（师资：用户 2026-12-06 提供；ESI 前 1% 学科 18 个（学校大事记 2026 年 3 月，神经科学与行为学入选为第 18 个）；ESI 前 1‰ 学科 4 个（2026 年 11 月）。数字会变，更新时改这里）
+        NUM = [("18", "", t("个", ""), t("ESI 全球前 1% 学科", "Disciplines in the ESI global top 1%")), ("4", "", t("个", ""), t("ESI 全球前千分之一学科", "Disciplines in the ESI global top 0.1%")),
+               ("52", "", t("人", ""), t("院士", "Academicians")), ("90", "", "%+", t("教学科研系列教师具有海外工作经验", "Of teaching and research faculty have worked overseas"))]
+        nums = "".join(f'<li class="rv" style="--d:{i*90}ms"><b><small>{pre}</small><span data-count="{n}">{n}</span><small>{suf}</small></b><p>{lab}<sup>*</sup></p></li>' for i, (n, pre, suf, lab) in enumerate(NUM))
         steps3 = "".join(f'<li class="rv" style="--d:{i*120}ms"><em>{a}</em><b>{b}</b><p>{c}</p></li>' for i, (a, b, c) in enumerate(chain))
         cols3 = "".join(f'<a class="sn3 rv" style="--d:{i*120}ms" href="{h}"><i>0{i+1}</i><em>{g}</em><b>{a}</b><p>{b}</p><span>{l} {ico("arrow")}</span></a>' for i, (g, a, b, h, l) in enumerate(brings))
         return f"""<section class="sus snx" id="{sid}"><div class="wrap">{sh(t("iLEAP × SUSTech · 南方科技大学", "iLEAP × SUSTech"), t("立足南科大，<br>扎根湾区产业", "Rooted at SUSTech,<br>grounded in Bay Area industry"), lead, True)}
 <div class="snph"><figure class="rv"><img src="assets/img/brand/campus_wide.jpg" alt="{t("南方科技大学校园", "SUSTech campus")}" loading="lazy" width="1500" height="844"></figure><figure class="rv" style="--d:120ms"><img src="assets/img/brand/sustech_gate.jpg" alt="{t("南方科技大学", "SUSTech")}" loading="lazy" width="1200" height="800"></figure></div>
-<ul class="snnum">{nums}</ul></div></section>
+<ul class="snnum">{nums}</ul><p class="snnote">{t("* 数据截至 2026 年 11 月，来源：南方科技大学", "* Figures as of November 2026. Source: SUSTech")}</p></div></section>
 <section class="sus snb"><div class="wrap"><div class="snbh"><div><h3 class="rv">{t("从建校之初，<br><u>科研源头创新</u>就与<br><u>产业真实需求</u>紧密咬合", "From day one, <u>research at the source</u> has been geared to <u>the real needs of industry</u>")}</h3><p class="rv" style="--d:120ms">{t("让实验室里的前沿科学，真正成为企业穿越周期的底层支撑。iLEAP 的学习，来自科研、产业与实战三个方向。", "So that frontier science from the lab becomes the foundation that carries companies through every cycle. Learning at iLEAP draws on three sources: research, industry and practice.")}</p></div><div class="sxgw rv" style="--d:160ms">{gears}</div></div>
 <div class="sn3g">{cols3}</div></div></section>"""
     return f"""<section class="sus" id="{sid}"><div class="wrap">{sh(t("iLEAP × SUSTech · 南方科技大学", "iLEAP × SUSTech"), t("立足南科大，<br>扎根湾区产业", "Rooted at SUSTech,<br>grounded in Bay Area industry"), lead, True)}
@@ -484,9 +484,9 @@ def program():
 <div class="mrq"><h4>{t("关键问题", "Key questions")}</h4><ol>{"".join(f"<li>{x}</li>" for x in C.MODULE_DETAIL[i][1])}</ol></div>
 <div class="mrp"><h4>{t("课程主题", "Topics")}</h4><ul>{"".join(f"<li>{tp}</li>" for tp in th)}</ul></div></li>''' for i, (n, q, th) in enumerate(C.MODULES))
     rows = "".join(f'''<button class="arow rv" data-go="{k+1}" style="--d:{k*120}ms;--k:{k}"><div class="aI"><span>{LAYER_EN[k]}</span><small>{t("第" + "一二三"[k] + "层", f"Layer {k+1}")}</small></div>
-<div class="anm"><b>{C.LAYERS[k][0]}</b><p>{C.LAYER_SHORT[k]}</p></div><div class="apw"><b>{pw}</b><small>{sub}</small>{ico("arrow")}</div></button>''' for k, (pw, sub) in enumerate(t([("构建框架", "创新决策框架"), ("深入前沿", "理解力与判断力"), ("共创破题", "真实课题与工作坊")], [("Framework", "decision-making"), ("Frontier", "insight, judgment"), ("Practice", "projects, workshops")])))
+<div class="anm"><b>{C.LAYERS[k][0]}</b><p>{C.LAYER_SHORT[k]}</p></div><div class="apw"><b>{pw}</b><small>{sub}</small>{ico("arrow")}</div></button>''' for k, (pw, sub) in enumerate(t([("构建框架", "判断框架"), ("深入前沿", "理解力与判断力"), ("共创破题", "真实课题与工作坊")], [("Framework", "decision-making"), ("Frontier", "insight, judgment"), ("Practice", "projects, workshops")])))
     # 总览图：问题在中心，知识为它而来。一颗发光的“真问题”居中，课程、前沿、工作坊、导师与同伴在轨道上环绕，光点不断流向中心；与首页“破晓微光”的星球轨道同一套视觉
-    OX = [(500, 125, "t", 1, t("第一层", "Layer 1"), C.LAYERS[0][0], t("创新决策框架", "A decision framework")),
+    OX = [(500, 125, "t", 1, t("第一层", "Layer 1"), C.LAYERS[0][0], t("判断框架", "A framework for judgment")),
           (752, 308, "r1", 2, t("第二层", "Layer 2"), t("前沿 Lab 研学", "Frontier Lab"), t("对前沿领域的理解力与判断力", "Insight and judgment on the frontier")),
           (656, 604, "r2", 4, t("第三层", "Layer 3"), t("实战工作坊", "Workshops"), t("把方法带进真实场景", "Methods for real situations")),
           (344, 604, "l2", "community.html", t("同伴", "Peers"), t("跨行业企业家", "Cross-industry peers"), t("不同产业的视角彼此碰撞", "Views from other industries")),
@@ -509,12 +509,12 @@ def program():
     L3 = t("第三层 · 实战共创", "Layer 3 · Co-creation")
     panels = [
       ("system", "dark sysx", t("总览", "Overview"), f'''<div class="sysbg" aria-hidden="true"></div><div class="wrap pin sysg"><div class="sysl"><div class="lab rv">{t("Program · 研修体系", "Program")}</div><h1 class="rv" style="--d:100ms">{t("以问题为中心", "Centered on the question")}</h1>
-<p class="rv" style="--d:200ms">{t("每位企业家带着一个真问题入学，每个小组共创一个课题。问题需要什么，就调用什么：系统课程的决策框架，前沿 Lab 研学的一线判断，实战工作坊的方法，以及导师与跨行业同伴。一年里，问题被不断重新提出。", "Every entrepreneur arrives with a real question; every group co-creates one project. The question calls on what it needs: the decision framework of the course modules, front-line judgment from Frontier Lab, methods from the workshops, and mentors and cross-industry peers. Through the year it is asked again and again.")}</p>
+<p class="rv" style="--d:200ms">{t("每位企业家带着一个真问题入学，每个小组共创一个课题。问题需要什么，就调用什么：系统课程的判断框架，前沿 Lab 研学的一线判断，实战工作坊的方法，以及导师与跨行业同伴。一年里，问题被不断重新提出。", "Every entrepreneur arrives with a real question; every group co-creates one project. The question calls on what it needs: the judgment framework of the course modules, front-line judgment from Frontier Lab, methods from the workshops, and mentors and cross-industry peers. Through the year it is asked again and again.")}</p>
 <div class="s3 rv" style="--d:260ms"><ul aria-hidden="true">{"".join(f"<li><i></i>{x}</li>" for x in t(["洞察变化", "重新定义问题", "率先行动"], ["See shifts ahead", "Reframe the question", "Move first"]))}</ul><span>{t("三种能力，贯穿全年", "Three capabilities, all year")}</span></div>
 <button class="dgo rv" data-go="1" style="--d:300ms"><span>{t("向下逐层了解", "Scroll through each layer")}</span> {ico("arrow")}</button></div><div class="sysr">{arch}</div></div>'''),
       ("core", "light", t("系统课程", "Course modules"), f'''<div class="wrap pin mseq"><div class="mhead"><div>{chapc(0)}</div>{pfig(0)}</div>
 <ol class="mrows">{mrows}</ol>
-<div class="mend rv"><i aria-hidden="true"></i><b>{t("企业创新决策", "Company innovation decisions")}</b><span>{t("五个模块由远及近，最后落到企业自己的决策上", "Five modules, from the big picture down to your own decisions")}</span></div>
+<div class="mend rv"><i aria-hidden="true"></i><b>{t("企业关键抉择", "Company key decisions")}</b><span>{t("五个模块由远及近，最后落到企业自己的决策上", "Five modules, from the big picture down to your own decisions")}</span></div>
 <p class="note">{t("具体主题与师资以正式课程安排为准。", "Topics and faculty are subject to the official course schedule.")}</p></div>'''),
       ("lab", "dark flx", t("Lab 研学", "Frontier Lab"), f"""<div class="wrap pin flx-top"><div class="flx-head"><div>{chapc(1)}</div>
 <ol class="flx-path rv" style="--d:150ms">{"".join(f'<li style="--j:{i}"><i>0{i+1}</i><b>{tt}</b><p>{d}</p></li>' for i, (tt, d) in enumerate(C.LAB_STEPS))}</ol></div></div>
@@ -536,7 +536,7 @@ def program():
 <div class="cjx-b"><div class="cjx-ev"><em>{t("全年收官", "Year finale")}</em><b>{t("iLEAP 企业创新成果路演会", "iLEAP Innovation Showcase")}</b></div>
 <svg class="cjx-fl out" viewBox="0 0 540 250" role="img" aria-label="{t("课题成果向各界发布", "Projects presented to a wide audience")}">{"".join(f'<path class="fw" d="M52,125 C200,125 200,{22+k*41} 330,{22+k*41}"/><circle cx="336" cy="{22+k*41}" r="4" fill="#00A0D7"/><text class="nm" x="354" y="{29+k*41}">{x}</text>' for k, x in enumerate(t(["科学家", "企业家", "产业专家", "投资人", "南科大师生", "合作机构"], ["Scientists", "Entrepreneurs", "Industry experts", "Investors", "SUSTech community", "Partners"])))}
 <circle cx="40" cy="125" r="22" fill="#00A0D7" opacity=".14"/><circle cx="40" cy="125" r="10" fill="#004687"/></svg>
-<div class="cjx-two"><div><em>{t("小组", "Group")}</em><b>{t("课题成果发布", "Project presentations")}</b><p>{t("各科技方向的科学家、投资人与产业专家现场点评", "Live feedback from scientists, investors and industry experts")}</p></div><div><em>{t("个人", "Individual")}</em><b>{t("重新提问", "Re-asking the question")}</b><p>{t("每位企业家分享自己带来的问题在这一年里发生的变化，把所得带回本企业的创新决策", "Each entrepreneur shares how the question they brought has changed over the year, and takes that back to their own company&rsquo;s decisions")}</p></div></div></div></div>
+<div class="cjx-two"><div><em>{t("小组", "Group")}</em><b>{t("课题成果发布", "Project presentations")}</b><p>{t("各科技方向的科学家、投资人与产业专家现场点评", "Live feedback from scientists, investors and industry experts")}</p></div><div><em>{t("个人", "Individual")}</em><b>{t("重新提问", "Re-asking the question")}</b><p>{t("每位企业家分享自己带来的问题在这一年里发生的变化，把所得带回本企业的关键抉择", "Each entrepreneur shares how the question they brought has changed over the year, and takes that back to their own company&rsquo;s decisions")}</p></div></div></div></div>
 </div><p class="note">{t("涉及企业核心商业秘密与敏感信息的内容，严格履行保密机制并经课题企业授权后发布。", "Commercially sensitive information is protected under confidentiality arrangements and released only with the company&rsquo;s authorization.")}</p></div>"""),
       ("workshops", "paper wbx", t("实战工作坊", "Workshops"), f"""<div class="wrap pin"><div class="wbx-head"><div class="chc rv"><div class="cbig" aria-hidden="true">Workshops</div><span class="cno">{bars(2)}{L3}</span>
 <h2>{t("实战工作坊：<br>把方法带进真实场景", "Workshops: methods,<br>applied to real situations")}</h2></div></div>
@@ -704,7 +704,7 @@ def labs():
 
 # ════════════════ 导师 ════════════════
 GRP_DESC = {"sci": ("来自国内外工程院、科学院与顶尖高校，帮助企业家回到科学源头，看清技术的能力边界与演进路线。", "From national academies and leading universities at home and abroad, helping entrepreneurs go back to the scientific source and see what technologies can do and where they are heading."),
-            "biz": ("来自领军企业与一线投资机构，分享真实的创新决策、产业布局与资本判断。", "From leading companies and front-line investors, sharing real innovation decisions, industry strategy and investment judgment."),
+            "biz": ("来自领军企业与一线投资机构，分享真实的关键抉择、产业布局与资本判断。", "From leading companies and front-line investors, sharing real key decisions, industry strategy and investment judgment."),
             "pol": ("来自顶尖高校与政策研究机构，把脉全球格局、宏观经济与国家战略走向。", "From top universities and policy institutions, reading the global landscape, the macroeconomy and national strategy.")}
 RING = {"biz": 0, "pol": 1, "sci": 2}
 
@@ -746,7 +746,7 @@ def faculty():
 <div class="rg"><ol class="rlist" role="tablist">{"".join(f'<li><button class="rb2{" on" if i == 0 else ""}" data-v="{",".join(map(str, vs))}" role="tab" aria-selected="{"true" if i == 0 else "false"}"><i>0{i+1}</i><span><b>{r}</b><em>{d}</em></span><u></u></button></li>' for i, (r, d, vs) in enumerate(C.FACULTY_ROLES))}</ol>
 <div class="rviz rv" aria-hidden="true"><svg viewBox="0 0 600 480" preserveAspectRatio="none">{"".join(f'<g class="ln" data-k="{k}"><path class="base" d="M80 240 C 240 240, 250 {y}, 384 {y}"/><path class="flow" d="M80 240 C 240 240, 250 {y}, 384 {y}"/><circle class="end" cx="384" cy="{y}" r="4"/></g>' for k, y in enumerate((80, 240, 400)))}</svg>
 <div class="rsrc"><span class="pulse"></span><b>{C.FACULTY_ROLES[0][0]}</b></div>
-{"".join(f'<div class="arena" data-k="{k}" style="top:{tp}%"><em>{nm}</em><span>{ds}</span><i class="tag"></i></div>' for k, (tp, nm, ds) in enumerate(zip((16.67, 50, 83.33), t(["Lab 研学", "系统课程", "课题与实战"], ["Frontier Lab", "Curriculum", "Projects & workshops"]), t(["深入前沿领域", "构建创新决策框架", "课题共创与实战工作坊"], ["Into frontier fields", "A framework for decisions", "Real projects and workshops"]))))}</div></div>
+{"".join(f'<div class="arena" data-k="{k}" style="top:{tp}%"><em>{nm}</em><span>{ds}</span><i class="tag"></i></div>' for k, (tp, nm, ds) in enumerate(zip((16.67, 50, 83.33), t(["Lab 研学", "系统课程", "课题与实战"], ["Frontier Lab", "Curriculum", "Projects & workshops"]), t(["深入前沿领域", "构建判断框架", "课题共创与实战工作坊"], ["Into frontier fields", "A framework for judgment", "Real projects and workshops"]))))}</div></div>
 <div class="lg3"><span><i class="s"></i>{t("主导负责", "Leads")}</span><span><i class="d"></i>{t("深度协同", "Contributes")}</span></div>
 <p class="note">{t("导师与嘉宾将结合研修主题与小组课题动态匹配邀请。", "Mentors and guest speakers are invited according to each module and each group&rsquo;s project.")}</p></div></section>
 <dialog class="pmodal" id="pmodal"><button class="mclose" aria-label="{t("关闭", "Close")}">{ico("close")}</button><div class="pmi"></div><div class="pmt"><span></span><h3></h3><p></p></div></dialog>'''
@@ -815,7 +815,7 @@ def admissions():
     sdesc = t(["在线提交报名申请表，写下你想带来的问题", "项目办公室进行资格审核", "项目团队安排入学面试，了解企业情况与创新需求", "通过后发出录取通知，按通知办理缴费与入学手续", "2027 年 4 月开学，组成跨行业小组，确定小组课题"],
               ["Submit the application form online and tell us the question you want to bring", "The program office reviews eligibility", "An interview to understand your company and its innovation needs", "An offer follows; complete payment and enrollment as notified", "Program starts April 2027; groups form and choose their projects"])
     steps = "".join(f'<li class="rv" style="--d:{i*110}ms"><i>{doodle(f"s{i+1}", "hdw")}</i><b><small>0{i+1}</small>{tt}</b><p>{sdesc[i]}</p></li>' for i, tt in enumerate(A["steps"]))
-    # 你面对的抉择：课题方向即企业家正在面对的五类创新决策
+    # 你面对的抉择：课题方向即企业家正在面对的五类关键抉择
     asks = "".join(f'<li class="rv" style="--d:{i*70}ms">{doodle(f"t{i+1}", "hdw")}<div><b>{tp}</b><span>{q}</span></div></li>' for i, (tp, q, g) in enumerate(C.TOPICS + C.TOPICS_MORE))
     # 一个问题，多种视角：行是八个抉择，列是八种视角
     T8 = C.TOPICS + C.TOPICS_MORE
@@ -823,15 +823,15 @@ def admissions():
     pvrows = "".join(f'<div class="pvr{" on" if i == 0 else ""}" data-i="{i}"><div class="pvrh">{doodle(f"t{i+1}", "hdw")}<span>{T8[i][0]}</span></div><ul>' + "".join(f'<li class="pvn pc{c}" style="--d:{(i+c)*40}ms;--rt:{((i*3 + c*5) % 5 - 2) * .7:.1f}deg"><em>{C.LENS_ROLES[c]}</em>{q}</li>' for c, q in enumerate(row)) + "</ul></div>" for i, row in enumerate(C.LENS))
     # 一年之后带走什么：三层学习方式各自的落点
     gains = [(t("一个被重新定义的问题", "A reframed question"), t("入学时带来的问题，会被科学家、产业专家和同学反复追问。回到企业，你会更清楚真正要解决的是什么。", "The question you arrive with is challenged again and again by scientists, industry experts and peers. Back at your company, you see more clearly what really needs solving."), t("研修体系", "Program"), "program.html#system"),
-             (t("一套创新决策框架", "A framework for innovation decisions"), t("面对新技术、新赛道，你有一套自己的方法：看清趋势，权衡路径与投入，作出判断，再推动团队行动。", "Facing new technologies and new sectors, you have your own method: read the trend, weigh paths and investment, make the call, then move your team."), L3N[0], "program.html#core"),
+             (t("一套属于自己的<br class='dbr'>判断框架", "A framework for judgment of your own"), t("面对新技术、新赛道，你有一套自己的方法：看清趋势，权衡路径与投入，作出判断，再推动团队行动。", "Facing new technologies and new sectors, you have your own method: read the trend, weigh paths and investment, make the call, then move your team."), L3N[0], "program.html#core"),
              (t("对前沿领域的<br>理解力与判断力", "Understanding and judgment of frontier fields"), t("听得懂科学家在说什么，看得出一项技术离产业还有多远，判断它会给你的行业带来什么。", "You can follow what scientists are saying, see how far a technology is from industry, and judge what it means for your sector."), L3N[1], "lab.html"),
-             (t("一次完整的<br>真实课题共创", "A full real-project co-creation"), t("亲历一个真实课题从提出、打磨、接受质询到公开路演的全过程，这套做法可以直接用到自己企业的创新决策里。", "Take a real project all the way from framing and refining to challenge and a public showcase, a practice you can bring straight into your own company&rsquo;s decisions."), L3N[2], "program.html#project"),
+             (t("一次完整的<br>真实课题共创", "A full real-project co-creation"), t("亲历一个真实课题从提出、打磨、接受质询到公开路演的全过程，这套做法可以直接用到自己企业的关键抉择里。", "Take a real project all the way from framing and refining to challenge and a public showcase, a practice you can bring straight into your own company&rsquo;s decisions."), L3N[2], "program.html#project"),
              (t("一张跨界的创新网络", "A cross-sector innovation network"), t("跨行业的企业家同学、科学家与产业专家，结业之后，仍是你作判断、找方向时可以请教的人。", "Entrepreneurs from other industries, scientists and industry experts remain people you can turn to for judgment and direction long after the program ends."), t("企业家社群", "Community"), "community.html")]
     gain = "".join(f'<a class="adgi rv" href="{h}" style="--d:{i*120}ms"><figure class="adgf">{doodle(f"g{i+1}", "hdw")}<i>0{i+1}</i></figure><b>{a}</b><p>{b}</p><span>{src} {ico("arrow")}</span></a>' for i, (a, b, src, h) in enumerate(gains))
     gain = gain.replace('class="adgi rv"', 'class="adgi key rv"', 1)
     faq = "".join(f'<details class="faq rv"><summary>{q}<span>{ico("plus")}</span></summary><p>{a}</p></details>' for q, a in A["faq"])
     # 研修体系：一条手绘路线从真问题出发，串起三站，终点是路演
-    pst = [(L[0][0], "Curriculum", t("五个模块的课堂课程，由学者与企业家讲授、研讨，从时代大势逐层聚焦到企业创新决策，构建系统的创新决策框架。", "Five classroom modules, taught and debated with scholars and entrepreneurs, moving from the big picture down to your company&rsquo;s innovation decisions and building a framework for them."), "gallery/课堂_对话访谈.jpg", t("课程模块", "Modules"), [m[0] for m in C.MODULES], "program.html#core"),
+    pst = [(L[0][0], "Curriculum", t("五个模块的课堂课程，由学者与企业家讲授、研讨，从时代大势逐层聚焦到企业的关键抉择，构建属于自己的判断框架。", "Five classroom modules, taught and debated with scholars and entrepreneurs, moving from the big picture down to your company&rsquo;s key decisions and building a framework for judgment of your own."), "gallery/课堂_对话访谈.jpg", t("课程模块", "Modules"), [m[0] for m in C.MODULES], "program.html#core"),
            (t("前沿 Lab 研学", "Frontier Lab"), "Frontier Lab", L[1][1], "gallery/实验室_走进实验室.jpg", t("研学方向", "Directions"), [x[1] for x in C.LABS], "lab.html"),
            (t("实战共创", "Hands-on co-creation"), "Co-creation", t("带着企业真问题来，跨行业小组全年共创，在企业创新成果路演会上发布；实战工作坊由一线团队带着真实案例展开。", "Bring a real business question; a cross-industry group works on it all year and presents at the iLEAP Innovation Showcase. Workshops bring practitioners and real cases."), "gallery/课堂_小组讨论.jpg", t("工作坊主题库 · 每期以实际安排为准", "Workshop topics · subject to each cohort"), [x[1].removesuffix("工作坊").removesuffix(" Workshop").removesuffix(" workshop").strip() for x in C.WORKSHOPS], "program.html#project")]
     pdd = ["p1", "p2", "p3"]

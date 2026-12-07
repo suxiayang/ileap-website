@@ -4509,3 +4509,7 @@ a.pgk:hover span { color:var(--sky); }
   .a3ol li { grid-template-columns:96px 1fr; gap:14px; padding:14px 16px; }
   .a3ol figure img { max-width:96px; max-height:38px; }
 }
+
+@media (max-width:900px) { br.dbr { display:none; } }
+.snnum p sup { font-size:.75em; margin-left:2px; color:var(--brand); }
+.snnote { margin:22px 0 0; font-size:13px; color:var(--ink, #0B1F3A); }
