@@ -5158,3 +5158,10 @@ a.pgk:hover span { color:var(--sky); }
   .adgi > p { margin-top:8px; font-size:15px; } .adgi > span { margin-top:10px; }
 }
 .pgrs span { text-wrap:pretty; }
+/* 学费与结业证书 v4（12-07）：去掉卡片，改为与“你将带走”一致的细线分栏 */
+.fcs { background:none; border-radius:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.fcs li { padding:30px 32px 32px 0; }
+.fcs li + li { padding-left:32px; border-left:1px solid var(--line); }
+.fcs b { margin-top:10px; }
+@media (max-width:900px) { .fcs li, .fcs li + li { padding:22px 0; border-left:0; } .fcs li + li { border-top:1px solid var(--line); } }
+.fcs { grid-template-columns:repeat(3, 1fr); } @media (max-width:900px) { .fcs { grid-template-columns:1fr; } }
