@@ -554,3 +554,66 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(+e.target.dataset.i); }); }, { rootMargin: '-45% 0px -45% 0px' });
   steps.forEach(function (s) { io.observe(s); });
 })();
+
+/* ── 2027 年入学：多种视角表格，悬停高亮同列；手机上按抉择切换 ── */
+(function () {
+  var sec = document.querySelector('.pvm'); if (!sec) return;
+  var tb = sec.querySelector('table');
+  if (tb) {
+    tb.addEventListener('mouseover', function (e) { var c = e.target.closest('[data-c]'); tb.setAttribute('data-hc', c ? c.dataset.c : ''); });
+    tb.addEventListener('mouseleave', function () { tb.setAttribute('data-hc', ''); });
+  }
+  sec.classList.add('pvm-js');
+  sec.querySelectorAll('.pvmb button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.i;
+      sec.querySelectorAll('.pvmb button, .pvr').forEach(function (el) { el.classList.toggle('on', el.dataset.i === k); });
+    });
+  });
+})();
+
+/* ── 多种视角：电脑上自动轮流点亮一个抉择，鼠标移入即点亮该行并暂停 ── */
+(function () {
+  var sec = document.querySelector('.pvm'); if (!sec) return;
+  var rows = [].slice.call(sec.querySelectorAll('.pvr')), tabs = [].slice.call(sec.querySelectorAll('.pvmb button'));
+  var wide = window.matchMedia('(min-width:1101px)'), k = 0, timer = null, hover = false, seen = false;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(i) { k = i; rows.forEach(function (r, j) { r.classList.toggle('on', j === i); }); tabs.forEach(function (b, j) { b.classList.toggle('on', j === i); }); }
+  var manual = false, bar = sec.querySelector('.pvmb');
+  function tick() { if (!hover && seen && !manual) { set((k + 1) % rows.length); if (bar && !wide.matches) { var b = tabs[k]; bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); } } }
+  tabs.forEach(function (b, j) { b.addEventListener('click', function () { manual = true; set(j); }); });
+  if (!still) timer = setInterval(tick, 4200);
+  rows.forEach(function (r, j) { r.addEventListener('mouseenter', function () { if (wide.matches) { hover = true; set(j); } }); });
+  var w = sec.querySelector('.pvw'); if (w) w.addEventListener('mouseleave', function () { hover = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .25 }).observe(sec);
+})();
+
+/* ── 研修体系：手绘路线随滚动画出，经过的站点亮起 ── */
+(function () {
+  var sec = document.querySelector('.pgr'); if (!sec) return;
+  var w = sec.querySelector('.pgrw'), svg = sec.querySelector('.pgrl'); if (!w || !svg) return;
+  var d = svg.querySelector('.d'), m = svg.querySelector('.m'), tip = svg.querySelector('.pgrtip');
+  var dots = [].slice.call(w.querySelectorAll('.pgrd')), L = 0, pts = [];
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function build() {
+    var r = w.getBoundingClientRect(); pts = dots.map(function (el) { var b = el.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
+    svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+    var s = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], dy = b[1] - a[1], bow = Math.abs(b[0] - a[0]) < 30 ? (r.width < 700 ? (i % 2 ? 12 : 4) : (i % 2 ? 42 : -42)) : 0;
+      s += ' C' + (a[0] + bow) + ' ' + (a[1] + dy * .55) + ' ' + (b[0] + bow) + ' ' + (b[1] - dy * .55) + ' ' + b[0] + ' ' + b[1];
+    }
+    d.setAttribute('d', s); m.setAttribute('d', s); L = d.getTotalLength(); draw();
+  }
+  function draw() {
+    if (!L) return;
+    var r = w.getBoundingClientRect(), p = still ? 1 : Math.max(0, Math.min(1, (innerHeight * .62 - r.top) / r.height));
+    m.style.strokeDashoffset = 1 - p;
+    var pt = d.getPointAtLength(p * L); tip.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
+    sec.classList.toggle('drawing', p > 0 && p < 1);
+    dots.forEach(function (el, i) { el.classList.toggle('on', pts[i] && pts[i][1] <= pt.y + 4); });
+  }
+  sec.classList.add('pgr-js');
+  build(); addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(build).observe(w); else addEventListener('resize', build);
+})();
