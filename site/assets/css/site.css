@@ -5141,3 +5141,9 @@ a.pgk:hover span { color:var(--sky); }
 /* 英文页保留登机牌版式 */
 .apx:not(.apxn) .apxg { grid-template-columns:minmax(0, 1fr) 330px; gap:28px; align-items:stretch; }
 @media (max-width:1100px) { .apx:not(.apxn) .apxg { grid-template-columns:1fr; gap:64px; } }
+.wyx + .iig { margin-top:clamp(64px, 7vw, 96px); }
+.wyk { display:inline-flex; margin-top:clamp(40px, 5vw, 56px); color:#fff; border-color:rgba(255,255,255,.5); } .wyk:hover { color:#9FD8F5; }
+.iis { padding-bottom:0; }
+/* 多种视角：每张六个角色时排 3×2 */
+.pvsl ul.n6 { grid-template-columns:repeat(3, 1fr); }
+@media (max-width:1100px) { .pvsl ul.n6 { grid-template-columns:repeat(2, 1fr); } }

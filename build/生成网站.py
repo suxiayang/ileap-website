@@ -816,19 +816,39 @@ def admissions():
               ["Submit the application form online and tell us the question you want to bring", "The program office reviews eligibility", "An interview to understand your company and its innovation needs", "An offer follows; complete payment and enrollment as notified", "Program starts April 2027; groups form and choose their projects"])
     steps = "".join(f'<li class="rv" style="--d:{i*110}ms"><i>{doodle(f"s{i+1}", "hdw")}</i><b><small>0{i+1}</small>{tt}</b><p>{sdesc[i]}</p></li>' for i, tt in enumerate(A["steps"]))
     # 你面对的抉择：课题方向即企业家正在面对的五类关键抉择
-    asks = "".join(f'<li class="rv" style="--d:{i*70}ms">{doodle(f"t{i+1}", "hdw")}<div><b>{tp}</b><span>{q}</span></div></li>' for i, (tp, q, g) in enumerate(C.TOPICS + C.TOPICS_MORE))
+    # 12-07 招生对象：中文合并为六个抉择（新增营销）；英文暂保留原八个
+    WHO6 = [("t1", "判断新赛道", "主业增长放缓，带着现有优势，下一步该往哪个新领域投入"),
+            ("t2", "打造新产品", "把新技术、新材料做成客户愿意买单的产品"),
+            ("marketing", "重塑营销与增长", "用户发现、比较和购买的方式变了，营销投入与品牌该怎样跟上"),
+            ("t4", "升级制造与运营", "让 AI 和新技术走进产线与业务流程，用在真正见效的环节"),
+            ("t7", "走向全球市场", "把产品、产能与品牌带到海外市场"),
+            ("t8", "组织与接班", "让组织、创新机制和下一代，跟上企业要走的方向")]
+    who_items = WHO6 if C is CZ else [(f"t{i+1}", tp, q) for i, (tp, q, g) in enumerate(C.TOPICS + C.TOPICS_MORE)]
+    asks = "".join(f'<li class="rv" style="--d:{i*70}ms">{doodle(dk, "hdw")}<div><b>{tp}</b><span>{q}</span></div></li>' for i, (dk, tp, q) in enumerate(who_items))
     # 一个问题，多种视角：行是八个抉择，列是八种视角
     T8 = C.TOPICS + C.TOPICS_MORE
     # 12-07 改为横向滑动：每个抉择一张卡，左右滑动到下一个；上方标签与左右箭头同步
-    n8 = len(C.LENS)
-    pvtabs = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" data-i="{i}">{T8[i][0]}</button>' for i in range(n8))
-    pvrows = "".join(f'<article class="pvsl{" on" if i == 0 else ""}" data-i="{i}"><header><span class="pvsk"><b>{i+1:02d}</b> / {n8:02d}</span>{doodle(f"t{i+1}", "hdw")}<h3>{T8[i][0]}</h3><p>{T8[i][1]}</p></header><ul>' + "".join(f'<li class="pvsn pc{c}"><em>{C.LENS_ROLES[c]}</em>{q}</li>' for c, q in enumerate(row)) + "</ul></article>" for i, row in enumerate(C.LENS))
+    # 12-07 中文改为六个抉择、每个抉择选六个角色追问；英文暂保留原八个
+    LENS6 = [("科学家", "新赛道背后的技术，原理上突破了吗？还差哪一步？"), ("投资人", "资本已经扎堆涌入，你现在进场，时机还对吗？"), ("战略学者", "政策和全球格局，会让这条路变宽还是变窄？"), ("产业专家", "产业链上真正赚钱的是哪一环？"), ("实战企业家", "进新赛道，你准备押上多少资源？万一不成，退路在哪？"), ("跨行业同学", "你主业里的哪项能力，能带进新赛道？")], \
+            [("科学家", "这项技术的性能上限在哪，还能往前推多远？"), ("工程师", "做出来不难，做稳定、做便宜难在哪？"), ("投资人", "客户愿意为哪一个点多付钱？"), ("产业专家", "量产会卡在供应链的哪个环节？"), ("场景专家", "用户拿到新产品的第一分钟，会做什么？"), ("实战企业家", "第一版砍掉哪些功能，才能按时上市？")], \
+            [("科学家", "AI 推荐和 AI 生成的内容，正在怎样改变用户的购买决定？"), ("投资人", "获客成本还在涨，这门生意的增长逻辑还成立吗？"), ("战略学者", "渠道正在重新洗牌，下一个流量入口会在哪里？"), ("场景专家", "你的用户，在什么场景下第一次知道你？"), ("实战企业家", "营销预算该往哪里挪，先砍掉哪一块？"), ("跨行业同学", "站在我们行业的客户角度，你的品牌故事打动人吗？")], \
+            [("科学家", "大模型的能力边界在哪，哪些事它还做不好？"), ("工程师", "改哪一道工序，对良率和成本影响最大？"), ("投资人", "这笔改造投入，几年能收回？"), ("产业专家", "同行里谁已经用 AI 拉开了差距？"), ("实战企业家", "先从一个部门试，还是全公司一起推？"), ("跨行业同学", "我们上新系统时，最难的是改设备，还是改人的习惯？")], \
+            [("工程师", "产品要为海外市场改多少？标准和认证差在哪里？"), ("投资人", "出海的钱，先花在渠道还是先建工厂？"), ("战略学者", "地缘变化下，哪些市场的窗口还开着？"), ("产业专家", "当地客户习惯从谁手里买？"), ("实战企业家", "海外团队用本地人，还是派自己人？"), ("跨行业同学", "我们第一次出海，最贵的学费交在哪？")], \
+            [("投资人", "创新预算该留多少给看不清的方向？"), ("战略学者", "组织架构跟得上你想走的方向吗？"), ("产业专家", "行业里接班顺利的企业，做对了什么？"), ("场景专家", "年轻团队看到的客户，和你看到的一样吗？"), ("实战企业家", "什么时候该放手，让新人拍板？"), ("跨行业同学", "你们两代人意见不同时，谁说了算？")]
+    if C is CZ:
+        R = {r: k for k, r in enumerate(C.LENS_ROLES)}
+        LZ = [(dk, tp, q, [(R[r], x) for r, x in rows]) for (dk, tp, q), rows in zip(WHO6, LENS6)]
+    else:
+        LZ = [(f"t{i+1}", T8[i][0], T8[i][1], list(enumerate(row))) for i, row in enumerate(C.LENS)]
+    n8 = len(LZ)
+    pvtabs = "".join(f'<button type="button" class="{"on" if i == 0 else ""}" data-i="{i}">{tp}</button>' for i, (dk, tp, q, rows) in enumerate(LZ))
+    pvrows = "".join(f'<article class="pvsl{" on" if i == 0 else ""}" data-i="{i}"><header><span class="pvsk"><b>{i+1:02d}</b> / {n8:02d}</span>{doodle(dk, "hdw")}<h3>{tp}</h3><p>{q}</p></header><ul class="n{len(rows)}">' + "".join(f'<li class="pvsn pc{c}"><em>{C.LENS_ROLES[c]}</em>{x}</li>' for c, x in rows) + "</ul></article>" for i, (dk, tp, q, rows) in enumerate(LZ))
     # 一年之后带走什么：三层学习方式各自的落点
-    gains = [(t("一个被重新定义的问题", "A reframed question"), t("入学时带来的问题，会被科学家、产业专家和同学反复追问。回到企业，你会更清楚真正要解决的是什么。", "The question you arrive with is challenged again and again by scientists, industry experts and peers. Back at your company, you see more clearly what really needs solving."), t("研修体系", "Program"), "program.html#system"),
+    gains = [(t("一个被重新定义的问题", "A reframed question"), t("入学时带来的问题，会被科学家、产业专家和同学反复追问。回到企业，你会更清楚真正要解决的是什么。重新定义问题的过程，就是判断力形成的过程。", "The question you arrive with is challenged again and again by scientists, industry experts and peers. Back at your company, you see more clearly what really needs solving."), t("研修体系", "Program"), "program.html#system"),
              (t("一套属于自己的<br class='dbr'>判断框架", "A framework for judgment of your own"), t("面对新技术、新赛道，你有一套自己的方法：看清趋势，权衡路径与投入，作出判断，再推动团队行动。", "Facing new technologies and new sectors, you have your own method: read the trend, weigh paths and investment, make the call, then move your team."), L3N[0], "program.html#core"),
              (t("对前沿领域的<br>理解力与判断力", "Understanding and judgment of frontier fields"), t("听得懂科学家在说什么，看得出一项技术离产业还有多远，判断它会给你的行业带来什么。", "You can follow what scientists are saying, see how far a technology is from industry, and judge what it means for your sector."), L3N[1], "lab.html"),
-             (t("一次完整的<br>真实课题共创", "A full real-project co-creation"), t("亲历一个真实课题从提出、打磨、接受质询到公开路演的全过程，这套做法可以直接用到自己企业的关键抉择里。", "Take a real project all the way from framing and refining to challenge and a public showcase, a practice you can bring straight into your own company&rsquo;s decisions."), L3N[2], "program.html#project"),
-             (t("一张跨界的创新网络", "A cross-sector innovation network"), t("跨行业的企业家同学、科学家与产业专家，结业之后，仍是你作判断、找方向时可以请教的人。", "Entrepreneurs from other industries, scientists and industry experts remain people you can turn to for judgment and direction long after the program ends."), t("企业家社群", "Community"), "community.html")]
+             (t("一次完整的<br>真实课题共创", "A full real-project co-creation"), t("和跨行业小组一起，亲历一个真实课题从提出、打磨、接受质询到公开路演的全过程。这套方法，可以带回自己企业的关键抉择中。", "Take a real project all the way from framing and refining to challenge and a public showcase, a practice you can bring straight into your own company&rsquo;s decisions."), L3N[2], "program.html#project"),
+             (t("一张跨界的创新网络", "A cross-sector innovation network"), t("跨行业的企业家同学、科学家与产业专家。结业之后，他们仍是你面对关键抉择时可以请教的人。", "Entrepreneurs from other industries, scientists and industry experts remain people you can turn to for judgment and direction long after the program ends."), t("企业家社群", "Community"), "community.html")]
     gain = "".join(f'<a class="adgi rv" href="{h}" style="--d:{i*120}ms"><figure class="adgf">{doodle(f"g{i+1}", "hdw")}<i>0{i+1}</i></figure><b>{a}</b><p>{b}</p><span>{src} {ico("arrow")}</span></a>' for i, (a, b, src, h) in enumerate(gains))
     gain = gain.replace('class="adgi rv"', 'class="adgi key rv"', 1)
     faq = "".join(f'<details class="faq rv"><summary>{q}<span>{ico("plus")}</span></summary><p>{a}</p></details>' for q, a in A["faq"])
@@ -889,20 +909,19 @@ def admissions():
 <section class="light iis" id="about"><div class="wrap"><div class="iih">{sh(t("About · 关于 iLEAP", "About"), t("培养企业家在<br><span class=gr>科技变革时代的判断力</span>", "Developing entrepreneurs&rsquo; judgment<br><span class=gr>for an era of technological change</span>"))}</div>
 <div class="wyx"><div class="wrap">
 <div class="wyh"><div class="lab rv">{t("Why Judgment · 为什么是判断力", "Why judgment")}</div>
-<p class="wye rv" style="--d:100ms">{t('AI 让<span class="wa">答案</span>变得便宜，<br>提出好问题和<br class="mbr">作出自己的<span class="wj">判断</span>变得稀缺。', 'AI makes <span class="wa">answers</span> cheap.<br>Asking good questions and making your own <span class="wj">judgment</span> become scarce.')}</p></div>
+<p class="wye rv" style="--d:100ms">{t('AI 让<span class="wa">答案</span>变得便宜，<br>提出好问题和<br class="mbr">形成自己的<span class="wj">判断</span>变得稀缺。', 'AI makes <span class="wa">answers</span> cheap.<br>Asking good questions and making your own <span class="wj">judgment</span> become scarce.')}</p></div>
 <div class="wyf rv" aria-hidden="true"><div class="wyg">{"".join(f'<span class="z{(k*7)%5}" style="--d:{(k*37)%1400}ms;--o:{.3 + ((k*53)%60)/100:.2f};--tw:{3 + (k*13)%5}s;--td:{(k*29)%40/10}s">{t("答案", "answer")}</span>' for k in range(264))}</div><div class="wyj"><i></i><u></u><b>{t("判断", "judgment")}<small>{t("Judgment", "")}</small></b></div></div>
 <ol class="wyr">{"".join(f'<li class="rv" style="--d:{k*120}ms"><span class="wyn">0{k+1}</span><b>{h}</b><p>{q}</p></li>' for k, (h, q) in enumerate(zip(t(["答案唾手可得", "抉择无法外包", "坐标系在变"], ["Answers are within reach", "Choices can&rsquo;t be outsourced", "The frame keeps shifting"]), t(["当答案唾手可得，提出真问题、作出独立判断，反而成了最稀缺的能力。", "AI 可以给出十种选项，选哪一个、投入多少，只能由掌舵者拍板。", "企业家真正需要的，是在全新变量下，一次次重新形成判断的能力。"], ["When answers are within easy reach, asking real questions and making independent judgments become the scarcest abilities of all.", "AI can offer ten options; which one to choose and how much to commit is still the leader&rsquo;s call.", "What entrepreneurs really need is the ability to form judgment anew, again and again, as the variables change."]))))}</ol>
+<a class="lnk wyk rv" href="about.html#name">{t("了解 iLEAP 的理念", "More about the iLEAP philosophy")} {ico("arrow")}</a>
 </div></div>
-<div class="iph">{sh(t("Our Philosophy · iLEAP 的理念", "Our philosophy"), t("三个 I，汇成一次 LEAP（飞跃）", "Three I&rsquo;s, one LEAP"))}</div>
-<ol class="iig">{"".join(f'<li class="rv" style="--d:{k*120}ms"><div class="iit"><b><u>I</u>{en[1:]}</b>{doodle(f"i{k+1}", "hdw")}</div><h3>{w}<span>{pw}</span></h3><p>{sub}</p></li>' for k, (en, _zh, w, pw, sub) in enumerate(C.III))}</ol>
-<a class="lnk dk rv iil" href="about.html#name">{t("了解 iLEAP 的理念", "More about the iLEAP philosophy")} {ico("arrow")}</a></div></section>
+</div></section>
 
 <section class="paper adw" id="who"><div class="wrap adwg"><div>{sh(t("Who · 招生对象", "Who"), t("如果你正带领企业<br>面对这样的抉择", "If you are leading a company<br>through decisions like these"))}<p class="adwq rv">{t("这些抉择，就是你可以带进 iLEAP 的真问题。", "Decisions like these are the real questions you can bring to iLEAP.")}</p><figure class="adwf rv"><img src="assets/img/gallery/合影_课堂合影.jpg" alt="{t("往期学员", "Past participants")}" loading="lazy"><figcaption>{t("往期学员在课堂", "Past participants in class")}</figcaption></figure></div>
 <div><ul class="adak">{asks}</ul><div class="adwr rv"><em>{t("招生对象", "Who should apply")}</em><ol>{"".join(f"<li>{w}</li>" for w in A["who"][:3])}</ol></div></div></div></section>
 
 <section class="pgr" id="program"><div class="wrap">{sh(t("Program · 研修体系", "Program"), t("以问题为中心，<br><span class=\"qk\">组织课程、</span><span class=\"qk\">前沿 Lab 研学与实战</span>", "Centred on the question:<br>courses, Frontier Lab study and practice"))}
 <div class="pgrw"><svg class="pgrl" aria-hidden="true"><defs><mask id="pgrm" maskUnits="userSpaceOnUse"><path class="m" pathLength="1"/></mask></defs><path class="d" mask="url(#pgrm)"/><g class="pgrtip"><circle r="11"/><circle r="4.5"/></g></svg>
-<div class="pgrs rv"><i class="pgrd"></i>{doodle("chat", "hdw")}<div><b>{t("企业当下的真问题", "Your company&rsquo;s real question")}</b><span>{t("每人带来一个真问题，每组共创一个课题", "One real question from each of you, one project for each group")}</span></div></div>
+<div class="pgrs rv"><i class="pgrd"></i>{doodle("chat", "hdw")}<div><b>{t("企业当下的真问题", "Your company&rsquo;s real question")}</b><span>{t("带着问题来，在一年里不断重新提问。<br>每人带来一个真问题，每组共创一个课题。", "One real question from each of you, one project for each group")}</span></div></div>
 {pstops}
 <div class="pgre rv"><i class="pgrd"></i>{doodle("flag", "hdw")}<div><b>{t("企业创新成果路演会", "iLEAP Innovation Showcase")}</b><span>{t("小组发布课题成果，带着重新提出的问题回到企业", "Groups present their projects and take sharper questions back to their companies")}</span></div></div>
 </div></div></section>
