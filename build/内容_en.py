@@ -80,8 +80,8 @@ FORMATS = [("gallery/课堂_对话访谈.jpg", "Classroom", "Scientists and entr
            ("scene/AI前线案例工作坊.jpg", "Workshop", "AI Deployment Workshop", "Deployment teams take real projects apart, helping entrepreneurs judge AI priorities, organizational fit and payback."),
            ("gallery/课堂_小组共创工作坊.jpg", "Group", "Cross-industry co-creation", "Entrepreneurs from different industries form groups and work on one real problem through discussion, challenge and defense.")]
 
-JOURNEY = [("Form groups", "Every entrepreneur arrives with a real question from their own company; entrepreneurs from different industries form cross-industry groups."), ("Choose a project", "From its members&rsquo; questions, each group takes a core pain point of one member company as its shared project, with that company deeply involved."),
-           ("Refine", "Classroom and lab insights are applied to the project, ending with challenge-and-defense sessions reviewed by mentors."), ("Present", "Groups present at the iLEAP Innovation Showcase to scientists, investors and industry leaders.")]
+JOURNEY = [("Form groups", "Every entrepreneur arrives with a real question from their own company; entrepreneurs from different industries form cross-industry groups."), ("Choose a project", "Each group chooses one project from its members&rsquo; real questions, with that company deeply involved."),
+           ("Refine", "Classroom and lab insights are applied to the project, ending with challenge-and-defense sessions reviewed by mentors."), ("Present", "At completion, groups present publicly at the iLEAP Innovation Showcase.")]
 
 FACULTY_ROLES = [("Lead scientists & research teams", "Explain technology trends, lab bottlenecks and commercialization tipping points", (2, 1, 1)),
                  ("Industry experts & executives", "Host site visits; analyze industry-chain structure and competitive logic", (2, 1, 1)),
@@ -120,7 +120,7 @@ PEOPLE = {
         ("Zheng Xinli", "", "郑新立.png", "Former Deputy Director, Policy Research Office of the CPC Central Committee")]),
 }
 
-GALLERY = [("合影_全体合影.jpg", "Alumni group photo", "cohort"), ("毕业_首期毕业仪式1.jpg", "First cohort graduation", "cohort"), ("hec签约.jpg", "Signing with HEC Paris", "global"),
+GALLERY = [("合影_全体合影.jpg", "Alumni group photo", "cohort"), ("毕业_首期毕业仪式1.jpg", "First cohort completion ceremony", "cohort"), ("hec签约.jpg", "Signing with HEC Paris", "global"),
            ("stationf参访.jpg", "Visit to Station F, Paris", "global"), ("海外游学结业.jpg", "Overseas study tour closing ceremony", "global"), ("课堂_大讲堂.jpg", "Innovation & Entrepreneurship Forum", "class"),
            ("课堂_导师授课.jpg", "Mentor lecture", "class"), ("课堂_小组讨论.jpg", "Group discussion", "class"), ("实验室_走进实验室.jpg", "Inside a tech company", "field"),
            ("产业参访_新能源企业.jpg", "Visit to a new-energy company", "field"), ("访学_生命科学之旅华大基因.jpg", "Life-science tour · BGI", "field"),
@@ -254,16 +254,16 @@ LAB_DETAIL = {
 
 # Program page: the three layers and hands-on workshops
 LAYERS = [("Course modules", "Five classroom modules, taught and discussed with scholars and entrepreneurs, narrowing from the big picture down to company decisions and building a framework for judgment of your own.", "#core"),
-          ("Frontier Lab", "Led by scientists and industry experts, each Lab takes one frontier field from the underlying technology to tech companies, pilot plants and production lines, building understanding of the field and judgment about it.", "#lab"),
+          ("Frontier Lab", "Led jointly by leading scientists and industry experts, each Lab takes one frontier field from the underlying technology to tech companies, pilot plants and production lines, building understanding of the field and judgment about it.", "#lab"),
           ("Hands-on co-creation", "Each cross-industry group works all year on one member company&rsquo;s real project, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
-WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment teams take real projects apart, helping entrepreneurs judge the priorities, organizational fit and payback of AI investment."),
+WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment teams take real projects apart and give you hands-on time with AI tools, so you can judge the priorities, organizational fit and payback of AI investment."),
              ("wk/scene.png?v=1", "Scenario Method Workshop", "Led by Wu Sheng’s Scene Lab: start from business needs to map your company’s innovation scenarios, and discuss solution design, resources and pacing."),
              ("wk/product.png?v=1", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
              ("wk/marketing.png?v=1", "AI Marketing & Growth Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
              ("wk/strategy.png?v=1", "AI Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, organization and competition during AI transformation, and discuss the timing, pacing and fallback options for major investments."),
              ("wk/transfer.png?v=1", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
              ("wk/global.png?v=1", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
-WORKSHOP_NOTE = "The workshop library keeps growing. The workshops offered in each cohort are set by participants’ needs and partner resources, subject to the actual schedule."
+WORKSHOP_NOTE = "The workshop library keeps growing; the workshops offered are set by participants’ needs and partner resources."
 LAYER_SHORT = ["Five classroom modules, from the big picture down to company decisions", "Understanding and judgment of frontier fields, led by scientists and industry experts", "Group project co-creation and workshops"]
 
 # Workshop detail pages (same order as WORKSHOPS)

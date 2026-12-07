@@ -5399,3 +5399,53 @@ a.pgk:hover span { color:var(--sky); }
 .adnb .nw { display:inline-block; } .adnb p:first-child { text-wrap:wrap; } .adn blockquote em.adnh { background:linear-gradient(90deg, #0072B1, #00A0D7); -webkit-background-clip:text; background-clip:text; }
 .adnb p:not(:first-child):not(.adnsig) { text-align:justify; text-justify:inter-character; }
 @media (max-width:420px) { .about-mission h2, #mission h2 { font-size:clamp(26px, 7.4vw, 32px); } }
+/* 研修体系总览 v2（12-07）：深海军蓝底＋细网格＋青色光晕；手机：小号发光球＋细线列表 */
+.sysx { --night:#06142E; --night2:#0B2B57; background:radial-gradient(38% 52% at 70% 46%, rgba(0,160,215,.26), transparent 70%), radial-gradient(36% 46% at 100% 0%, rgba(0,114,177,.38), transparent 70%), linear-gradient(170deg, #06142E 0%, #0A2550 62%, #0B2E5E 100%); }
+.sysbg::after { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(127,203,235,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(127,203,235,.07) 1px, transparent 1px); background-size:64px 64px; -webkit-mask-image:radial-gradient(70% 80% at 65% 45%, #000, transparent 80%); mask-image:radial-gradient(70% 80% at 65% 45%, #000, transparent 80%); }
+.sysx .sysg { position:relative; z-index:1; }
+.sysx h1 { background:linear-gradient(100deg, #fff 40%, #9FE0F7); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.oxl em, .oxo em { color:#4FC4EE; }
+.oxo { border-top-color:rgba(127,203,235,.25); } .oxo > div + div { border-left-color:rgba(127,203,235,.25); }
+.dgo { box-shadow:0 0 0 1px rgba(127,203,235,.35), 0 10px 30px -10px rgba(0,160,215,.7); }
+@media (max-width:760px) {
+  .orx { display:block; padding-left:0; margin-top:34px; }
+  .orx::before { display:none; }
+  .oxc { display:flex !important; flex-direction:column; align-items:center; justify-content:center; width:200px !important; height:200px; margin:0 auto 30px; padding:0; border-radius:50%; text-align:center !important; background:radial-gradient(circle at 38% 30%, #7FD8F7 0%, #00A0D7 45%, #004687 100%); box-shadow:0 0 0 10px rgba(79,196,238,.10), 0 0 0 22px rgba(79,196,238,.05), 0 0 60px rgba(0,160,215,.55); }
+  .oxc em { font-size:12px; letter-spacing:.3em; text-indent:.3em; }
+  .oxc b { font-size:22px; margin:4px 0 6px; }
+  .oxc span { font-size:11.5px; padding:0 22px; } .oxc span br { display:inline; }
+  .oxl { display:grid !important; grid-template-columns:68px 1fr; column-gap:12px; align-items:baseline; padding:16px 0; border-top:1px solid rgba(127,203,235,.22); }
+  .oxl em { grid-row:1 / span 2; font-size:12px; letter-spacing:.12em; }
+  .oxl b { font-size:18px; } .oxl span { grid-column:2; margin-top:4px; font-size:13.5px; color:var(--pale); }
+  .oxl.l1 { border-bottom:1px solid rgba(127,203,235,.22); }
+  .oxo { margin-top:28px; border-top:0; } .oxo > div { padding:0 0 0 0; } .oxo > div + div { margin-top:18px; padding-top:18px; border-top:1px solid rgba(127,203,235,.22); }
+  .oxo b { font-size:17px; }
+  .s3 { gap:8px 14px; } .s3 span { flex-basis:100%; }
+}
+@media (max-width:760px) { .orx .oxl { width:100% !important; box-sizing:border-box; } }
+/* 研修体系中央“真问题”光球：玻璃流光视频（黑底，screen 混合融进深蓝） */
+.orxs .oxball { display:none; }
+.oxv { position:absolute; left:50%; top:48.75%; width:35.5%; aspect-ratio:1; transform:translate(-50%, -50%); mix-blend-mode:screen; pointer-events:none; z-index:1; object-fit:cover; }
+.oxc em, .oxc b, .oxc span { text-shadow:0 1px 12px rgba(0,20,60,.75); }
+@media (max-width:760px) {
+  .orx { position:relative; }
+  .oxv { top:-25px; width:250px; transform:translateX(-50%); }
+  .oxc { background:none !important; box-shadow:none !important; }
+}
+.oxv { mix-blend-mode:normal; -webkit-mask-image:radial-gradient(circle closest-side, #000 79%, transparent 81.5%); mask-image:radial-gradient(circle closest-side, #000 79%, transparent 81.5%); filter:drop-shadow(0 0 30px rgba(0,160,215,.45)); }
+.oxv { opacity:.88; filter:saturate(.72) hue-rotate(-6deg) brightness(1.08) contrast(.88) drop-shadow(0 0 40px rgba(0,160,215,.35)); -webkit-mask-image:radial-gradient(circle closest-side, #000 66%, rgba(0,0,0,.6) 76%, transparent 82%); mask-image:radial-gradient(circle closest-side, #000 66%, rgba(0,0,0,.6) 76%, transparent 82%); }
+.oxc { width:30%; } .oxc b { white-space:nowrap; font-size:clamp(18px, 1.7vw, 25px); }
+@media (min-width:761px) { .oxl span { white-space:nowrap; } }
+/* 手机排版通查（12-07） */
+.nwr { white-space:nowrap; }
+.jfy { text-align:justify; text-justify:inter-character; }
+main :is(h1, h2, h3, h4) { text-wrap:balance; }
+main :is(p, li, dd) { text-wrap:pretty; }
+.pill b { white-space:nowrap; }
+@media (max-width:760px) {
+  .adn blockquote { font-size:25px; }
+  .adn blockquote .qk { display:block; white-space:nowrap; }
+  .adns { gap:16px; } .adns img { width:80px; height:80px; }
+  .adns span { font-size:13.5px; }
+  .wk b, .wk h3, .wbx b, .wbx h3 { text-wrap:balance; }
+}

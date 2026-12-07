@@ -261,6 +261,14 @@
     if (history.replaceState) history.replaceState(null, '', '#' + id);
   });
 
+  /* ── 手机中文正文两端对齐：只处理本来左对齐的多行段落，不动居中文字 ── */
+  if (/^zh/.test(document.documentElement.lang) && matchMedia('(max-width:760px)').matches) {
+    $$('main p, main li > span, main li > p, main dd, main .adnb p').forEach(function (p) {
+      var cs = getComputedStyle(p); if (cs.display === 'inline') return;
+      if ((cs.textAlign === 'start' || cs.textAlign === 'left') && p.textContent.trim().length > 24) p.classList.add('jfy');
+    });
+  }
+
   /* ── 二级导航高亮 ── */
   var sub = $$('.subnav a');
   if (sub.length) {
