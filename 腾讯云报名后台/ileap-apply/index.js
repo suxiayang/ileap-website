@@ -105,7 +105,7 @@ async function handle(event, store, now) {
 function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function mailContent(doc) {
   const opt = [['微信号', doc.wechat], ['邮箱', doc.email], ['身份', doc.role], ['所在城市', doc.city], ['发展阶段', doc.stage], ['上市情况', doc.listed],
-    ['年营业收入', doc.revenue], ['员工规模', doc.staff], ['感兴趣的前沿方向', doc.labs], ['关注的创新议题', doc.focus], ['最关注的创新问题', doc.topic],
+    ['年营业收入', doc.revenue], ['融资阶段', doc.staff], ['感兴趣的前沿方向', doc.labs], ['正在面对的关键抉择', doc.focus], ['想带进 iLEAP 的真问题', doc.topic],
     ['了解渠道', doc.channel], ['推荐人', doc.referrer]].filter((r) => r[1]);
   const rows = [['姓名', doc.name], ['手机', doc.phone], ['企业', doc.company], ['职务', doc.title], ['行业', doc.industry]]
     .concat(opt, [['提交时间', doc.createdAtText], ['来源', doc.source]]);

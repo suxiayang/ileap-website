@@ -147,11 +147,11 @@ ADMIT = {
     "industries": ["Advanced manufacturing", "Electronics & IT", "New energy & materials", "Biomedicine & health", "Consumer & retail", "Construction & real estate", "Finance & investment", "Modern services", "Other"],
     "form": {
         "role": ["Founder / Chair", "CEO / President / General Manager", "Co-founder / Partner", "Senior executive", "Next-generation successor", "Other"],
-        "stage": ["Start-up", "Fast growth", "Mature and stable", "Transformation and upgrading"],
+        "stage": ["Under 3 years", "3–10 years", "10–20 years", "Over 20 years"],
         "listed": ["Listed", "Preparing to list", "Not listed"],
         "revenue": ["Under RMB 50 million", "RMB 50–100 million", "RMB 100–500 million", "RMB 500 million–1 billion", "RMB 1–5 billion", "Over RMB 5 billion"],
-        "staff": ["Under 100", "100–500", "500–1,000", "1,000–5,000", "Over 5,000"],
-        "focus": ["New products and technology directions", "New businesses and new sectors", "Applying AI in the company", "Industrial upgrading and smart manufacturing", "University–industry technology collaboration", "Going global", "Innovation organization and talent"],
+        "funding": ["Not raised", "Angel", "Series A", "Series B", "Series C and later", "Pre-IPO", "Other"],
+        "focus": ["Choosing a new sector", "Building new products", "Reshaping marketing and growth", "Upgrading manufacturing and operations", "Going global", "Organization and succession", "Other"],
         "channel": ["Referred by an iLEAP alumnus", "Friend or peer", "Innovation and Entrepreneurship Forum", "SUSTech or School WeChat account", "iLEAP website", "Media coverage", "Other"],
     },
 }

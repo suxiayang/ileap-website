@@ -347,13 +347,37 @@
     $$('.chip input[type=radio]', form).forEach(function (r) {
       r.addEventListener('click', function () { if (r.dataset.on === '1') { r.checked = false; r.dataset.on = ''; } else { $$('input[name="' + r.name + '"]', form).forEach(function (o) { o.dataset.on = ''; }); r.dataset.on = '1'; } });
     });
+    // 自绘下拉
+    function ddClose(d) { var b = $('.dd1b', d), l = $('.dd1l', d); b.setAttribute('aria-expanded', 'false'); l.hidden = true; d.classList.remove('open'); }
+    function othSync(scope, isOther) { var o = $('.oth', scope); if (!o) return; o.hidden = !isOther; if (isOther) o.focus(); else o.value = ''; }
+    $$('.dd1', form).forEach(function (d) {
+      var b = $('.dd1b', d), l = $('.dd1l', d), hid = $('input[type=hidden]', d), items = $$('li', l);
+      var multi = d.hasAttribute('data-multi'), ph = $('em', b).textContent;
+      function pickMulti(li) { li.setAttribute('aria-selected', li.getAttribute('aria-selected') === 'true' ? 'false' : 'true'); var on = items.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; }); hid.value = on.map(function (x) { return x.dataset.v; }).join('、'); $('em', b).textContent = on.length ? on.map(function (x) { return x.textContent; }).join('、') : ph; b.classList.toggle('has', on.length > 0); othSync(d, on.some(function (x) { return /^(其他|Other)$/.test(x.dataset.v); })); }
+      function pickItem(li) { if (multi) { pickMulti(li); return; } hid.value = li.dataset.v; $('em', b).textContent = li.textContent; b.classList.add('has'); b.classList.remove('bad'); items.forEach(function (x) { x.setAttribute('aria-selected', x === li ? 'true' : 'false'); }); ddClose(d); b.focus(); othSync(d, /^(其他|Other)$/.test(li.dataset.v)); }
+      b.addEventListener('click', function () { var open = l.hidden; $$('.dd1.open', form).forEach(ddClose); if (open) { l.hidden = false; d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); (items.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0] || items[0]).focus(); } });
+      items.forEach(function (li, k) {
+        li.addEventListener('click', function () { pickItem(li); });
+        li.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') { e.preventDefault(); (items[k + 1] || li).focus(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); (items[k - 1] || li).focus(); }
+          else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickItem(li); }
+          else if (e.key === 'Escape' || e.key === 'Tab') { ddClose(d); if (e.key === 'Escape') b.focus(); }
+        });
+      });
+    });
+    document.addEventListener('click', function (e) { $$('.dd1.open', form).forEach(function (d) { if (!d.contains(e.target)) ddClose(d); }); });
+    $$('.chips', form).forEach(function (fs) { if (!$('.oth', fs)) return; $$('input', fs).forEach(function (c) { if (/^(其他|Other)$/.test(c.value)) c.addEventListener('change', function () { othSync(fs, c.checked); }); }); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = $$('input,select,textarea', form).filter(function (el) { el.classList.remove('bad'); return !el.checkValidity(); });
+      $$('.dd1[data-req]', form).forEach(function (d) { var b = $('.dd1b', d); b.classList.remove('bad'); if (!$('input[type=hidden]', d).value) { b.classList.add('bad'); bad.push(b); } });
+      bad.sort(function (x, y) { return x.compareDocumentPosition(y) & 2 ? 1 : -1; });
       bad.forEach(function (el) { el.classList.add('bad'); });
       if (bad.length) { msg.className = 'fmsg'; msg.textContent = bad[0].name === 'phone' ? M.phone : bad[0].name === 'email' ? M.email : bad[0].name === 'agree' ? M.agree : M.req; bad[0].focus(); bad[0].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return; }
       var data = { lang: cfg.lang || 'zh' };
       new FormData(form).forEach(function (v, k) { v = String(v).trim(); if (!v) return; data[k] = data[k] ? data[k] + (M.join || '、') + v : v; });
+      Object.keys(data).forEach(function (k) { if (!/__other$/.test(k)) return; var base = k.replace(/__other$/, ''); if (data[base]) data[base] = data[base].replace(/(^|、)(其他|Other)(?=、|$)/, '$1其他：' + data[k]); delete data[k]; });
       var btn = $('button[type=submit]', form); btn.disabled = true; msg.className = 'fmsg'; msg.textContent = M.sending || '';
       function done() { form.reset(); form.hidden = true; var hd = $('.aphd'); if (hd) hd.hidden = true; if (donePane) { donePane.hidden = false; donePane.focus(); } window.scrollTo(0, 0); btn.disabled = false; }
       if (cfg.endpoint) {
