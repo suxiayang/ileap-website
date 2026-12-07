@@ -249,6 +249,18 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach(function (el) { io.observe(el); });
 
+  /* ── 页内锚点跳转：图片懒加载会让平滑滚动停错位置，滚动后再校正一次 ── */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1); if (!id) return; var t = document.getElementById(id); if (!t) return;
+    ev.preventDefault();
+    function off() { var n = $('#nav'), s = $('.subnav'); return (n ? n.offsetHeight : 64) + (s ? s.offsetHeight : 0) + 12; }
+    function y() { return t.getBoundingClientRect().top + pageYOffset - off(); }
+    scrollTo({ top: y(), behavior: reduce ? 'auto' : 'smooth' });
+    [650, 1300, 2000].forEach(function (ms) { setTimeout(function () { var d = t.getBoundingClientRect().top - off(); if (Math.abs(d) > 6) scrollTo({ top: y(), behavior: 'auto' }); }, ms); });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  });
+
   /* ── 二级导航高亮 ── */
   var sub = $$('.subnav a');
   if (sub.length) {

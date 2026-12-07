@@ -5274,25 +5274,25 @@ a.pgk:hover span { color:var(--sky); }
 .mq2t { display:flex; gap:44px; width:max-content; animation:mq 120s linear infinite; }
 .mq2r.rev .mq2t { animation-direction:reverse; animation-duration:140s; }
 .mq2:hover .mq2t { animation-play-state:paused; }
-.mg { width:132px; text-align:center; }
-.mg i { position:relative; display:block; width:96px; height:96px; margin:0 auto; border-radius:50%; background:center 22%/cover #0A3366; filter:grayscale(1) contrast(1.05) brightness(1.05); box-shadow:0 0 0 1px rgba(127,203,235,.35), 0 0 30px -6px rgba(0,160,215,.55); transition:filter .4s, box-shadow .4s, transform .4s; }
-.mg i::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(160deg, rgba(0,160,215,.55), rgba(6,38,80,.65)); mix-blend-mode:multiply; transition:opacity .4s; }
-.mg:hover i { filter:none; transform:scale(1.06); box-shadow:0 0 0 2px #7FCBEB, 0 0 40px -4px rgba(0,160,215,.8); } .mg:hover i::after { opacity:0; }
-.mg b { display:block; margin-top:14px; font-size:16px; color:#fff; }
-.mg span { display:block; margin-top:4px; font-size:12.5px; line-height:1.5; color:var(--pale); }
+.mtg { width:132px; text-align:center; }
+.mtg i { position:relative; display:block; width:96px; height:96px; margin:0 auto; border-radius:50%; background:center 22%/cover #0A3366; filter:grayscale(1) contrast(1.05) brightness(1.05); box-shadow:0 0 0 1px rgba(127,203,235,.35), 0 0 30px -6px rgba(0,160,215,.55); transition:filter .4s, box-shadow .4s, transform .4s; }
+.mtg i::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(160deg, rgba(0,160,215,.55), rgba(6,38,80,.65)); mix-blend-mode:multiply; transition:opacity .4s; }
+.mtg:hover i { filter:none; transform:scale(1.06); box-shadow:0 0 0 2px #7FCBEB, 0 0 40px -4px rgba(0,160,215,.8); } .mtg:hover i::after { opacity:0; }
+.mtg b { display:block; margin-top:14px; font-size:16px; color:#fff; }
+.mtg span { display:block; margin-top:4px; font-size:12.5px; line-height:1.5; color:var(--pale); }
 @media (max-width:1100px) { .admr2 { grid-template-columns:1fr 1fr; } .admr2 li, .admr2 li + li { padding:18px 16px 14px 0; border-left:0; border-bottom:1px solid rgba(127,203,235,.14); } }
 @media (max-width:760px) {
   .adm2h { grid-template-columns:1fr; gap:16px; }
   .admr2 { grid-template-columns:1fr; margin-top:30px; } .admr2 li, .admr2 li + li { padding:14px 0; }
-  .mq2 { margin-top:36px; gap:18px; } .mq2t { gap:22px; } .mg { width:108px; } .mg i { width:76px; height:76px; } .mg b { font-size:15px; } .mg span { font-size:12px; }
+  .mq2 { margin-top:36px; gap:18px; } .mq2t { gap:22px; } .mtg { width:108px; } .mtg i { width:76px; height:76px; } .mtg b { font-size:15px; } .mtg span { font-size:12px; }
 }
 @media (prefers-reduced-motion:reduce) { .mq2t { animation:none; } }
 .adk6 li { padding-bottom:58px; }
 .adk6 .fork { width:56%; height:30%; stroke:#CFE6F3; }
 @media (max-width:760px) { .adk6 li { padding-bottom:22px; } .adk6 .fork { opacity:.6; } }
-.mg i { filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.6) brightness(.92) contrast(1.05); }
-.mg i::after { display:none; }
-.mg:hover i { filter:none; }
+.mtg i { filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.6) brightness(.92) contrast(1.05); }
+.mtg i::after { display:none; }
+.mtg:hover i { filter:none; }
 /* 招生对象 v7：去卡片，细线三栏，紧凑 */
 .adw2 { padding:clamp(72px, 8vw, 112px) 0; }
 .adk6 { gap:0; margin-top:40px; border-top:1px solid var(--line); }
@@ -5308,11 +5308,11 @@ a.pgk:hover span { color:var(--sky); }
 @media (max-width:1100px) { .adk6 li:not(:nth-child(3n+1)), .adk6.n8 li:not(:nth-child(4n+1)) { padding-left:0; border-left:0; } .adk6 li:nth-child(even) { padding-left:24px !important; border-left:1px solid var(--line) !important; } }
 @media (max-width:760px) { .adk6 li, .adk6 li:nth-child(even) { padding:16px 0 !important; border-left:0 !important; } .adk6 svg.hdw { width:36px; height:36px; } .adk6 b { font-size:17px; padding-right:0; } }
 /* 导师头像：恢复自然色 */
-.mg i, .mg:hover i { filter:none; }
-.mg i { box-shadow:0 0 0 1px rgba(127,203,235,.35); background-color:#DCEBF6; }
-.mg:hover i { box-shadow:0 0 0 2px #7FCBEB; }
+.mtg i, .mtg:hover i { filter:none; }
+.mtg i { box-shadow:0 0 0 1px rgba(127,203,235,.35); background-color:#DCEBF6; }
+.mtg:hover i { box-shadow:0 0 0 2px #7FCBEB; }
 .adk6 li, .adk6 li:hover { grid-template-rows:auto auto; align-content:start; } .adk6 svg.hdw { grid-row:1 / span 2; align-self:start; } .adk6 span { grid-column:2; }
-.mq2 { padding:14px 0 10px; } .mq2r { overflow:visible; } .mg:hover i { transform:none; }
+.mq2 { padding:14px 0 10px; } .mq2r { overflow:visible; } .mtg:hover i { transform:none; }
 /* 招生对象 v8（12-07，方案 A）：左身份，右抉择 */
 .adw3 { padding:clamp(72px, 8vw, 112px) 0; }
 .adw3g { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.25fr); gap:clamp(40px, 6vw, 96px); align-items:start; }
@@ -5397,3 +5397,5 @@ a.pgk:hover span { color:var(--sky); }
   .adnsig span { font-size:28px; }
 }
 .adnb .nw { display:inline-block; } .adnb p:first-child { text-wrap:wrap; } .adn blockquote em.adnh { background:linear-gradient(90deg, #0072B1, #00A0D7); -webkit-background-clip:text; background-clip:text; }
+.adnb p:not(:first-child):not(.adnsig) { text-align:justify; text-justify:inter-character; }
+@media (max-width:420px) { .about-mission h2, #mission h2 { font-size:clamp(26px, 7.4vw, 32px); } }
