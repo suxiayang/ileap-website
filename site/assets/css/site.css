@@ -5358,3 +5358,18 @@ a.pgk:hover span { color:var(--sky); }
   .adid2 { margin-top:40px; } .adid2 ol { grid-template-columns:1fr; } .adid2 li, .adid2 li + li { padding:12px 0; border-bottom:1px solid var(--line); } .adid2 span { font-size:16px; }
 }
 .adid2 { grid-template-columns:110px 1fr; } .adid2 span { font-size:16px; text-wrap:balance; } .adid2 li { padding-right:16px; } .adid2 li + li { padding-left:16px; }
+/* 招生对象：恢复原排版，只做视觉优化（12-07） */
+.adw { position:relative; overflow:hidden; }
+.adw::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(0,114,177,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(0,114,177,.055) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(70% 80% at 85% 20%, #000, transparent 75%); mask-image:radial-gradient(70% 80% at 85% 20%, #000, transparent 75%); pointer-events:none; }
+.adw::after { content:""; position:absolute; right:-12%; top:-25%; width:60%; height:80%; background:radial-gradient(closest-side, rgba(0,160,215,.14), transparent); pointer-events:none; }
+.adw .wrap { position:relative; z-index:1; }
+.adwf img { border-radius:18px; box-shadow:0 28px 60px -30px rgba(0,70,135,.45), 0 0 0 1px rgba(0,114,177,.12); }
+.adwf figcaption { display:flex; align-items:center; gap:10px; } .adwf figcaption::before { content:""; width:18px; height:1px; background:#0072B1; }
+.adak li { position:relative; border-top:0 !important; border-bottom:0 !important; }
+.adak li::after { content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:linear-gradient(90deg, rgba(0,114,177,.35), rgba(0,114,177,.08)); }
+.adak li::before { content:""; position:absolute; left:0; bottom:0; height:2px; width:0; background:linear-gradient(90deg, #00A0D7, #7FCBEB); transition:width .5s cubic-bezier(.2,.8,.2,1); z-index:1; }
+.adak li:hover::before { width:100%; }
+.adak li:hover b { color:#0072B1; }
+.adak b { transition:color .3s; }
+.adwr { margin-top:34px; }
+.adwr li::before { width:7px !important; height:7px !important; border-radius:50% !important; background:#00A0D7 !important; box-shadow:0 0 0 4px rgba(0,160,215,.15); }
