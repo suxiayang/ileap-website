@@ -7,3 +7,6 @@ site/en/_t_*.html
 build/tools/cropr
 build/tools/whiten
 build/tools/bands
+# 部署包与公众号素材不进仓库
+iLEAP官网部署包.zip
+site/assets/wx/

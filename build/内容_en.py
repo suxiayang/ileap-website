@@ -7,7 +7,7 @@ SITE = {
     "theme": "Developing entrepreneurs’ judgment for an era of technological change",
     "goal": "To build entrepreneurs' ability to see shifts ahead, reframe the question and move first to drive innovation in their companies amid technological and market change.",
     "mission": "Developing entrepreneurs’ judgment for an era of technological change",
-    "era": "AI makes answers cheap. Asking good questions and making your own judgment become scarce.",
+    "era": "AI makes answers cheap. Asking good questions and forming your own judgment become scarce.",
     "idea": "Bring a question. Keep re-asking it all year.",
     "peers": "At iLEAP, scientists and industry experts take you into the frontier; and before one another&rsquo;s questions, every entrepreneur is a learner as well as an adviser and challenger to others.",
     "value": "For a year, bring a real problem your company is facing into the classroom and to the front lines of research and industry. Scientists, industry experts and cross-industry peers each look at the same question from a different angle; your thinking deepens, the question gets sharper, and your own judgment takes shape.",
@@ -31,7 +31,7 @@ MANIFESTO = ["Technology cycles and industry landscapes are being rewritten ever
 
 VALUES = [
     ("01", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
-    ("02", "Critical Thinking", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
+    ("02", "Independent Judgment", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
     ("03", "Openness", "开放跨界", "net", "Stepping beyond the limits of one industry's experience: scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
     ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' key decisions, organization and new businesses."),
 ]
@@ -44,7 +44,7 @@ CROSS = [("Science", "Frontier research", "Labs and scientists", "Meet front-lin
          ("Industry", "Industry ecosystem", "Guangdong–Hong Kong–Macao Greater Bay Area", "Rooted in one of the world's leading advanced-manufacturing and supply-chain hubs, close to real applications and partners."),
          ("Education", "Innovation education", "Cross-disciplinary courses and mentors", "Breaking down barriers between science and business, turning technology insight into corporate strategy.")]
 
-POSITION = [("Aim", "Innovation decision-making", "For experienced entrepreneurs: seeing shifts ahead, reframing the question and moving first on innovation."),
+POSITION = [("Aim", "Judgment for entrepreneurs", "For experienced entrepreneurs: seeing shifts ahead, reframing the question and moving first on innovation."),
             ("Knowledge source", "From labs and industry", "Scientists and industry experts lead together, taking discussions from the classroom into industry chains and company sites."),
             ("Way of learning", "A real project all year", "The curriculum is organized around key decisions; cross-industry groups work on real company problems all year.")]
 
@@ -129,7 +129,7 @@ GALLERY = [("合影_全体合影.jpg", "Alumni group photo", "cohort"), ("毕业
 GALLERY_TAGS = [("all", "All"), ("cohort", "Cohorts"), ("class", "Classroom"), ("field", "Field study"), ("global", "Global"), ("life", "Community life")]
 
 ADMIT = {
-    "facts": [("Starts", "April 2027"), ("Duration", "1 year"), ("Location", "SUSTech and industry sites"), ("Tuition", "RMB 198,000 per person"), ("Certificate", "<span>Complete the program and receive</span> <span>a SUSTech certificate of completion</span>")],
+    "facts": [("Starts", "April 2027"), ("Duration", "1 year"), ("Location", "SUSTech and industry sites"), ("Tuition", "RMB 198,000"), ("Certificate", "<span>Complete the program and receive</span> <span>a SUSTech certificate of completion</span>")],
     "who": ["Founders, chairs, CEOs and others at the helm", "Next-generation successors who are taking over, or about to take over, the business", "Senior executives leading new-business growth or R&D and innovation"],
     "steps": ["Apply online", "Eligibility review", "Admission interview", "Admission decision", "Enrollment"],
     "faq": [("How is iLEAP different from an EMBA or other executive programs?", "Traditional EMBA and executive programs mainly teach established management knowledge and historical cases in a structured way. iLEAP focuses on new variables that have no standard answers yet: how to read the patterns of technological change, and how to make the critical choices as industries are reshaped. As the flagship program for entrepreneurs hosted by the SUSTech School of Innovation and Entrepreneurship, iLEAP draws on SUSTech&rsquo;s research at the source and the industrial heartland of the Guangdong-Hong Kong-Macao Greater Bay Area, and places learning where technology and industry actually happen: leading scientists explain where the underlying technologies are heading; industry experts take you deep into tech companies, pilot plants and production lines, from lab principles all the way to mass production; leading entrepreneurs reflect in depth on their own judgments, gains and losses at critical moments. Your classmates are business leaders from across industries. Each brings a real question their company faces now; together you challenge one another and co-create projects around the real choices of technological change, breaking through blind spots as different perspectives collide."),
@@ -252,7 +252,7 @@ LAB_DETAIL = {
 }
 
 # Program page: the three layers and hands-on workshops
-LAYERS = [("Course modules", "Five classroom modules, taught and discussed with scholars and entrepreneurs, narrowing from the big picture down to company decisions and building a framework for judgment of your own.", "#core"),
+LAYERS = [("Course modules", "Five classroom modules, taught and discussed with scholars and leading entrepreneurs, narrowing from the big picture down to company decisions and building a framework for judgment of your own.", "#core"),
           ("Frontier Lab", "Led jointly by leading scientists and industry experts, each Lab takes one frontier field from the underlying technology to tech companies, pilot plants and production lines, building understanding of the field and judgment about it.", "#lab"),
           ("Hands-on co-creation", "Each cross-industry group works all year on one member company&rsquo;s real project, supported by hands-on workshops and by research, industry, capital, service and policy resources.", "#project")]
 WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment teams take real projects apart and give you hands-on time with AI tools, so you can judge the priorities, organizational fit and payback of AI investment."),
