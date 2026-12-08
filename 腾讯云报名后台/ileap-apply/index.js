@@ -104,7 +104,7 @@ async function handle(event, store, now) {
 // 发信失败只记日志，不影响报名结果。
 function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function mailContent(doc) {
-  const opt = [['微信号', doc.wechat], ['邮箱', doc.email], ['身份', doc.role], ['所在城市', doc.city], ['发展阶段', doc.stage], ['上市情况', doc.listed],
+  const opt = [['微信号', doc.wechat], ['邮箱', doc.email], ['身份', doc.role], ['所在城市', doc.city], ['成立时间', doc.stage], ['上市情况', doc.listed],
     ['年营业收入', doc.revenue], ['融资阶段', doc.staff], ['感兴趣的前沿方向', doc.labs], ['正在面对的关键抉择', doc.focus], ['想带进 iLEAP 的真问题', doc.topic],
     ['了解渠道', doc.channel], ['推荐人', doc.referrer]].filter((r) => r[1]);
   const rows = [['姓名', doc.name], ['手机', doc.phone], ['企业', doc.company], ['职务', doc.title], ['行业', doc.industry]]

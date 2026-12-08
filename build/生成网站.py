@@ -338,7 +338,7 @@ def home():
 <div class="hsp" aria-hidden="true"></div><div class="hcta rv" style="--d:560ms"><a class="pill" href="admissions.html"><b>{t("2027 年入学", "2027 entry")}</b>{t("申请开启", "Applications open")}<span>{ico("arrow")}</span></a></div></div>
 <div class="wrap hfoot"><span><u>I</u>nsight</span><span><u>I</u>nquiry</span><span><u>I</u>nitiative</span><img class="hco" src="assets/img/brand/sustech_eic_white_trim.png" alt="{S["org"]}"><span class="sc">{t("向下探索", "Scroll")}<i></i></span></div></section>
 
-<section class="dark mfs"><video class="mfv" muted loop playsinline preload="none" poster="assets/video/reel.jpg" data-src="assets/video/reel.mp4" aria-hidden="true"></video><div class="wrap"><div class="lab rv">{t("Why Judgment · 时代之问", "Why judgment")}</div><h2 class="mfh rv">{t("为什么是判断力", "Why judgment, why now")}</h2><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MISSION_TEXT[:3])}</div></div></section>
+<section class="dark mfs"><video class="mfv" muted loop playsinline preload="none" poster="assets/video/reel.jpg" data-src="assets/video/reel.mp4?v=5" aria-hidden="true"></video><div class="wrap"><div class="lab rv">{t("Why Judgment · 时代之问", "Why judgment")}</div><h2 class="mfh rv">{t("为什么是判断力", "Why judgment, why now")}</h2><div class="mf" id="mf">{"".join(f"<p>{words(x)}</p>" for x in C.MISSION_TEXT[:3])}</div></div></section>
 
 <section class="light"><div class="wrap">{sh(t("Our Philosophy · 理念", "Our philosophy"), t("三个 I，<br>汇成一次 LEAP", "Three I&rsquo;s,<br>one LEAP"), t("iLEAP 的理念写在名字里：洞察变化，重新定义问题，在不确定中率先行动。", "The iLEAP philosophy is in its name: see the shifts, reframe the question, move first amid uncertainty."), True)}
 <div class="ig3">{iii_cards}</div></div></section>
@@ -830,7 +830,7 @@ def admissions():
     fee_note = notes["fee"]
     cell = lambda k, cls="", extra="", pre="": f'<div class="adf {cls} rv"><em>{F[k][0]}</em>{pre}<b>{F[k][1]}</b>{extra}</div>'
     facts = cell("fee", "big", f"<p>{fee_note}</p>") + cell("cert", "big")
-    sdesc = t(["在线提交报名申请表，写下你想带来的问题", "项目办公室进行资格审核", "项目团队安排入学面试", "通过后发出录取通知，按通知办理缴费与入学手续", "2027 年 4 月开学，组成跨行业小组，确定小组课题"],
+    sdesc = t(["在线提交报名申请表，写下你想带来的问题", "项目办公室进行资格审核", "项目团队安排入学面试", "通过后发出录取通知，<br class=\"mbr\">按通知办理缴费与入学手续", "2027 年 4 月开学，<br class=\"mbr\">组成跨行业小组，确定小组课题"],
               ["Submit the application form online and tell us the question you want to bring", "The program office reviews eligibility", "The program team arranges an admission interview", "An offer follows; complete payment and enrollment as notified", "Program starts April 2027; groups form and choose their projects"])
     steps = "".join(f'<li class="rv" style="--d:{i*110}ms"><i>{doodle(f"s{i+1}", "hdw")}</i><b><small>0{i+1}</small>{tt}</b><p>{sdesc[i]}</p></li>' for i, tt in enumerate(A["steps"]))
     # 你面对的抉择：课题方向即企业家正在面对的五类关键抉择
