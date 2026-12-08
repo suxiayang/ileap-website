@@ -10,3 +10,5 @@ build/tools/bands
 # 部署包与公众号素材不进仓库
 iLEAP官网部署包.zip
 site/assets/wx/
+# 云函数代码与配置步骤只留本地，不进公开仓库
+腾讯云报名后台/
