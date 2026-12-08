@@ -5548,3 +5548,4 @@ main :is(p, li, dd) { text-wrap:pretty; }
 @media (max-width:760px) { main p, main li, main dd { text-wrap:wrap; } }  /* iOS：均衡换行与两端对齐叠加会拉开字距 */
 .burger { flex:none; }
 @media (max-width:760px) { .nav > .wrap, .nav .wrap { width:calc(100% - 36px); } }
+.dlbs { display:inline-flex; flex-wrap:wrap; gap:10px 28px; align-items:center; }
