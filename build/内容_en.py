@@ -33,7 +33,7 @@ VALUES = [
     ("01", "Embrace Change", "拥抱变化", "wave", "Technology cycles and industries are being rewritten faster than ever. We treat change as the norm and keep updating what we know, rather than being held back by past experience."),
     ("02", "Independent Judgment", "独立判断", "ticks", "There are no model answers. We train the judgment to weigh opportunity, risk and timing under uncertainty."),
     ("03", "Openness", "开放跨界", "net", "Stepping beyond the limits of one industry's experience: scientists, entrepreneurs and investors talk as equals, bringing different industries' views to bear on one real problem."),
-    ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' key decisions, organization and new businesses."),
+    ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' key decisions, organization and new businesses.")
 ]
 
 III = [("Insight", "洞察", "Seeing", "See the shifts others have yet to see", "Understand the deeper shifts in technology, markets and industries, and see ahead to the directions that matter for your company's future."),
@@ -110,10 +110,10 @@ PEOPLE = {
     "biz": ("Business Leaders & Investors", [
         ("Li Wei", "", "厉伟.png", "Founding Partner, Songhe Capital"), ("Ma Weihua", "", "马蔚华.png", "Former President, China Merchants Bank"),
         ("Ning Gaoning", "", "宁高宁.jpeg", "Former Chairman, Sinochem"), ("Qin Xiao", "", "秦晓.jpeg", "Former Chairman, China Merchants Group"),
-        ("Song Zhiping", "", "宋志平.png", "Former Chairman, CNBM and Sinopharm"), ("Wang Boming", "", "王波明.jpeg", "Former Editor-in-Chief, Caijing Magazine"),
-        ("Wang Shi", "", "王石.jpeg", "Founder, Vanke"), ("Zhu Yunlai", "", "朱云来.png", "Former President, CICC")]),
+        ("Song Zhiping", "", "宋志平.png", "Former Chairman, CNBM and Sinopharm"), ("Wang Boming", "", "王波明.jpeg", "Former Editor-in-Chief, Caijing Magazine")
+        ]),
     "pol": ("Economists, Policy Experts & Scholars", [
-        ("Fu Ying", "", "傅莹.jpeg", "Former Vice Minister of Foreign Affairs"), ("Hai Wen", "", "海闻.jpeg", "Founding Dean, Peking University HSBC Business School"),
+        ("Hai Wen", "", "海闻.jpeg", "Founding Dean, Peking University HSBC Business School"),
         ("Jin Li", "", "金李.png", "Vice President and Chair Professor of Finance, SUSTech"), ("David Daokui Li", "", "李稻葵.png", "Professor of Economics, Tsinghua University"),
         ("Lawrence J. Lau", "", "刘遵义.jpeg", "Former Vice-Chancellor, The Chinese University of Hong Kong"), ("Peng Kaiping", "", "彭凯平.png", "Psychologist; Professor, Tsinghua University"),
         ("Tu Guangshao", "", "屠光绍.jpeg", "Former Executive Vice Mayor of Shanghai"), ("Zhang Weiying", "", "张维迎.jpeg", "Professor of Economics, Peking University"),
@@ -166,7 +166,7 @@ MODULE_DETAIL = [
     ("Before committing resources, participants map the technology roadmap and path to commercialization, weighing maturity, engineering difficulty, cost and return to reach a well-grounded investment decision.",
      ["Which technology route should we take, and how far is it from commercialization?", "Where are the hard problems in feasibility and engineering?", "How much should we invest, when, and how do we judge the return?"]),
     ("Keeping innovation moving inside the company: adapting organization and mechanisms, allocating technology investment and strategic resources, and governing the relationship between new and core businesses.",
-     ["How can structure, talent and incentives sustain innovation?", "How should tech investments be valued and strategic resources allocated?", "How do new businesses and the core business work together, and how is transformation governed?"]),
+     ["How can structure, talent and incentives sustain innovation?", "How should tech investments be valued and strategic resources allocated?", "How do new businesses and the core business work together, and how is transformation governed?"])
 ]
 
 # Frontier Lab detail pages (entrepreneur's view)
@@ -503,5 +503,5 @@ LENS = [
     ["How does a university partnership get past the signing?", "What is the slowest step from sample to delivery?", "How much budget goes to directions you cannot yet see?", "Can your structure keep up with where you want to go?", "How short is the decision chain at the fastest companies?", "Do new ideas come from customers or from the lab?", "How do you treat the person who led a failed project?", "How do you get the front line to speak up with ideas?"],
     ["Where are the limits of large models today?", "Is your data clean and rich enough to support a model?", "What metric measures the return on AI?", "Will AI redraw the division of labour in your industry?", "Which peers have already pulled ahead with AI?", "Which step, handed to AI, will customers notice first?", "Pilot one department, or roll out company-wide?", "What did the people AI freed up go on to do?"],
     ["Will your technology hit patent walls abroad?", "How much must the product change for overseas standards?", "Spend first on channels, or on a factory?", "Amid geopolitical shifts, which windows are still open?", "Who do local customers usually buy from?", "In another country, is it still the same use case?", "Hire locals, or send your own people?", "Where did we pay the most on our first move abroad?"],
-    ["Who in your company speaks the scientists' language?", "Is management the only path for top engineers?", "How will outside capital change the way you decide?", "Does the next generation still share the vision?", "What did smooth successions get right?", "Do younger teams see the same customer you do?", "When do you step back and let the new team decide?", "When two generations disagree, who has the final say?"],
+    ["Who in your company speaks the scientists' language?", "Is management the only path for top engineers?", "How will outside capital change the way you decide?", "Does the next generation still share the vision?", "What did smooth successions get right?", "Do younger teams see the same customer you do?", "When do you step back and let the new team decide?", "When two generations disagree, who has the final say?"]
 ]

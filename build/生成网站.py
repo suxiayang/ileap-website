@@ -133,7 +133,7 @@ def mega(h):
     def mi(k, u, x, d, tag=None): return f'<a class="mi" href="{u}" style="--k:{k}"><i>{tag or f"{k+1:02d}"}</i><span><b>{x}</b><em>{d}</em></span></a>'
     if h == "about.html":
         ds = [C.SITE["mission"] if L == "zh" else "Judgment for an era of technological change", t("洞察、追问、行动，汇成一次 LEAP", "Insight, inquiry, initiative: one LEAP"), t("科研、产业与创新教育的交汇处", "Where research, industry and education meet"),
-              t("南科大携手法国巴黎 HEC 共同发起", "Founded by SUSTech with HEC Paris, France")]
+              t("南科大携手法国巴黎 HEC 商学院共同发起", "Founded by SUSTech with HEC Paris, France")]
         ak = ["mission", "name", "position", "history"]
         inner = '<div class="mgl mgl2">' + "".join(mi(k, u, x, ds[k], doodle(ak[k])) for k, (u, x) in enumerate(M[h][0][1])) + '</div>'
         return f'<div class="dd mg"><div class="ddi">{inner}</div></div>'
@@ -402,7 +402,7 @@ def about():
     # 历程：三期，每一期多接入一层资源
     hrows = "".join(f'''<button class="a2hi{" on" if i == 2 else ""}" data-i="{i}" data-hit><span class="a2hn" aria-hidden="true">0{i+1}</span><em>{p}</em><h3>{tt}</h3><img class="a2him" src="assets/img/{img}" alt="" loading="lazy"><p>{d}</p><span class="a2hk">{"".join(f'<i{" class=n" if k == i else ""}>{x}</i>' for k, x in enumerate(C.HIST_CHIPS[:i+1]))}</span></button>''' for i, (p, tt, d, img) in enumerate(C.HISTORY))
     himgs = "".join(f'<img class="{"on" if i == 2 else ""}" data-i="{i}" src="assets/img/{img}" alt="{tt}" loading="lazy">' for i, (p, tt, d, img) in enumerate(C.HISTORY))
-    # 发展历程：只讲起源（用户 2026-12-07）：南科大创新创业学院携手巴黎 HEC 共同发起，松禾资本鼎力支持；不按第一至第三期展开
+    # 发展历程：只讲起源（用户 2026-12-07）：南科大创新创业学院携手法国巴黎 HEC 商学院共同发起，松禾资本鼎力支持；不按第一至第三期展开
     ORIG = [("brand/sustech_eic_trim.png", t("南方科技大学创新创业学院", "SUSTech School of Innovation and Entrepreneurship"), t("发起 · 强劲的科研实力", "Founder · research strength")),
             ("partners/hec.png", t("法国巴黎 HEC 商学院", "HEC Paris, France"), t("共同发起 · 顶级商学院的教育理念", "Co-founder · leading business education")),
             ("partners/gpcp.png", t("松禾资本", "Green Pine Capital Partners"), t("鼎力支持 · 逾二十年硬科技投资经验", "Supporter · 20+ years of deep-tech investing"))]
@@ -420,7 +420,7 @@ def about():
 <section class="light a2p" id="position"><div class="wrap">{sh(t("Where We Stand · 定位", "Where We Stand"), t("在科研、产业与<br>创新教育的交汇处", "Where research, industry<br>and innovation education meet"), "", True)}
 <div class="a2pg rv" data-sw>{venn}<div class="a2pl">{plist}</div></div></div></section>
 
-<section class="light a3o" id="history"><div class="wrap">{sh(t("Our Origins · 发展历程", "Our Origins"), t("由南科大携手法国巴黎 HEC<br>共同发起", "Founded by SUSTech<br>together with HEC Paris, France"))}
+<section class="light a3o" id="history"><div class="wrap">{sh(t("Our Origins · 发展历程", "Our Origins"), t("由南科大携手<br>法国巴黎 HEC 商学院共同发起", "Founded by SUSTech<br>together with HEC Paris, France"))}
 <div class="a3og"><figure class="rv"><img src="assets/img/brand/campus_wide.jpg" alt="{t("南方科技大学校园", "SUSTech campus")}" loading="lazy" width="1500" height="844"></figure>
 <div class="a3ot"><p class="rv" style="--d:100ms">{t("南方科技大学创新创业学院携手法国巴黎 HEC 商学院共同发起 iLEAP 企业家培养计划，并获得松禾资本鼎力支持。项目依托南科大强劲的科研实力，融合中外顶级商学院的教育理念，借鉴松禾资本在硬科技领域逾二十年的投资经验，让前沿科学、商学教育与产业实战在这里交汇。", "The SUSTech School of Innovation and Entrepreneurship founded the iLEAP Business Leaders Program together with HEC Paris, with strong support from Green Pine Capital Partners. It draws on SUSTech&rsquo;s research strength, blends the educational thinking of leading business schools in China and abroad, and learns from Green Pine&rsquo;s more than twenty years of deep-tech investing, bringing frontier science, business education and industry practice together.")}</p>
 <ul class="a3ol">{orig}</ul></div></div></div></section>'''
