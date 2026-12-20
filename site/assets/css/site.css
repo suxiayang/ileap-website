@@ -5567,13 +5567,14 @@ main :is(p, li, dd) { text-wrap:pretty; }
 .mt16 { padding:clamp(64px, 9vh, 110px) 0; }
 .mth { display:flex; align-items:baseline; justify-content:space-between; gap:24px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid var(--line); }
 .mth strong { font-size:clamp(26px, 2.6vw, 36px); font-weight:600; color:var(--brand); letter-spacing:.02em; } .mth span { font-size:15px; color:var(--ink); }
-.mtgd { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:52px 28px; margin-top:48px; align-items:start; }
+.mtgd { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:44px 28px; margin-top:44px; align-items:start; }
 .pc.mtc { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; align-self:start; padding:0; background:none; border-radius:0; text-align:center; box-shadow:none; }
 .pc.mtc:hover { transform:none; box-shadow:none; }
-.pc.mtc u { display:block; width:min(100%, 200px); aspect-ratio:1; border-radius:50%; background:center 22% / cover no-repeat #DCEBF6; text-decoration:none; box-shadow:0 0 0 1px var(--line); transition:transform .5s var(--ease); }
+.pc.mtc u { display:block; width:min(100%, 132px); aspect-ratio:1; border-radius:50%; background:center 22% / cover no-repeat #DCEBF6; text-decoration:none; box-shadow:0 0 0 1px var(--line); transition:transform .5s var(--ease); }
 .pc.mtc:hover u { transform:scale(1.04); }
-.pc.mtc b { display:block; margin-top:20px; font-size:22px; letter-spacing:.06em; color:var(--brand); }
+.pc.mtc b { display:block; margin-top:16px; font-size:20px; letter-spacing:.06em; color:var(--brand); }
 .pc.mtc em { display:block; width:22px; height:2px; margin:10px auto; background:var(--sky); }
 .pc.mtc span { display:block; margin:0; max-width:18em; font-size:15px; line-height:1.65; color:var(--ink); text-wrap:balance; }
 @media (max-width:1000px) { .mtgd { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
 @media (max-width:640px) { .mtgd { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:32px 14px; } .pc.mtc b { font-size:19px; margin-top:14px; } .pc.mtc span { font-size:13.5px; } }
+@media (max-width:640px) { .pc.mtc u { width:min(100%, 104px); } }
