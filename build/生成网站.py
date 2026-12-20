@@ -156,7 +156,7 @@ def mega(h):
         inner = '<div class="mgl">' + "".join(mi(k, u, x, ds[k]) for k, (u, x) in enumerate(M[h][0][1])) + '</div>'
         return f'<div class="dd mg"><div class="ddi">{inner}</div></div>'
     if h == "faculty.html":
-        ds = [t("一张持续生长的专家网络", "A network that keeps growing"), t("院士科学家、领军企业家与战略学者", "Scientists, business leaders and scholars"), t("每类师资在三条研修主线中的角色", "Who leads and who contributes, across the program")]
+        ds = [t("一张持续生长的专家网络", "A network that keeps growing"), t("领军科学家、企业家与战略学者", "Leading scientists, entrepreneurs and strategists"), t("每类师资在三条研修主线中的角色", "Who leads and who contributes, across the program")]
         inner = '<div class="mgl">' + "".join(mi(k, u, x, ds[k]) for k, (u, x) in enumerate(M[h][0][1])) + '</div>'
         return f'<div class="dd mg"><div class="ddi">{inner}</div></div>'
     return ''
@@ -349,7 +349,7 @@ def home():
 <div class="rail" data-rail><div class="rtrack">{lab_rail}</div></div>
 <div class="wrap rctl"><button class="rb" data-dir="-1" aria-label="{t("上一个", "Previous")}">{ico("arrow")}</button><button class="rb" data-dir="1" aria-label="{t("下一个", "Next")}">{ico("arrow")}</button><a class="lnk" href="lab.html">{t("全部研学方向", "All Lab directions")}</a></div></section>
 
-<section class="paper mqs mql"><div class="wrap">{sh(t("Mentors · 导师与专家网络", "Mentors"), t("与领军科学家、企业家<br>和战略学者同行", "Learn alongside leading scientists,<br>entrepreneurs and strategists"), t("科学家、战略学者与实战企业家深度协同，按研修主题与小组课题动态匹配。", "Scientists, strategists and seasoned entrepreneurs work together, matched to each module and each group's project."), True)}</div>
+<section class="paper mqs mql"><div class="wrap">{sh(t("Mentors · 导师与专家网络", "Mentors"), t("与领军科学家、企业家<br>和战略学者同行", "Learn alongside leading scientists,<br>entrepreneurs and strategists"), t("我们将结合学员的课题邀请导师，他们来自前沿实验室、领军企业、战略咨询机构与投资机构等，其中部分导师将担任课题导师，带领小组完成全年课题。", "We invite mentors to fit our participants&rsquo; projects. They come from frontier laboratories, leading companies, strategy consultancies and investment firms; some serve as project mentors, guiding a group through its year-long project."), True)}</div>
 <div class="mq" aria-hidden="true"><div class="mqt">{mq}{mq}</div></div>
 <div class="wrap"><a class="btn" href="faculty.html">{t("查看导师与专家", "Meet the mentors")} {ico("arrow")}</a></div></section>
 
@@ -756,7 +756,7 @@ def network_block():
 
 def faculty():
     def dot(v): return f'<td><i class="{"f" if v == 2 else "h"}" title="{t("主导负责", "Leads") if v == 2 else t("深度协同", "Contributes")}"></i></td>'
-    body = phero(t("Mentors · 导师与专家", "Mentors"), t("汇聚院士科学家、<br>领军企业家与战略思想资源", "Academicians, business leaders<br>and strategic thinkers"), t("科学家、战略学者与实战企业家深度协同，按研修主题与小组课题动态匹配。", "Scientists, strategists and seasoned entrepreneurs work together, matched to each module and each group's project."), None, "converge") + f'''
+    body = phero(t("Mentors · 导师与专家", "Mentors"), t("与领军科学家、企业家<br>和战略学者同行", "Learn alongside leading scientists,<br>entrepreneurs and strategists"), t("我们将结合学员的课题邀请导师，他们来自前沿实验室、领军企业、战略咨询机构与投资机构等，其中部分导师将担任课题导师，带领小组完成全年课题。", "We invite mentors to fit our participants&rsquo; projects. They come from frontier laboratories, leading companies, strategy consultancies and investment firms; some serve as project mentors, guiding a group through its year-long project."), None, "converge") + f'''
 {network_block()}
 <section class="roles2" id="roles" style="--t-lead:'{t("主导", "Leads")}';--t-co:'{t("协同", "Contributes")}'"><div class="wrap">{sh(t("Roles · 师资体系", "Roles"), t("科学家、战略学者<br>与实战企业家深度协同", "Scientists, strategists<br>and entrepreneurs, together"), t("点选或等待轮播，查看每类师资在三条研修主线中的角色。", "Select a role, or let it cycle, to see where each type of mentor leads and contributes."), True)}
 <div class="rg"><ol class="rlist" role="tablist">{"".join(f'<li><button class="rb2{" on" if i == 0 else ""}" data-v="{",".join(map(str, vs))}" role="tab" aria-selected="{"true" if i == 0 else "false"}"><i>0{i+1}</i><span><b>{r}</b><em>{d}</em></span><u></u></button></li>' for i, (r, d, vs) in enumerate(C.FACULTY_ROLES))}</ol>
@@ -766,7 +766,7 @@ def faculty():
 <div class="lg3"><span><i class="s"></i>{t("主导负责", "Leads")}</span><span><i class="d"></i>{t("深度协同", "Contributes")}</span></div>
 <p class="note">{t("导师与嘉宾将结合研修主题与小组课题动态匹配邀请。", "Mentors and guest speakers are invited according to each module and each group&rsquo;s project.")}</p></div></section>
 <dialog class="pmodal" id="pmodal"><button class="mclose" aria-label="{t("关闭", "Close")}">{ico("close")}</button><div class="pmi"></div><div class="pmt"><span></span><h3></h3><p></p></div></dialog>'''
-    page("faculty.html", t("导师与专家", "Mentors"), t("iLEAP 导师与专家网络：院士科学家、领军企业家与经济、政策与人文学者。", "The iLEAP mentor network: academicians, business leaders, and economists, policy experts and scholars."), body)
+    page("faculty.html", t("导师与专家", "Mentors"), t("iLEAP 导师与专家：与领军科学家、企业家和战略学者同行。", "iLEAP mentors: learn alongside leading scientists, entrepreneurs and strategists."), body)
 
 # ════════════════ 社群 ════════════════
 def community():

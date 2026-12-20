@@ -104,13 +104,13 @@ PEOPLE = {
         ("Wang Songling", "", "王松灵.jpeg", "Academician, Chinese Academy of Sciences; Dean, SUSTech School of Medicine"),
         ("Xie Kechang", "", "谢克昌.jpeg", "Former Vice President, Chinese Academy of Engineering"),
         ("Chang Hsin-kang", "", "张信刚.jpeg", "International Fellow, Royal Academy of Engineering"),
-        ("Zhang Ya-Qin", "", "张亚勤.jpeg", "Foreign Member, Chinese Academy of Engineering"),
+        ("Zhang Ya-Qin", "", "张亚勤.jpeg", "Foreign Member, Chinese Academy of Engineering; Dean, Institute for AI Industry Research, Tsinghua University"),
         ("Zhao Baisong", "", "赵柏松.png", "Director, Cell and Gene Therapy Research Center, SUSTech"),
         ("Zhao Tianshou", "", "赵天寿.jpeg", "Academician, Chinese Academy of Sciences; Chair Professor, SUSTech")]),
     "biz": ("Business Leaders & Investors", [
         ("Li Wei", "", "厉伟.png", "Founding Partner, Songhe Capital"), ("Ma Weihua", "", "马蔚华.png", "Former President, China Merchants Bank"),
-        ("Ning Gaoning", "", "宁高宁.jpeg", "Former Chairman, Sinochem"), ("Qin Xiao", "", "秦晓.jpeg", "Former Chairman, China Merchants Group"),
-        ("Song Zhiping", "", "宋志平.png", "Former Chairman, CNBM and Sinopharm"), ("Wang Boming", "", "王波明.jpeg", "Former Editor-in-Chief, Caijing Magazine")
+        ("Ning Gaoning", "", "宁高宁.jpeg", "Former Chairman, Sinochem; formerly Chairman of China Resources and COFCO"), ("Qin Xiao", "", "秦晓.jpeg", "Former Chairman, China Merchants Group"),
+        ("Song Zhiping", "", "宋志平.png", "Former Chairman, CNBM and Sinopharm"), ("Wang Boming", "", "王波明.jpeg", "Former Editor-in-Chief, Caijing Magazine"), ("Yu Minhong", "", "俞敏洪.jpg", "Founder, New Oriental Education &amp; Technology Group")
         ]),
     "pol": ("Economists, Policy Experts & Scholars", [
         ("Hai Wen", "", "海闻.jpeg", "Founding Dean, Peking University HSBC Business School"),
