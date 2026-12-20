@@ -2,7 +2,7 @@
 # 运行：python3 logo_parts.py  → 输出到 ../site/assets/img/brand/anim/ ，并生成 logo_parts.json（位置百分比）
 import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).parent
-SRC = pathlib.Path("/Users/yangsusu/Documents/iLEAP/00_通用资料/03_品牌VI/iLEAP/iLEAP 企业家培养计划 LOGO更新/3. 透明底PNG")
+SRC = pathlib.Path("/Users/yangsusu/Documents/iLEAP/00_通用资料/品牌VI/iLEAP/iLEAP 企业家培养计划 LOGO更新/3. 透明底PNG")
 OUT = HERE.parent / "site/assets/img/brand/anim"; OUT.mkdir(parents=True, exist_ok=True)
 CROP = str(HERE / "tools/cropr")   # 由 tools/cropr.swift 编译（swiftc -O tools/cropr.swift -o tools/cropr）
 P = 4

@@ -5,9 +5,9 @@ SITE = {
     "name": "iLEAP Business Leaders Program",
     "org": "School of Innovation and Entrepreneurship, SUSTech",
     "theme": "Developing entrepreneurs’ judgment for an era of technological change",
-    "goal": "To build entrepreneurs' ability to see shifts ahead, reframe the question and move first to drive innovation in their companies amid technological and market change.",
+    "goal": "Developing entrepreneurs’ judgment for an era of technological change.",
     "mission": "Developing entrepreneurs’ judgment for an era of technological change",
-    "era": "AI makes answers cheap. Asking good questions and forming your own judgment become scarce.",
+    "era": "AI puts answers within easy reach. All the more, it tests an entrepreneur’s judgment.",
     "idea": "Bring a question. Keep re-asking it all year.",
     "peers": "At iLEAP, scientists and industry experts take you into the frontier; and before one another&rsquo;s questions, every entrepreneur is a learner as well as an adviser and challenger to others.",
     "value": "For a year, bring a real problem your company is facing into the classroom and to the front lines of research and industry. Scientists, industry experts and cross-industry peers each look at the same question from a different angle; your thinking deepens, the question gets sharper, and your own judgment takes shape.",
@@ -36,15 +36,15 @@ VALUES = [
     ("04", "Insight into Action", "知行合一", "lines", "Insight matters only when it leads to action. What participants learn goes back into their companies' key decisions, organization and new businesses.")
 ]
 
-III = [("Insight", "洞察", "Seeing", "See the shifts others have yet to see", "Understand the deeper shifts in technology, markets and industries, and see ahead to the directions that matter for your company's future."),
-       ("Inquiry", "追问", "Questioning", "Reframe the question", "Question your problem again and again through the eyes of scientists, industry experts, investors and peers from other industries; see the question behind the question and form your own judgment."),
-       ("Initiative", "行动", "Acting", "Move first amid uncertainty", "Make trade-offs and commit early when information is incomplete, and bring your organization along to carry innovation forward.")]
+III = [("Insight", "洞察", "Seeing", "Find the question through insight", "Understand the shifts in technology, markets and industries, and find the questions that are not yet widely recognized but may shape your company's future."),
+       ("Inquiry", "追问", "Questioning", "Form your judgment through inquiry", "Re-examine the experience you take for granted, tell facts from assumptions, pin down the question that truly needs solving, and form your own judgment."),
+       ("Initiative", "行动", "Acting", "Test your judgment through action", "Make choices amid uncertainty, lead your team to act, and keep testing and revising your judgment against real feedback.")]
 
 CROSS = [("Science", "Frontier research", "Labs and scientists", "Meet front-line scientists in their labs and see how technologies evolve and where they reach commercial tipping points."),
          ("Industry", "Industry ecosystem", "Guangdong–Hong Kong–Macao Greater Bay Area", "Rooted in one of the world's leading advanced-manufacturing and supply-chain hubs, close to real applications and partners."),
          ("Education", "Innovation education", "Cross-disciplinary courses and mentors", "Breaking down barriers between science and business, turning technology insight into corporate strategy.")]
 
-POSITION = [("Aim", "Judgment for entrepreneurs", "For experienced entrepreneurs: seeing shifts ahead, reframing the question and moving first on innovation."),
+POSITION = [("Aim", "Judgment for entrepreneurs", "For experienced entrepreneurs: tempering judgment through repeated cycles of insight, inquiry and initiative."),
             ("Knowledge source", "From labs and industry", "Scientists and industry experts lead together, taking discussions from the classroom into industry chains and company sites."),
             ("Way of learning", "A real project all year", "The curriculum is organized around key decisions; cross-industry groups work on real company problems all year.")]
 
@@ -130,7 +130,7 @@ GALLERY_TAGS = [("all", "All"), ("cohort", "Cohorts"), ("class", "Classroom"), (
 
 ADMIT = {
     "facts": [("Starts", "April 2027"), ("Duration", "1 year"), ("Location", "SUSTech and industry sites"), ("Tuition", "RMB 198,000"), ("Certificate", "<span>Complete the program and receive</span> <span>a SUSTech certificate of completion</span>")],
-    "who": ["Founders, chairs, CEOs and others at the helm", "Next-generation successors who are taking over, or about to take over, the business", "Senior executives leading new-business growth or R&D and innovation"],
+    "who": ["Leaders of established businesses facing strategic choices", "Founders of technology companies looking for industrial applications", "Next-generation successors who are taking over, or about to take over, the business", "Senior executives leading new-business growth or R&D and innovation"],
     "steps": ["Apply online", "Eligibility review", "Admission interview", "Admission decision", "Enrollment"],
     "faq": [("How is iLEAP different from an EMBA or other executive programs?", "Traditional EMBA and executive programs mainly teach established management knowledge and historical cases in a structured way. iLEAP focuses on new variables that have no standard answers yet: how to read the patterns of technological change, and how to make the critical choices as industries are reshaped. As the flagship program for entrepreneurs hosted by the SUSTech School of Innovation and Entrepreneurship, iLEAP draws on SUSTech&rsquo;s research at the source and the industrial heartland of the Guangdong-Hong Kong-Macao Greater Bay Area, and places learning where technology and industry actually happen: leading scientists explain where the underlying technologies are heading; industry experts take you deep into tech companies, pilot plants and production lines, from lab principles all the way to mass production; leading entrepreneurs reflect in depth on their own judgments, gains and losses at critical moments. Your classmates are business leaders from across industries. Each brings a real question their company faces now; together you challenge one another and co-create projects around the real choices of technological change, breaking through blind spots as different perspectives collide."),
             ("Who will my classmates be?", "Founders, chairs and CEOs from many industries, next-generation successors who are taking over or about to take over the business, and senior executives leading new-business growth or R&amp;D and innovation. Every applicant goes through an eligibility review and an admission interview. Industries differ, but the decisions people face often rhyme, and the questions classmates ask one another are often what opens up new thinking."),
@@ -150,7 +150,7 @@ ADMIT = {
         "listed": ["Listed", "Preparing to list", "Not listed"],
         "revenue": ["Under RMB 50 million", "RMB 50–100 million", "RMB 100–500 million", "RMB 500 million–1 billion", "RMB 1–5 billion", "Over RMB 5 billion"],
         "funding": ["Not raised", "Angel", "Series A", "Series B", "Series C and later", "Pre-IPO", "Other"],
-        "focus": ["Choosing a new sector", "Building new products", "Reshaping marketing and growth", "Upgrading manufacturing and operations", "Going global", "Organization and succession", "Other"],
+        "focus": ["Business transformation", "Technology commercialization", "Marketing and growth", "Manufacturing upgrade", "Global markets", "Organizational change", "Other"],
         "channel": ["Referred by an iLEAP alumnus", "Friend or peer", "Innovation and Entrepreneurship Forum", "SUSTech or School WeChat account", "iLEAP website", "Media coverage", "Other"],
     },
 }
@@ -482,7 +482,7 @@ WORKSHOP_DETAIL["strategy"]["story"].update(p1='Case walkthrough outline', p2='S
 WORKSHOP_DETAIL["transfer"]["story"].update(p1='Case walkthrough outline', p2='Partnership sheet', p3='Group discussion notes', case=['What stage is this result at in the lab?', 'What steps remain from sample to product?', 'What does each side put in?', 'How are IP and returns agreed?'], sheet_note='Sample materials for illustration; not a real company.')
 WORKSHOP_DETAIL["global"]["story"].update(p1='Case walkthrough outline', p2='Market-selection sheet', p3='Group discussion notes', case=['Why this market?', 'What was the entry mode?', 'How long did compliance and certification take?', 'How was the local team built?'], sheet_note='Sample materials for illustration; not a real company.')
 
-# Dean's message: translated from the Chinese original (04_招生宣传/参考资料/01_刘科院士寄语（招生材料用）.docx)
+# Dean's message: translated from the Chinese original (04_招生宣传/参考资料/刘科院士寄语（招生材料用）.docx)
 DEAN = {"name": "Liu Ke", "title": "Dean, School of Innovation and Entrepreneurship, SUSTech<br>Dean, Clean Energy Institute, SUSTech<br>Foreign Fellow, Australian Academy of Technology and Engineering", "photo": "people_cut/dean.jpg",
         "quote": "For entrepreneurs, AI brings <em class=\"adnh\">a restructuring of industry</em>.",
         "body": ["Every technological revolution reshapes the landscape of industry.",
