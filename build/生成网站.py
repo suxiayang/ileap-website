@@ -862,7 +862,7 @@ def admissions():
     gain = gain.replace('class="adgi rv"', 'class="adgi key rv"', 1)
     faq = "".join(f'<details class="faq rv"><summary>{q}<span>{ico("plus")}</span></summary><p>{a}</p></details>' for q, a in A["faq"])
     # 研修体系：一条手绘路线从真问题出发，串起三站，终点是路演
-    pst = [(L[0][0], "Curriculum", t("五个模块的课堂课程，由学者与领军企业家讲授、研讨，从时代大势逐层聚焦到企业的关键抉择，构建属于自己的判断框架。", "Five classroom modules, taught and debated with scholars and entrepreneurs, moving from the big picture down to your company&rsquo;s key decisions and building a framework for judgment of your own."), "gallery/课堂_对话访谈.jpg", t("课程模块", "Modules"), [m[0] for m in C.MODULES], "program.html#core"),
+    pst = [(L[0][0], "Curriculum", t("五个模块的课堂课程，由学者与领军企业家讲授、研讨，从时代大势逐层聚焦到企业的关键抉择，持续锤炼自己的判断框架。", "Five classroom modules, taught and debated with scholars and entrepreneurs, moving from the big picture down to your company&rsquo;s key decisions and continually honing your own framework for judgment."), "gallery/课堂_对话访谈.jpg", t("课程模块", "Modules"), [m[0] for m in C.MODULES], "program.html#core"),
            (t("前沿 Lab 研学", "Frontier Lab"), "Frontier Lab", L[1][1], "gallery/实验室_走进实验室.jpg", t("研学方向", "Directions"), [x[1] for x in C.LABS], "lab.html"),
            (t("实战共创", "Hands-on co-creation"), "Co-creation", t("带着企业真问题来，跨行业小组全年共创，在企业创新成果路演会上发布；实战工作坊由一线团队带着真实案例展开。", "Bring a real business question; a cross-industry group works on it all year and presents at the iLEAP Innovation Showcase. Workshops bring practitioners and real cases."), "gallery/课堂_小组讨论.jpg", t("工作坊主题库", "Workshop topics"), [x[1].removesuffix("工作坊").removesuffix(" Workshop").removesuffix(" workshop").strip() for x in C.WORKSHOPS], "program.html#project")]
     pdd = ["p1", "p2", "p3"]
