@@ -5562,3 +5562,18 @@ main :is(p, li, dd) { text-wrap:pretty; }
 .adgi .adgu { list-style:none; margin:14px 0 0; padding:0; flex:1; } .adgi .adgu li { position:relative; padding-left:16px; font-size:15px; line-height:1.75; color:var(--ink); margin-top:6px; }
 .adgi .adgu li:before { content:""; position:absolute; left:0; top:10px; width:6px; height:6px; background:var(--sky, #00A0D7); }
 @media (max-width:1100px) { .adg3.g3 { grid-template-columns:1fr; } .adg3.g3 .adgi, .adg3.g3 .adgi + .adgi { padding:26px 0; border-left:0; } .adg3.g3 .adgi + .adgi { border-top:1px solid var(--line); } }
+
+/* 2026-12-20 导师页：16 位导师一张名单（不分类、不用螺旋图）；照片是圆形裁切，沿用圆形头像 */
+.mt16 { padding:clamp(64px, 9vh, 110px) 0; }
+.mth { display:flex; align-items:baseline; justify-content:space-between; gap:24px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid var(--line); }
+.mth strong { font-size:clamp(26px, 2.6vw, 36px); font-weight:600; color:var(--brand); letter-spacing:.02em; } .mth span { font-size:15px; color:var(--ink); }
+.mtgd { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:52px 28px; margin-top:48px; align-items:start; }
+.pc.mtc { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; align-self:start; padding:0; background:none; border-radius:0; text-align:center; box-shadow:none; }
+.pc.mtc:hover { transform:none; box-shadow:none; }
+.pc.mtc u { display:block; width:min(100%, 200px); aspect-ratio:1; border-radius:50%; background:center 22% / cover no-repeat #DCEBF6; text-decoration:none; box-shadow:0 0 0 1px var(--line); transition:transform .5s var(--ease); }
+.pc.mtc:hover u { transform:scale(1.04); }
+.pc.mtc b { display:block; margin-top:20px; font-size:22px; letter-spacing:.06em; color:var(--brand); }
+.pc.mtc em { display:block; width:22px; height:2px; margin:10px auto; background:var(--sky); }
+.pc.mtc span { display:block; margin:0; max-width:18em; font-size:15px; line-height:1.65; color:var(--ink); text-wrap:balance; }
+@media (max-width:1000px) { .mtgd { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (max-width:640px) { .mtgd { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:32px 14px; } .pc.mtc b { font-size:19px; margin-top:14px; } .pc.mtc span { font-size:13.5px; } }

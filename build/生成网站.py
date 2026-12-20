@@ -225,7 +225,7 @@ MSG = {"zh": {"phone": "请填写正确的手机号码。", "email": "请填写�
 
 def phero(kick, title, lead, img=None, v=""):
     bg = f'<div class="phbg"><img src="assets/img/{img}" alt="" fetchpriority="high"></div>' if img else ""
-    return f'''<section class="phero">{bg}<canvas class="field"{f' data-v="{v}"' if v else ""} aria-hidden="true"></canvas><div class="wrap">
+    return f'''<section class="phero">{bg}{"" if v == "none" else f"""<canvas class="field"{f' data-v="{v}"' if v else ""} aria-hidden="true"></canvas>"""}<div class="wrap">
 <div class="lab rv">{kick}</div><h1 class="rv" style="--d:120ms">{title}</h1><p class="rv" style="--d:240ms">{lead}</p></div></section>'''
 
 def subnav(items):
@@ -725,38 +725,20 @@ GRP_DESC = {"sci": ("来自国内外工程院、科学院与顶尖高校，帮�
 RING = {"biz": 0, "pol": 1, "sci": 2}
 
 def network_block():
-    # 一条从原点不断向外展开的螺旋线：没有内圈外圈，只有先后；线的尽头还在延伸
-    allp = sorted(((j + .5) / len(ps), key, row) for key, (gname, ps) in C.PEOPLE.items() for j, row in enumerate(ps))
-    R0, G = 6.5, 12.6
-    rad = lambda th: R0 + G * th / (2 * math.pi)
-    xy = lambda th: (50 + rad(th) * math.cos(th - math.pi / 2), 50 + rad(th) * math.sin(th - math.pi / 2))
-    def walk(sp):
-        th, out = 0.9, []
-        for _ in allp:
-            out.append(th); th += sp / rad(th)
-        return out
-    lo, hi = 6.0, 20.0
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        if rad(walk(mid)[-1]) > 44.5: hi = mid
-        else: lo = mid
-    ths = walk(lo); end = ths[-1]
-    path = lambda t0, t1: "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in (xy(t0 + (t1 - t0) * k / 240) for k in range(241)))
-    gn = {key: gname for key, (gname, ps) in C.PEOPLE.items()}
-    btns = "".join(f'<button class="po sp" data-g="{key}" style="left:{xy(th)[0]:.2f}%;top:{xy(th)[1]:.2f}%;--i:{i}" data-name="{esc(full or nm)}" data-title="{esc(tt)}" data-group="{gn[key]}" data-img="assets/img/people_cut/{cut(f)}" aria-label="{esc(full or nm)}"><span class="av"><i style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></i><b>{nm}</b></span></button>' for i, (th, (_, key, (nm, full, f, tt))) in enumerate(zip(ths, allp)))
-    orb = [f'<div class="nspin"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="sl" pathLength="1" d="{path(-R0 * 2 * math.pi / G, end)}"/><path class="st" d="{path(end, end + 1.5)}"/><circle class="so" cx="50" cy="50" r=".9"/></svg>{btns}</div>']
-    legend = "".join(f'<a href="#g-{key}" class="lgd" data-g="{key}"><i class="c{RING[key]}"></i><span><b>{gname}</b><em>{t(GRP_DESC[key][0], GRP_DESC[key][1])}</em></span></a>' for key, (gname, ps) in C.PEOPLE.items())
-    bands = "".join(f'<div class="pgb" id="g-{key}"><div class="pgh rv"><i>0{k+1}</i><h3>{gname}</h3><p>{t(GRP_DESC[key][0], GRP_DESC[key][1])}</p></div><div class="pgrid">{person_cards(key)}</div></div>' for k, (key, (gname, ps)) in enumerate(C.PEOPLE.items()))
-    gtabs = "".join(f'<a class="tab" href="#g-{key}">{gname}</a>' for key, (gname, ps) in C.PEOPLE.items())
-    return f"""<section class="orbsec" id="network"><div class="wrap orbg"><div class="orbt">{sh(t("Network · 专家网络", "Network"), t("一张持续生长的<br>专家网络", "A network<br>that keeps growing"))}<div class="lgds">{legend}</div></div>
-<div class="norb nsp rv" role="group" aria-label="{t("专家网络轨道图，点击头像查看", "Mentor network: select a portrait for details")}">{"".join(orb)}</div></div></section>
-<section class="light" id="people"><div class="wrap"><div class="ftool rv"><div class="tabs">{gtabs}</div><label class="srch">{ico("search")}<input type="search" id="psearch" placeholder="{t("搜索姓名或机构", "Search mentors")}" aria-label="{t("搜索导师", "Search mentors")}"></label></div>
-{bands}<p class="empty" hidden>{t("没有找到匹配的导师。", "No matching mentors found.")}</p>
-<p class="note">{t("以上为历届项目及学院活动汇聚的部分专家资源，按姓氏拼音排序；2027 年的嘉宾将结合研修主题陆续邀请。", "A selection of experts from past cohorts and School events, listed alphabetically by surname. Speakers for 2027 will be announced by module.")}</p></div></section>"""
+    # 12-20：只有 16 位导师，不再分三类，也不用螺旋图；一张按姓氏拼音排序的四列名单，点开看大图
+    ORDER = ["陈十一", "海闻", "金李", "李稻葵", "厉伟", "凌文", "刘科", "宁高宁", "彭寿", "钱旭红", "舒印彪", "宋志平", "王松灵", "俞敏洪", "张维迎", "张亚勤"]
+    key = lambda row: re.sub(r"\.\w+$", "", row[2])
+    ppl = sorted((row for _, (_, ps) in C.PEOPLE.items() for row in ps), key=lambda row: ORDER.index(key(row)) if key(row) in ORDER else 99)
+    grp = t("导师与专家", "Mentors")
+    cards = "".join(f'<button class="pc mtc rv" style="--d:{(i % 4) * 80}ms" data-name="{esc(full or n)}" data-title="{esc(tt)}" data-group="{grp}" data-img="assets/img/people_cut/{cut(f)}">'
+                    f'<u style="background-image:url(\'assets/img/people_cut/{cut(f)}\')"></u><b>{n}</b><em></em><span>{tt.replace(" · ", "<br>").replace("副校长、", "副校长<br>").replace("; ", "<br>")}</span></button>' for i, (n, full, f, tt) in enumerate(ppl))
+    return f"""<section class="light mt16" id="people"><div class="wrap"><div class="mth rv"><strong>{t("往期部分授课导师", "Some of the mentors who have taught at iLEAP")}</strong><span>{t("按姓氏拼音排序", "Listed alphabetically by surname")}</span></div>
+<div class="mtgd">{cards}</div>
+<p class="note">{t("以上为历届项目及学院活动汇聚的部分专家资源；2027 年的嘉宾将结合研修主题陆续邀请。", "A selection of experts from past cohorts and School events. Speakers for 2027 will be announced by module.")}</p></div></section>"""
 
 def faculty():
     def dot(v): return f'<td><i class="{"f" if v == 2 else "h"}" title="{t("主导负责", "Leads") if v == 2 else t("深度协同", "Contributes")}"></i></td>'
-    body = phero(t("Mentors · 导师与专家", "Mentors"), t("与领军科学家、企业家<br>和战略学者同行", "Learn alongside leading scientists,<br>entrepreneurs and strategists"), t("我们将结合学员的课题邀请导师，他们来自前沿实验室、领军企业、战略咨询机构与投资机构等，其中部分导师将担任课题导师，带领小组完成全年课题。", "We invite mentors to fit our participants&rsquo; projects. They come from frontier laboratories, leading companies, strategy consultancies and investment firms; some serve as project mentors, guiding a group through its year-long project."), None, "converge") + f'''
+    body = phero(t("Mentors · 导师与专家", "Mentors"), t("与领军科学家、企业家<br>和战略学者同行", "Learn alongside leading scientists,<br>entrepreneurs and strategists"), t("我们将结合学员的课题邀请导师，他们来自前沿实验室、领军企业、战略咨询机构与投资机构等，其中部分导师将担任课题导师，带领小组完成全年课题。", "We invite mentors to fit our participants&rsquo; projects. They come from frontier laboratories, leading companies, strategy consultancies and investment firms; some serve as project mentors, guiding a group through its year-long project."), None, "none") + f'''
 {network_block()}
 <section class="roles2" id="roles" style="--t-lead:'{t("主导", "Leads")}';--t-co:'{t("协同", "Contributes")}'"><div class="wrap">{sh(t("Roles · 师资体系", "Roles"), t("科学家、战略学者<br>与实战企业家深度协同", "Scientists, strategists<br>and entrepreneurs, together"), t("点选或等待轮播，查看每类师资在三条研修主线中的角色。", "Select a role, or let it cycle, to see where each type of mentor leads and contributes."), True)}
 <div class="rg"><ol class="rlist" role="tablist">{"".join(f'<li><button class="rb2{" on" if i == 0 else ""}" data-v="{",".join(map(str, vs))}" role="tab" aria-selected="{"true" if i == 0 else "false"}"><i>0{i+1}</i><span><b>{r}</b><em>{d}</em></span><u></u></button></li>' for i, (r, d, vs) in enumerate(C.FACULTY_ROLES))}</ol>
