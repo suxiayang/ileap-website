@@ -1003,10 +1003,9 @@ def apply_page():
              row(txt("wechat", t("微信号", "WeChat ID"), autocomplete="off"), txt("email", t("邮箱", "Email"), type="email", autocomplete="email")))
     s2 = sec("02", t("你的企业", "Your company"),
              row(txt("company", t("企业名称", "Company"), True, autocomplete="organization"), txt("title", t("职务", "Title"), True, autocomplete="organization-title")),
-             row(pick("role", t("你在企业中的身份", "Your role in the company"), F["role"], ZF["role"], other=30), industry),
-             row(txt("city", t("企业所在城市", "City where the company is based"), autocomplete="address-level2"), pick("stage", t("企业成立时间", "Years since founding"), F["stage"], ZF["stage"])),
-             row(pick("listed", t("上市情况", "Listing status"), F["listed"], ZF["listed"]), pick("staff", t("融资阶段", "Funding stage"), F["funding"], ZF["funding"], other=20)),  # staff 字段存“融资阶段”
-             row(pick("revenue", t("上一年度营业收入", "Revenue last year"), F["revenue"], ZF["revenue"]), '<div></div>'))
+             row(industry, txt("city", t("企业所在城市", "City where the company is based"), autocomplete="address-level2")),   # 12-20 去掉“你在企业中的身份”（与职务重复）
+             row(pick("stage", t("企业成立时间", "Years since founding"), F["stage"], ZF["stage"]), pick("listed", t("上市情况", "Listing status"), F["listed"], ZF["listed"])),
+             row(pick("staff", t("融资阶段", "Funding stage"), F["funding"], ZF["funding"], other=20), pick("revenue", t("上一年度营业收入", "Revenue last year"), F["revenue"], ZF["revenue"])))  # staff 字段存“融资阶段”
     s3 = sec("03", t("你带来的问题", "The question you bring"),
              row(pick("focus", t("你正在面对哪些关键抉择", "Which key decisions are you facing"), F["focus"], ZF["focus"], other=60, multi=True),
                  pick("labs", t("感兴趣的前沿方向", "Frontier directions you are interested in"), [r[1] for r in C.LABS] + [OTH], [r[1] for r in CZ.LABS] + ["其他"], other=60, multi=True)), topic)
