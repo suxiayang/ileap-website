@@ -91,33 +91,25 @@ FACULTY_ROLES = [("Lead scientists & research teams", "Explain technology trends
 
 PEOPLE = {
     "sci": ("Academicians & Leading Scientists", [
-        ("Robin J. Batterham", "", "Batterham.jpeg", "Former President, Australian Academy of Technological Sciences and Engineering"),
         ("Chen Shiyi", "", "陈十一.png", "Academician, Chinese Academy of Sciences; Former President, SUSTech"),
-        ("Jian S. Dai", "", "戴建生.jpeg", "Fellow, Royal Academy of Engineering"),
-        ("Du Xiangwan", "", "杜祥琬.png", "Former Vice President, Chinese Academy of Engineering"),
-        ("Otto C. C. Lin", "", "林垂宙.png", "Former President, ITRI; Member, Royal Swedish Academy of Engineering Sciences"),
         ("Ling Wen", "", "凌文.png", "Academician, Chinese Academy of Engineering; Former Chairman, China Shenhua"),
         ("Liu Ke", "", "刘科.png", "Foreign Fellow, Australian Academy of Technology and Engineering · Dean, School of Innovation and Entrepreneurship, SUSTech"),
         ("Peng Shou", "", "彭寿.png", "Academician, Chinese Academy of Engineering; Chief Engineer, CNBM"),
         ("Qian Xuhong", "", "钱旭红.jpeg", "Academician, Chinese Academy of Engineering; Former President, East China Normal University"),
         ("Shu Yinbiao", "", "舒印彪.jpeg", "Academician, Chinese Academy of Engineering; Former Chairman, State Grid"),
         ("Wang Songling", "", "王松灵.jpeg", "Academician, Chinese Academy of Sciences; Dean, SUSTech School of Medicine"),
-        ("Xie Kechang", "", "谢克昌.jpeg", "Former Vice President, Chinese Academy of Engineering"),
-        ("Chang Hsin-kang", "", "张信刚.jpeg", "International Fellow, Royal Academy of Engineering"),
-        ("Zhang Ya-Qin", "", "张亚勤.jpeg", "Foreign Member, Chinese Academy of Engineering; Dean, Institute for AI Industry Research, Tsinghua University"),
-        ("Zhao Baisong", "", "赵柏松.png", "Director, Cell and Gene Therapy Research Center, SUSTech"),
-        ("Zhao Tianshou", "", "赵天寿.jpeg", "Academician, Chinese Academy of Sciences; Chair Professor, SUSTech")]),
+        ("Zhang Ya-Qin", "", "张亚勤.jpeg", "Foreign Member, Chinese Academy of Engineering; Dean, Institute for AI Industry Research, Tsinghua University")
+        ]),
     "biz": ("Business Leaders & Investors", [
-        ("Li Wei", "", "厉伟.png", "Founding Partner, Songhe Capital"), ("Ma Weihua", "", "马蔚华.png", "Former President, China Merchants Bank"),
-        ("Ning Gaoning", "", "宁高宁.jpeg", "Former Chairman, Sinochem; formerly Chairman of China Resources and COFCO"), ("Qin Xiao", "", "秦晓.jpeg", "Former Chairman, China Merchants Group"),
-        ("Song Zhiping", "", "宋志平.png", "Former Chairman, CNBM and Sinopharm"), ("Wang Boming", "", "王波明.jpeg", "Former Editor-in-Chief, Caijing Magazine"), ("Yu Minhong", "", "俞敏洪.jpg", "Founder, New Oriental Education &amp; Technology Group")
+        ("Li Wei", "", "厉伟.png", "Founding Partner, Songhe Capital"), 
+        ("Ning Gaoning", "", "宁高宁.jpeg", "Former Chairman, Sinochem; formerly Chairman of China Resources and COFCO"), 
+        ("Song Zhiping", "", "宋志平.png", "Former Chairman, CNBM and Sinopharm"), ("Yu Minhong", "", "俞敏洪.jpg", "Founder, New Oriental Education &amp; Technology Group")
         ]),
     "pol": ("Economists, Policy Experts & Scholars", [
         ("Hai Wen", "", "海闻.jpeg", "Founding Dean, Peking University HSBC Business School"),
         ("Jin Li", "", "金李.png", "Vice President and Chair Professor of Finance, SUSTech"), ("David Daokui Li", "", "李稻葵.png", "Professor of Economics, Tsinghua University"),
-        ("Lawrence J. Lau", "", "刘遵义.jpeg", "Former Vice-Chancellor, The Chinese University of Hong Kong"), ("Peng Kaiping", "", "彭凯平.png", "Psychologist; Professor, Tsinghua University"),
-        ("Tu Guangshao", "", "屠光绍.jpeg", "Former Executive Vice Mayor of Shanghai"), ("Zhang Weiying", "", "张维迎.jpeg", "Professor of Economics, Peking University"),
-        ("Zheng Xinli", "", "郑新立.png", "Former Deputy Director, Policy Research Office of the CPC Central Committee")]),
+        ("Zhang Weiying", "", "张维迎.jpeg", "Professor of Economics, Peking University")
+        ]),
 }
 
 GALLERY = [("合影_全体合影.jpg", "Alumni group photo", "cohort"), ("毕业_首期毕业仪式1.jpg", "First cohort completion ceremony", "cohort"), ("hec签约.jpg", "Signing with HEC Paris", "global"),
