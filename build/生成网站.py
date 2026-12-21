@@ -9,7 +9,7 @@ OUT = HERE.parent / "site"
 def load(fn):
     sp = importlib.util.spec_from_file_location(fn, HERE / fn); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 CZ, CE = load("内容.py"), load("内容_en.py")
-CE.SITE.update({k: CZ.SITE[k] for k in ("domain", "form_endpoint", "form_email")})
+CE.SITE.update({k: CZ.SITE[k] for k in ("domain", "form_endpoint", "form_endpoint_school", "form_email")})
 L, C, S = "zh", CZ, CZ.SITE
 def t(zh, en): return en if L == "en" else zh
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
@@ -202,7 +202,7 @@ def page(fn, title, desc, body, dark=True, cls="", bare=False):
 <link rel="canonical" href="{S["domain"]}/{me}"><link rel="alternate" hreflang="zh-CN" href="{zh_url}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="x-default" href="{zh_url}"><meta property="og:locale" content="{t("zh_CN", "en_US")}"><link rel="icon" href="assets/img/brand/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="assets/img/brand/icon-512.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{S["domain"]}/assets/img/brand/og.jpg">
 <link rel="preload" href="assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.css?v={VER}">
-<script>document.documentElement.classList.add('js');window.ILEAP={json.dumps({"endpoint": S["form_endpoint"], "email": S["email"], "formEmail": S.get("form_email") or S["email"], "lang": L, "msg": MSG[L]}, ensure_ascii=False)};</script></head>
+<script>document.documentElement.classList.add('js');window.ILEAP={json.dumps({"endpoint": S["form_endpoint"], "endpointSchool": S.get("form_endpoint_school", ""), "email": S["email"], "formEmail": S.get("form_email") or S["email"], "lang": L, "msg": MSG[L]}, ensure_ascii=False)};</script></head>
 <body class="{cls} {L}">{"" if bare else '<i class="sprog" aria-hidden="true"></i>' + header(fn, dark)}<main id="main">{body}</main>{"" if bare else footer()}
 <script src="assets/js/site.js?v={VER}" defer></script></body></html>'''
     if fn in ("admissions.html", "program.html"): html = html.replace("主题库 · 每期开设以实际为准", "主题库")  # 入学页有底部免责声明，不重复

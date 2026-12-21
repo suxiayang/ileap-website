@@ -23,7 +23,9 @@ SITE = {
     "address": "广东省深圳市南山区学苑大道 1088 号 <span class=\"nwr\">南方科技大学</span>",
     "domain": "http://ie-school.sustech.edu.cn/ileap",   # 上线时改成实际域名（用于 sitemap 与分享卡片）
     "form_email": "",                             # 报名表邮件的收件人；留空则用上面的对外邮箱（测试时可临时填个人邮箱，推送前清空）
-    "form_endpoint": "https://willing-xerinae-d8f9meaoa19fee7c-1300666083.ap-shanghai.app.tcloudbase.com/ileap-apply",                          # 报名表提交地址：腾讯云开发 HTTP 网关给云函数 ileap-apply 的完整网址；留空则退回“生成邮件”方式
+    "form_endpoint": "https://willing-xerinae-d8f9meaoa19fee7c-1300666083.ap-shanghai.app.tcloudbase.com/ileap-apply",
+        # 12-21 学校正式域名上，申请数据进学校服务器（学校技术团队 12-11 上线时改的地址）；其余域名（GitHub 预览）仍进腾讯云
+        "form_endpoint_school": "https://ie-school.sustech.edu.cn/wp-json/ileap/v1/apply",                          # 报名表提交地址：腾讯云开发 HTTP 网关给云函数 ileap-apply 的完整网址；留空则退回“生成邮件”方式
 }
 
 NAV = [("about.html", "关于 iLEAP"), ("program.html", "研修体系"), ("lab.html", "前沿 Lab"),

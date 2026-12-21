@@ -377,13 +377,16 @@
       bad.sort(function (x, y) { return x.compareDocumentPosition(y) & 2 ? 1 : -1; });
       bad.forEach(function (el) { el.classList.add('bad'); });
       if (bad.length) { msg.className = 'fmsg'; msg.textContent = bad[0].name === 'phone' ? M.phone : bad[0].name === 'email' ? M.email : bad[0].name === 'agree' ? M.agree : M.req; bad[0].focus(); bad[0].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return; }
+      // 2026-12-21 并入学校技术团队上线时的两处改动：在学校域名（sustech.edu.cn）上，数据发往学校服务器，且不带隐藏的防机器人字段 website；其余域名照旧发往腾讯云
+      var school = /(^|\.)sustech\.edu\.cn$/.test(location.hostname), ep = school && cfg.endpointSchool ? cfg.endpointSchool : cfg.endpoint;
+      if (school) { var hp = form.querySelector('[name=website]'); if (hp) hp.value = ''; }
       var data = { lang: cfg.lang || 'zh' };
-      new FormData(form).forEach(function (v, k) { v = String(v).trim(); if (!v) return; data[k] = data[k] ? data[k] + (M.join || '、') + v : v; });
+      new FormData(form).forEach(function (v, k) { if (school && k === 'website') return; v = String(v).trim(); if (!v) return; data[k] = data[k] ? data[k] + (M.join || '、') + v : v; });
       Object.keys(data).forEach(function (k) { if (!/__other$/.test(k)) return; var base = k.replace(/__other$/, ''); if (data[base]) data[base] = data[base].replace(/(^|、)(其他|Other)(?=、|$)/, '$1其他：' + data[k]); delete data[k]; });
       var btn = $('button[type=submit]', form); btn.disabled = true; msg.className = 'fmsg'; msg.textContent = M.sending || '';
       function done() { form.reset(); form.hidden = true; var hd = $('.aphd'); if (hd) hd.hidden = true; if (donePane) { donePane.hidden = false; donePane.focus(); } window.scrollTo(0, 0); btn.disabled = false; }
-      if (cfg.endpoint) {
-        fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      if (ep) {
+        fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw 0; done(); }); })
           .catch(function () { msg.className = 'fmsg'; msg.textContent = M.fail + cfg.email; btn.disabled = false; });
       } else {
