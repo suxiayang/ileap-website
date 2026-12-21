@@ -925,8 +925,8 @@ def admissions():
 </div></div>
 </div></section>
 
-<section class="paper adw" id="who"><div class="wrap adwg"><div>{sh(t("Who · 适合人群", "Who"), t("你带来的问题，<br>也许是这样的", "The question you bring<br>may look like one of these"))}<p class="adwq rv">{t("iLEAP 面向各行业的企业家，无论是否有技术背景。在这里，懂产业的人与懂技术的人，围绕同一个问题坐到一起。", "iLEAP is for entrepreneurs in every industry, with or without a technical background. Here, people who know industry and people who know technology sit down around the same question.")}</p><figure class="adwf rv"><img src="assets/img/gallery/合影_课堂合影.jpg" alt="{t("往期学员", "Past participants")}" loading="lazy"><figcaption>{t("往期学员在课堂", "Past participants in class")}</figcaption></figure></div>
-<div><ul class="adak">{asks}</ul><div class="adwr rv"><em>{t("适合人群", "Who should apply")}</em><ol>{"".join(f"<li>{w}</li>" for w in A["who"])}</ol></div></div></div></section>
+<section class="paper adw" id="who"><div class="wrap adwg"><div>{sh(t("Who · 招生对象", "Who"), t("你带来的问题，<br>也许是这样的", "The question you bring<br>may look like one of these"))}<p class="adwq rv">{t("iLEAP 面向各行业的企业家，无论是否有技术背景。在这里，懂产业的人与懂技术的人，围绕同一个问题坐到一起。", "iLEAP is for entrepreneurs in every industry, with or without a technical background. Here, people who know industry and people who know technology sit down around the same question.")}</p><figure class="adwf rv"><img src="assets/img/gallery/合影_课堂合影.jpg" alt="{t("往期学员", "Past participants")}" loading="lazy"><figcaption>{t("往期学员在课堂", "Past participants in class")}</figcaption></figure></div>
+<div><ul class="adak">{asks}</ul><div class="adwr rv"><em>{t("招生对象", "Who should apply")}</em><ol>{"".join(f"<li>{w}</li>" for w in A["who"])}</ol></div></div></div></section>
 
 <section class="pgr" id="program"><div class="wrap">{sh(t("Program · 研修体系", "Program"), t("一年的研修，<br>从一个真实的经营问题开始", "A year of study<br>that begins with a real business question"))}
 <div class="pgrw"><svg class="pgrl" aria-hidden="true"><defs><mask id="pgrm" maskUnits="userSpaceOnUse"><path class="m" pathLength="1"/></mask></defs><path class="d" mask="url(#pgrm)"/><g class="pgrtip"><circle r="11"/><circle r="4.5"/></g></svg>
