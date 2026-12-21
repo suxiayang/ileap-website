@@ -873,7 +873,7 @@ def admissions():
     ptiles = [
         '<ol class="pgw">' + "".join(f'<li style="--k:{k}"><details><summary><i>{doodle(f"m{k+1}", "hdw")}</i><b>M{k+1}</b><span>{m[0]}</span><em>{ico("chev")}</em></summary><p>{C.MODULE_DETAIL[k][0]}</p></details></li>' for k, m in enumerate(C.MODULES)) + '</ol>',
         '<div class="pgkg pgk3">' + "".join(ptile(f"Lab{k+1}", x[1], f'<img src="assets/img/thumb/lab-{x[0]}.jpg" alt="" loading="lazy">', f"lab-{x[0]}.html") for k, x in enumerate(C.LABS)) + '</div>',
-        '<div class="pgkg pgk4">' + "".join(ptile(f"W{k+1:02d}", wkn(x[1]), doodle(C.WORKSHOP_KEYS[k], "hdw")) for k, x in enumerate(C.WORKSHOPS)) + '</div>']
+        '<div class="pgkg pgk4 pgk6">' + "".join(ptile(f"W{k+1:02d}", wkn(x[1]), doodle(C.WORKSHOP_KEYS[k], "hdw")) for k, x in enumerate(C.WORKSHOPS)) + '</div>']
     pstops = "".join(f'''<article class="pgrt{" flip" if i % 2 else ""}" data-i="{i}"><i class="pgrd"></i><figure class="pgrp rv" style="--d:120ms"><img src="assets/img/{img}" alt="{n}" loading="lazy"></figure><div class="pgrx rv"><div class="pgrh">{doodle(pdd[i], "hdw")}<span><b>0{i+1}</b>{en}</span></div><h3>{n}</h3><p>{d}</p><small>{cl}</small>{ptiles[i]}<a class="lnk" href="{h}">{t("了解详情", "Learn more")} {ico("arrow")}</a></div></article>''' for i, (n, en, d, img, cl, cs, h) in enumerate(pst))
     # 顶部（2026-12-07 用户选定“入学登机牌”）：浅底，一张登机牌——出发：你的真问题，抵达：属于自己的判断；票根写开学、地点、研修
     star = lambda x, y, r, d: f'<path class="bpst" style="--d:{d}s" d="M{x} {y-r}Q{x} {y} {x+r} {y}Q{x} {y} {x} {y+r}Q{x} {y} {x-r} {y}Q{x} {y} {x} {y-r}Z"/>'

@@ -252,7 +252,6 @@ WORKSHOPS = [("wk/ai.png?v=1", "AI Deployment Workshop", "Front-line deployment 
              ("wk/product.png?v=1", "Product Innovation Workshop", "Start from customer needs and what technology makes possible, and discuss how to define, refine and launch new products that turn frontier technology into a competitive edge."),
              ("wk/marketing.png?v=1", "AI Marketing & Growth Workshop", "Take real marketing cases apart as customers, channels and brands change in the AI era, and discuss the go-to-market approach that fits your company."),
              ("wk/strategy.png?v=1", "AI Strategy Simulation Workshop", "Run scenario simulations around shifts in technology routes, organization and competition during AI transformation, and discuss the timing, pacing and fallback options for major investments."),
-             ("wk/transfer.png?v=1", "Tech Partnership Workshop", "Get close to university research teams and technology transfer in practice, and discuss collaboration models, IP and the key steps of joint development."),
              ("wk/global.png?v=1", "Going Global Workshop", "Take real overseas-expansion cases apart, discuss market choice, compliance and localization, and judge the path and pace for going global.")]
 WORKSHOP_NOTE = "The workshop library keeps growing; the workshops offered are set by participants’ needs and partner resources."
 LAYER_SHORT = ["Five classroom modules, from the big picture down to company decisions", "Understanding and judgment of frontier fields, led by scientists and industry experts", "Group project co-creation and workshops"]
@@ -282,7 +281,7 @@ WORKSHOP_DETAIL = {
   ask=["In which new scenarios are our technology and products most valuable?", "How are customer needs changing, and how should our product definition change with them?", "How should resources and pacing be planned to take a new scenario from design to execution?"]),
 }
 
-WORKSHOP_KEYS = ["ai", "scene", "product", "marketing", "strategy", "transfer", "global"]
+WORKSHOP_KEYS = ["ai", "scene", "product", "marketing", "strategy", "global"]      # 12-21 用户：校企技术合作工作坊从各材料删去（详情内容仍留在 WORKSHOP_DETAIL 里备用）
 WORKSHOP_DETAIL.update({
  "product": dict(
   lead="New technologies and materials keep emerging. What really sets companies apart is turning them into products customers will pay for. The Product Innovation Workshop focuses on product definition, refinement and launch timing, helping entrepreneurs turn frontier technology into competitive, higher-value products.",

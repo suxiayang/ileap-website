@@ -3670,7 +3670,7 @@ body:has(.nav.hide) .dp { scroll-margin-top:56px; }
 }
 
 /* ════════ 研修体系 · 实战工作坊：主题拼图 ════════
-   理念：工作坊是一个主题库。七个主题拼成一块大小错落的拼图；图按原比例完整显示，字在图下。 */
+   理念：工作坊是一个主题库。几个主题拼成一块大小错落的拼图；图按原比例完整显示，字在图下。 */
 .wbx-head { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px, 5vw, 80px); align-items:end; margin-bottom:clamp(28px, 5vh, 52px); }
 .wbx-lead { font-size:16px; line-height:1.9; color:var(--ink); }
 .wbx-g { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
@@ -5578,3 +5578,19 @@ main :is(p, li, dd) { text-wrap:pretty; }
 @media (max-width:1000px) { .mtgd { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
 @media (max-width:640px) { .mtgd { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:32px 14px; } .pc.mtc b { font-size:19px; margin-top:14px; } .pc.mtc span { font-size:13.5px; } }
 @media (max-width:640px) { .pc.mtc u { width:min(100%, 104px); } }
+
+/* 2026-12-21 校企技术合作工作坊删去后剩六个主题：原“一大四小＋两条横卡”会空出半行
+   → 上排两张横卡（图左字右，带说明），下排四张小卡（图上、名称在下），仍是一屏 */
+.wbx-g .wbx-c:nth-child(-n+2) { grid-column:span 2; grid-row:auto; flex-direction:row; }
+.wbx-g .wbx-c:nth-child(-n+2) figure { flex:0 0 42%; } .wbx-g .wbx-c:nth-child(-n+2) img { height:100%; }
+.wbx-g .wbx-c:nth-child(-n+2) p, .wbx-g .wbx-c:nth-child(-n+2) .lmore { display:block; }
+.wbx-g .wbx-c:nth-child(1) b { font-size:18px; } .wbx-g .wbx-c:nth-child(1) p { font-size:14px; line-height:1.7; } .wbx-g .wbx-c:nth-child(1) > div { padding:18px 20px 20px; }
+.wbx-g .wbx-c:nth-child(n+3) { grid-column:auto; flex-direction:column; }
+.wbx-g .wbx-c:nth-child(n+3) figure { flex:none; } .wbx-g .wbx-c:nth-child(n+3) img { height:auto; }
+.wbx-g .wbx-c:nth-child(n+3) p, .wbx-g .wbx-c:nth-child(n+3) .lmore { display:none; }
+@media (max-width:760px) {
+  .wbx-g .wbx-c:nth-child(-n+2) { flex-direction:column; } .wbx-g .wbx-c:nth-child(-n+2) figure { flex:none; } .wbx-g .wbx-c:nth-child(-n+2) img { height:auto; }
+}
+
+/* 12-21 工作坊剩六个：入学页的工作坊小卡由四列改三列，两行排满 */
+.pgk4.pgk6 { grid-template-columns:repeat(3, 1fr); }
